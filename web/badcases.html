@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate" />
+<title>Badcase 复盘 · 北京时尚购物中心后台</title>
+<style>
+  :root{--bg:#0c1018;--panel:#121a29;--panel2:#182337;--line:#283750;--text:#eef2fa;--muted:#93a2ba;
+        --dim:#6f7f98;--accent:#7aa7ff;--gold:#f0c987;--gold2:#d99a4e;--ok:#4cd7a5;--warn:#ffb454;--bad:#ff7b7b;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:13px/1.65 "Segoe UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+  ::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:99px}
+  button{font:inherit}
+  .pagehead{display:flex;align-items:flex-start;gap:16px;padding:20px 26px 14px;background:linear-gradient(180deg,#121a2a 0%,rgba(18,26,42,0) 100%)}
+  .pagehead h1{margin:0;font-size:19px;font-weight:650;letter-spacing:.6px}
+  .pagehead p{margin:5px 0 0;color:var(--muted);font-size:12px;line-height:1.75}
+  .pagehead .spacer{flex:1}
+  .refresh{flex:none;border:1px solid rgba(122,167,255,.35);background:rgba(122,167,255,.08);color:#b8ceff;border-radius:9px;padding:7px 14px;font-size:12px;cursor:pointer}
+  .refresh:hover{background:rgba(122,167,255,.16)}
+  .refresh:disabled{opacity:.55}
+  main{padding:0 26px 34px;max-width:1500px;margin:0 auto}
+  .sources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+  .source-card{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.06);background:rgba(23,33,53,.72)}
+  .source-card .ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:15px;flex:none}
+  .source-card.user .ico{background:rgba(255,123,123,.1);color:#ff9f94}
+  .source-card.judge .ico{background:rgba(122,167,255,.11);color:#a9c3ff}
+  .source-card b{display:block;font-size:12.5px;font-weight:600;color:#e8eef9}
+  .source-card span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+  .stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:14px}
+  .stat{background:linear-gradient(135deg,rgba(24,35,55,.9),rgba(18,26,41,.9));border:1px solid rgba(255,255,255,.06);border-radius:13px;padding:11px 14px}
+  .stat .k{font-size:11px;color:var(--dim)}
+  .stat .v{font-size:23px;font-weight:700;line-height:1.4;font-variant-numeric:tabular-nums}
+  .stat.open .v{color:#ff9a8d}.stat.judge .v{color:#a9c3ff}.stat.closed .v{color:var(--ok)}
+  .toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .tab{border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025);color:#aab7cd;border-radius:999px;padding:4px 13px;font-size:12px;cursor:pointer}
+  .tab.active{color:#fff;border-color:rgba(122,167,255,.5);background:rgba(122,167,255,.14)}
+  .toolbar .sep{width:1px;height:18px;background:rgba(255,255,255,.08);margin:0 3px}
+  .toolbar .count{margin-left:auto;color:var(--dim);font-size:11.5px}
+  .case{background:rgba(18,26,41,.9);border:1px solid rgba(255,255,255,.065);border-radius:15px;padding:15px 17px;margin-bottom:11px;transition:border-color .15s}
+  .case:hover{border-color:rgba(122,167,255,.22)}
+  .case.closed{opacity:.72}
+  .case-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+  .case-id{font-size:10.5px;color:var(--dim);font-family:Consolas,monospace}
+  .pill{font-size:10.5px;border-radius:999px;padding:1px 9px;border:1px solid rgba(255,255,255,.12);color:var(--muted);white-space:nowrap}
+  .pill.user{color:#ffaea3;border-color:rgba(255,123,123,.32);background:rgba(255,123,123,.08)}
+  .pill.judge{color:#b8ceff;border-color:rgba(122,167,255,.32);background:rgba(122,167,255,.08)}
+  .pill.open{color:#ffb454;border-color:rgba(255,180,84,.35);background:rgba(255,180,84,.08)}
+  .pill.closed{color:var(--ok);border-color:rgba(76,215,165,.3);background:rgba(76,215,165,.07)}
+  .pill.pass{color:var(--ok);border-color:rgba(76,215,165,.3);background:rgba(76,215,165,.07)}
+  .pill.fail{color:#ff9f94;border-color:rgba(255,123,123,.32);background:rgba(255,123,123,.08)}
+  .case-time{margin-left:auto;font-size:10.5px;color:var(--dim);white-space:nowrap}
+  .qa{display:grid;grid-template-columns:1fr;gap:8px}
+  .q-block{display:flex;gap:9px;align-items:flex-start}
+  .q-label{flex:none;font-size:10.5px;color:#f0c987;background:rgba(240,201,135,.1);border:1px solid rgba(240,201,135,.2);border-radius:6px;padding:1px 7px;margin-top:1px}
+  .q-text{font-size:14px;font-weight:600;color:#f3f6fc;line-height:1.75;white-space:pre-wrap;word-break:break-word}
+  .a-box{background:rgba(8,12,20,.32);border:1px solid rgba(255,255,255,.045);border-radius:10px;padding:10px 12px}
+  .a-box .k{font-size:10.5px;color:var(--dim);margin-bottom:4px}
+  .a-text{font-size:12.5px;color:#c4cee0;line-height:1.85;white-space:pre-wrap;word-break:break-word;max-height:116px;overflow:hidden;position:relative}
+  .a-text.expand{max-height:none}
+  .linkbtn{background:none;border:none;color:#8db6ff;font-size:11px;cursor:pointer;padding:4px 0 0}
+  .judge-box{margin-top:10px;border-radius:10px;padding:10px 12px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.015)}
+  .judge-box.failed{background:rgba(255,123,123,.045);border-color:rgba(255,123,123,.14)}
+  .judge-box.passed{background:rgba(76,215,165,.03);border-color:rgba(76,215,165,.11)}
+  .judge-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+  .judge-head b{font-size:12px;color:#e8eef9;font-weight:600}
+  .score{margin-left:auto;font-variant-numeric:tabular-nums;font-size:11px;color:var(--muted)}
+  .score b{font-size:14px;color:#ff9f94}
+  .judge-box.passed .score b{color:var(--ok)}
+  .judge-reason{font-size:12px;color:#c4cee0;line-height:1.8}
+  .issues{margin:6px 0 0;padding-left:18px;color:#e2c0bb;font-size:12px;line-height:1.8}
+  .issues li::marker{color:#ff7b7b}
+  .suggestion{margin-top:6px;font-size:11.5px;color:#d9c7a6;line-height:1.75}
+  .judge-meta{margin-top:6px;font-size:10px;color:var(--dim);line-height:1.6}
+  .case-foot{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:10px;padding-top:9px;border-top:1px dashed rgba(255,255,255,.06)}
+  .meta-chip{font-size:10.5px;color:var(--dim);border:1px solid rgba(255,255,255,.07);border-radius:6px;padding:1px 7px}
+  .case-foot .spacer{flex:1}
+  .act{border:1px solid rgba(122,167,255,.3);background:rgba(122,167,255,.07);color:#b8ceff;border-radius:8px;padding:4px 11px;font-size:11.5px;cursor:pointer}
+  .act:hover{background:rgba(122,167,255,.15)}
+  .act.done{border-color:rgba(76,215,165,.3);background:rgba(76,215,165,.07);color:var(--ok)}
+  .empty{padding:56px 20px;text-align:center;color:var(--dim);font-size:12.5px;border:1px dashed rgba(255,255,255,.08);border-radius:15px}
+  .empty b{display:block;color:#a9b7cd;font-size:14px;margin-bottom:5px;font-weight:500}
+  @media(max-width:1000px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.sources{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="pagehead">
+  <div>
+    <h1>Badcase 复盘</h1>
+    <p>用户点踩的回复自动进入；每条回复完成后，后台还会用 LLM 自动质检是否很好响应了问题，不通过同样自动进入。两类来源合并到同一条记录。</p>
+  </div>
+  <div class="spacer"></div>
+  <button class="refresh" id="refresh">刷新列表</button>
+</header>
+<main>
+  <div class="sources">
+    <div class="source-card user">
+      <div class="ico">👎</div>
+      <div><b>用户反馈</b><span>用户在回复下方点“👎 没用”，即刻进入待处理 Badcase</span></div>
+    </div>
+    <div class="source-card judge">
+      <div class="ico">🤖</div>
+      <div><b>后台自动质检（LLM Judge）</b><span>每条回复完成后异步评审：是否切题、是否漏掉并列需求、是否有无关噪声；不通过自动入列并给出原因和修改建议</span></div>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="toolbar">
+    <button class="tab active" data-status="">全部状态</button>
+    <button class="tab" data-status="open">待处理</button>
+    <button class="tab" data-status="closed">已处理</button>
+    <span class="sep"></span>
+    <button class="tab active" data-source="">全部来源</button>
+    <button class="tab" data-source="user">👎 用户点踩</button>
+    <button class="tab" data-source="judge">🤖 自动质检</button>
+    <span class="count" id="count"></span>
+  </div>
+  <div id="list"><div class="empty">加载中…</div></div>
+</main>
+<script>
+(function(){
+  'use strict';
+  let filters={status:'',source:''};
+  let DATA=null;
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+  function fmt(iso){if(!iso)return '—';return String(iso).slice(0,19).replace('T',' ');}
+  function num(n){return Number(n||0).toLocaleString('zh-CN');}
+  function renderStats(s){
+    document.getElementById('stats').innerHTML=[
+      ['待处理',s.open,'','open',''],
+      ['用户点踩',s.from_user,'user','','用户反馈进入'],
+      ['自动质检拦截',s.from_judge,'judge','','LLM 判定未很好回答问题'],
+      ['双重命中',s.both,'','','用户点踩且质检不通过'],
+      ['已处理 / 总计',s.closed+' / '+s.total,'','closed','']
+    ].map(([k,v,cls,vc,sub])=>'<div class="stat '+(vc||'')+'"><div class="k">'+esc(k)+'</div><div class="v">'+esc(v)+'</div>'+(sub?'<div class="k" style="font-size:10px">'+esc(sub)+'</div>':'')+'</div>').join('');
+  }
+  function judgeHtml(c){
+    if(c.judge_passed===null||c.judge_passed===undefined){
+      return '<div class="judge-box"><div class="judge-head"><b>自动质检</b><span class="pill">待返回或无结果</span></div><div class="judge-reason" style="color:var(--dim)">后台质检任务异步执行，稍后刷新可查看结果。</div></div>';
+    }
+    if(c.judge_passed){
+      return '<div class="judge-box passed"><div class="judge-head"><b>自动质检结果</b><span class="pill pass">通过</span><span class="score">评分 <b>'+esc(c.judge_score)+'</b></span></div><div class="judge-reason">'+esc(c.judge_reason||'回复很好地回应了问题。')+'</div><div class="judge-meta">Judge：'+esc(c.judge_model||'—')+' · 输入 '+num(c.judge_input_tokens)+' / 输出 '+num(c.judge_output_tokens)+' tokens</div></div>';
+    }
+    const issues=(c.judge_issues||[]).map(x=>'<li>'+esc(x)+'</li>').join('');
+    return '<div class="judge-box failed"><div class="judge-head"><b>自动质检结果</b><span class="pill fail">未通过 · 已入 Badcase</span><span class="score">评分 <b>'+esc(c.judge_score)+'</b></span></div>'+
+      '<div class="judge-reason">'+esc(c.judge_reason||'')+'</div>'+
+      (issues?'<ul class="issues">'+issues+'</ul>':'')+
+      (c.judge_suggestion?'<div class="suggestion">修改建议：'+esc(c.judge_suggestion)+'</div>':'')+
+      '<div class="judge-meta">Judge：'+esc(c.judge_model||'—')+' · 输入 '+num(c.judge_input_tokens)+' / 输出 '+num(c.judge_output_tokens)+' tokens'+(c.judge_usage_source?' · '+esc(c.judge_usage_source):'')+'</div></div>';
+  }
+  function render(){
+    if(!DATA)return;
+    renderStats(DATA.stats);
+    const cases=DATA.cases||[];
+    document.getElementById('count').textContent='共 '+cases.length+' 条';
+    if(!cases.length){document.getElementById('list').innerHTML='<div class="empty"><b>暂无符合条件的 Badcase</b>用户点踩或后台自动质检不通过的回复会自动出现在这里。</div>';return;}
+    document.getElementById('list').innerHTML=cases.map(c=>{
+      const sources=[];
+      if(c.from_user)sources.push('<span class="pill user">👎 用户点踩</span>');
+      if(c.from_judge)sources.push('<span class="pill judge">🤖 自动质检不通过</span>');
+      if(c.judge_passed===true&&c.from_user)sources.push('<span class="pill pass">自动质检通过</span>');
+      const ans=String(c.answer||'');
+      const long=ans.length>240;
+      return '<article class="case '+(c.status==='closed'?'closed':'')+'" data-id="'+esc(c.id)+'">'+
+        '<div class="case-top"><span class="case-id">#'+esc(c.id)+'</span>'+sources.join('')+
+          '<span class="pill '+(c.status==='closed'?'closed':'open')+'">'+(c.status==='closed'?'已处理':'待处理')+'</span>'+
+          '<span class="case-time">'+esc(fmt(c.created_at))+'</span></div>'+
+        '<div class="qa"><div class="q-block"><span class="q-label">用户问题</span><div class="q-text">'+esc(c.question||'（未记录）')+'</div></div>'+
+        '<div class="a-box"><div class="k">助手回复（已落库文案；卡片结果另计）</div><div class="a-text'+(long?'':' expand')+'" data-full="1">'+esc(ans||'（空回复）')+'</div>'+(long?'<button class="linkbtn">展开完整回复</button>':'')+'</div></div>'+
+        judgeHtml(c)+
+        '<div class="case-foot">'+
+          '<span class="meta-chip">主链路 '+(esc(c.route||'—'))+'</span><span class="meta-chip">主意图 '+(esc(c.intent_code||'—'))+'</span>'+
+          (c.from_user?'<span class="meta-chip">用户反馈：'+(c.user_feedback===-1?'👎 没用':'—')+'</span>':'')+
+          '<span class="spacer"></span>'+
+          '<button class="act '+(c.status==='closed'?'':'')+'" data-act="'+(c.status==='closed'?'open':'closed')+'">'+(c.status==='closed'?'重新打开':'标记为已处理')+'</button>'+
+        '</div></article>';
+    }).join('');
+    document.querySelectorAll('.linkbtn').forEach(b=>{b.onclick=()=>{const a=b.previousElementSibling;a.classList.toggle('expand');b.textContent=a.classList.contains('expand')?'收起回复':'展开完整回复';};});
+    document.querySelectorAll('.act').forEach(b=>{b.onclick=async()=>{const art=b.closest('.case');const id=art.dataset.id;b.disabled=true;try{const r=await fetch('/api/badcases/'+encodeURIComponent(id)+'/status',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:b.dataset.act})});if(!r.ok)throw new Error('HTTP '+r.status);await load(false);}catch(e){alert('操作失败：'+e.message);b.disabled=false;}};});
+  }
+  async function load(showLoading){
+    const btn=document.getElementById('refresh');if(showLoading){btn.disabled=true;btn.textContent='刷新中…';}
+    try{
+      const qs=new URLSearchParams();if(filters.status)qs.set('status',filters.status);if(filters.source)qs.set('source',filters.source);
+      const r=await fetch('/api/badcases/overview'+(qs.toString()?'?'+qs.toString():''),{cache:'no-store'});
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      DATA=await r.json();render();
+    }catch(e){document.getElementById('list').innerHTML='<div class="empty">加载失败：'+esc(e.message)+'</div>';}
+    finally{if(showLoading){btn.disabled=false;btn.textContent='刷新列表';}}
+  }
+  document.querySelectorAll('.tab[data-status]').forEach(b=>{b.onclick=()=>{filters.status=b.dataset.status;document.querySelectorAll('.tab[data-status]').forEach(x=>x.classList.toggle('active',x===b));load(false);};});
+  document.querySelectorAll('.tab[data-source]').forEach(b=>{b.onclick=()=>{filters.source=b.dataset.source;document.querySelectorAll('.tab[data-source]').forEach(x=>x.classList.toggle('active',x===b));load(false);};});
+  document.getElementById('refresh').onclick=()=>load(true);
+  setInterval(()=>{if(!document.hidden)load(false);},15000);
+  load(true);
+})();
+</script>
+</body>
+</html>

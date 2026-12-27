@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>配置类知识库 · 北京时尚购物中心后台</title>
+<style>
+  :root{--bg:#0f1115;--panel:#171a21;--panel2:#1e222b;--line:#2a2f3a;--text:#e6e8ee;
+        --muted:#8b93a7;--accent:#4f8cff;--ok:#38d39f;--warn:#f5a524;--bad:#ff6b6b;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:13px/1.6 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+  header{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--panel)}
+  header h1{font-size:15px;margin:0}
+  header .spacer{margin-left:auto}
+  header a{color:var(--accent);text-decoration:none;font-size:12px}
+  main{padding:18px;max-width:1200px;margin:0 auto}
+  h2{font-size:13px;color:var(--muted);font-weight:500;margin:24px 0 10px}
+  h2:first-child{margin-top:0}
+  .hint{font-size:11px;color:var(--muted);margin-bottom:8px}
+  table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);font-size:12px;vertical-align:top}
+  th{color:var(--muted);font-weight:500;background:var(--panel2)}
+  tr:last-child td{border-bottom:none}
+  textarea,input{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);
+    border-radius:7px;padding:6px 9px;font-size:12px;font-family:inherit;outline:none;resize:vertical}
+  textarea:focus,input:focus{border-color:var(--accent)}
+  button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:7px;
+    padding:5px 11px;font-size:11px;cursor:pointer}
+  button:hover{border-color:var(--accent)}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .pill{display:inline-block;padding:1px 8px;border-radius:999px;border:1px solid var(--line);font-size:11px}
+  .pill.online{color:var(--ok);border-color:var(--ok)}
+  .pill.offline{color:var(--bad);border-color:var(--bad)}
+  .code{font-family:Consolas,monospace;color:var(--warn);font-size:11px}
+  .toast{position:fixed;right:18px;bottom:18px;background:#1f2530;border:1px solid var(--line);
+    padding:10px 14px;border-radius:8px;font-size:12px;opacity:0;transition:.25s}
+  .toast.show{opacity:1}
+  .muted{color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <h1>配置类知识库</h1>
+  <span class="muted">话术 / 链接 / 气泡 · 改完立即生效</span>
+</header>
+
+<main>
+  <h2>话术库（对话里直接使用）</h2>
+  <div class="hint">可用占位符：<span class="code">{mall_name}</span> <span class="code">{phone}</span> <span class="code">{stores}</span> <span class="code">{parking_phone}</span></div>
+  <table>
+    <thead><tr><th style="width:130px">标识</th><th style="width:110px">用途</th><th>内容</th><th style="width:120px">操作</th></tr></thead>
+    <tbody id="scriptRows"></tbody>
+  </table>
+
+  <h2>链接配置（按钮文案与跳转）</h2>
+  <div class="hint">对话里出现按钮时，文案和跳转地址取自这张表；没配到就用代码默认值。</div>
+  <table>
+    <thead><tr><th style="width:110px">意图</th><th style="width:110px">标识</th><th style="width:150px">按钮文案</th><th>跳转</th><th style="width:90px">状态</th><th style="width:100px">操作</th></tr></thead>
+    <tbody id="linkRows"></tbody>
+  </table>
+
+  <h2>气泡配置（C 端首页/对话页）</h2>
+  <table>
+    <thead><tr><th style="width:80px">位置</th><th style="width:180px">主标题</th><th>副标题</th><th style="width:80px">权重</th><th style="width:90px">状态</th><th style="width:100px">操作</th></tr></thead>
+    <tbody id="bubbleRows"></tbody>
+  </table>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+function toast(m){const t=document.getElementById('toast');t.textContent=m;
+  t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+const esc = s => String(s??'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+async function load(){
+  const d = await (await fetch('/api/config')).json();
+
+  document.getElementById('scriptRows').innerHTML = d.scripts.map(s => `
+    <tr>
+      <td class="code">${esc(s.key)}</td>
+      <td>${esc(s.title||'')}</td>
+      <td><textarea id="sc-${esc(s.key)}" rows="2">${esc(s.content)}</textarea></td>
+      <td>
+        <button class="primary" onclick="saveScript('${esc(s.key)}')">保存</button>
+        <button onclick="toggleScript('${esc(s.key)}','${s.status}')">${s.status==='online'?'下线':'上线'}</button>
+      </td>
+    </tr>`).join('');
+
+  document.getElementById('linkRows').innerHTML = d.links.map(l => `
+    <tr>
+      <td class="muted">${esc(l.intent||'通用')}</td>
+      <td class="code">${esc(l.key)}</td>
+      <td><input id="lb-${l.id}" value="${esc(l.label)}"></td>
+      <td><input id="lk-${l.id}" value="${esc(l.link||'')}"></td>
+      <td><span class="pill ${l.status}">${l.status==='online'?'启用':'停用'}</span></td>
+      <td><button class="primary" onclick="saveLink(${l.id})">保存</button></td>
+    </tr>`).join('');
+
+  document.getElementById('bubbleRows').innerHTML = d.bubbles.map(b => `
+    <tr>
+      <td class="muted">${esc(b.position)}</td>
+      <td><input id="bt-${b.id}" value="${esc(b.title)}"></td>
+      <td><input id="bs-${b.id}" value="${esc(b.subtitle||'')}"></td>
+      <td>${b.weight}</td>
+      <td><span class="pill ${b.status}">${b.status==='online'?'启用':'停用'}</span></td>
+      <td><button class="primary" onclick="saveBubble(${b.id})">保存</button></td>
+    </tr>`).join('');
+}
+
+async function saveScript(key){
+  const content = document.getElementById('sc-'+key).value;
+  const r = await fetch('/api/config/scripts/'+encodeURIComponent(key), {method:'PATCH',
+    headers:{'Content-Type':'application/json'}, body: JSON.stringify({content})});
+  toast(r.ok ? '已保存，下一轮对话生效' : '保存失败');
+}
+async function toggleScript(key, cur){
+  const status = cur === 'online' ? 'offline' : 'online';
+  const r = await fetch('/api/config/scripts/'+encodeURIComponent(key), {method:'PATCH',
+    headers:{'Content-Type':'application/json'}, body: JSON.stringify({status})});
+  if (r.ok) { toast('已切换为 ' + status); load(); }
+}
+async function saveLink(id){
+  const label = document.getElementById('lb-'+id).value;
+  const link = document.getElementById('lk-'+id).value;
+  const r = await fetch('/api/config/links/'+id, {method:'PATCH',
+    headers:{'Content-Type':'application/json'}, body: JSON.stringify({label, link})});
+  toast(r.ok ? '已保存' : '保存失败');
+}
+async function saveBubble(id){
+  const title = document.getElementById('bt-'+id).value;
+  const subtitle = document.getElementById('bs-'+id).value;
+  const r = await fetch('/api/config/bubbles/'+id, {method:'PATCH',
+    headers:{'Content-Type':'application/json'}, body: JSON.stringify({title, subtitle})});
+  toast(r.ok ? '已保存' : '保存失败');
+}
+
+load();
+</script>
+</body>
+</html>

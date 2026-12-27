@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>知识库 · 北京时尚购物中心后台</title>
+<style>
+  :root{--bg:#0f1115;--panel:#171a21;--panel2:#1e222b;--line:#2a2f3a;--text:#e6e8ee;
+        --muted:#8b93a7;--accent:#4f8cff;--ok:#38d39f;--warn:#f5a524;--bad:#ff6b6b;}
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font:13px/1.6 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;
+       display:flex;flex-direction:column}
+
+  /* 顶部条：只放名称与数据来源，导航统一在左侧栏 */
+  header{flex:0 0 auto;display:flex;align-items:center;gap:12px;
+         padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+  header h1{font-size:14px;margin:0}
+  header .desc{font-size:11.5px;color:var(--muted)}
+  header .spacer{margin-left:auto}
+  header .tbl{font-size:11px;color:var(--muted);font-family:Consolas,monospace}
+
+  main{flex:1;min-height:0;overflow-y:auto;padding:12px 16px 24px}
+
+  .toolbar{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+  input,select{background:var(--panel2);color:var(--text);border:1px solid var(--line);
+    border-radius:7px;padding:6px 10px;font-size:12px;outline:none}
+  input:focus{border-color:var(--accent)}
+  button{background:var(--panel2);color:var(--text);border:1px solid var(--line);
+    border-radius:7px;padding:5px 12px;font-size:12px;cursor:pointer}
+  button:hover{border-color:var(--accent)}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.danger{color:var(--bad);border-color:#4a2a2a}
+
+  .tablewrap{border:1px solid var(--line);border-radius:10px;overflow-x:auto;background:var(--panel)}
+  table{width:100%;border-collapse:collapse;table-layout:auto}
+  th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line);
+        font-size:12px;vertical-align:top}
+  th{background:var(--panel2);color:var(--muted);font-weight:500;white-space:nowrap}
+  th .src{display:block;font-family:Consolas,monospace;font-size:10px;color:#5f6b80;margin-top:1px}
+  /* 第二行：列筛选。点击展开该列所有值 */
+  tr.filters th{padding:3px 6px 5px;background:#141920;border-bottom:1px solid var(--line)}
+  .fbtn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:4px;
+    padding:2px 7px;height:24px;font-size:11px;border-radius:5px;border:1px solid #333a47;
+    background:#1b212b;color:#8b93a7;cursor:pointer;text-align:left;overflow:hidden}
+  .fbtn:hover{border-color:var(--accent);color:var(--text)}
+  .fbtn.on{color:#9fc3ff;border-color:#3d5c8f;background:#182231}
+  .fbtn span.t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fbtn span.c{color:#5f6b80;font-size:10px;flex:0 0 auto}
+
+  .fpanel{position:fixed;z-index:80;width:250px;max-height:340px;display:none;
+    flex-direction:column;background:var(--panel);border:1px solid var(--line);
+    border-radius:9px;box-shadow:0 10px 28px rgba(0,0,0,.5);padding:8px}
+  .fpanel.show{display:flex}
+  .fpanel .ph{display:flex;gap:6px;margin-bottom:6px}
+  .fpanel .ph input{flex:1;padding:3px 7px;font-size:11.5px;height:24px}
+  .fpanel .plist{flex:1;overflow-y:auto;border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);padding:4px 0;margin-bottom:6px}
+  .fpanel .pitem{display:flex;align-items:center;gap:6px;padding:3px 6px;font-size:12px;
+    cursor:pointer;border-radius:4px}
+  .fpanel .pitem:hover{background:var(--panel2)}
+  .fpanel .pitem .n{margin-left:auto;color:#5f6b80;font-size:10.5px}
+  .fpanel .pitem .lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fpanel .pf{display:flex;gap:6px;justify-content:flex-end}
+  .fpanel .pf button{padding:3px 10px;font-size:11.5px}
+  tr:last-child td{border-bottom:none}
+  tr:hover td{background:#191e27}
+  td input,td select{width:100%;padding:3px 7px;font-size:12px}
+  .pill{display:inline-block;padding:1px 8px;border-radius:999px;border:1px solid var(--line);font-size:11px}
+  .pill.online{color:var(--ok);border-color:var(--ok)}
+  .pill.pending{color:var(--warn);border-color:var(--warn)}
+  .pill.offline{color:var(--bad);border-color:var(--bad)}
+
+  .muted{color:var(--muted)}
+  .mono{font-family:Consolas,monospace}
+  .pager{display:flex;gap:8px;align-items:center;margin-top:10px}
+
+  .toast{position:fixed;right:18px;bottom:18px;background:#1f2530;border:1px solid var(--line);
+    padding:10px 14px;border-radius:8px;font-size:12px;opacity:0;transition:.25s;z-index:60}
+  .toast.show{opacity:1}
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;
+    justify-content:center;z-index:50}
+  .overlay.show{display:flex}
+  .dialog{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;
+    width:660px;max-height:82vh;overflow-y:auto}
+  .dialog h3{margin:0 0 12px;font-size:14px}
+  .field{display:grid;grid-template-columns:130px 1fr;gap:8px;align-items:center;margin-bottom:8px}
+  .field>span{font-size:12px;color:var(--muted)}
+  .foot{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="kbName">知识库</h1>
+  <span class="desc" id="kbDesc"></span>
+  <span class="spacer"></span>
+  <span class="tbl" id="kbTable"></span>
+</header>
+
+<main>
+  <div class="toolbar">
+    <input id="q" placeholder="搜索…" style="min-width:240px">
+    <select id="status">
+      <option value="">全部状态</option>
+      <option value="online">已上线</option>
+      <option value="pending">待上线</option>
+      <option value="offline">已下线</option>
+    </select>
+    <button class="primary" onclick="doSearch()">查询</button>
+    <button onclick="clearFilters()">清除筛选</button>
+    <button onclick="openCreate()" id="btnAdd">＋ 新增</button>
+    <span class="muted" id="hint"></span>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <thead id="thead"></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <div class="pager">
+    <button onclick="prevPage()">上一页</button>
+    <span class="muted" id="pageInfo"></span>
+    <button onclick="nextPage()">下一页</button>
+  </div>
+</main>
+
+<div class="overlay" id="overlay"><div class="dialog" id="dialog"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const params = new URLSearchParams(location.search);
+const kbKey = params.get('kb') || 'store';
+let page = 1, size = 20, total = 0, meta = null;
+const S_CN = {online:'已上线', pending:'待上线', offline:'已下线'};
+
+function toast(m){const t=document.getElementById('toast');t.textContent=m;
+  t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+const esc = s => String(s??'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+async function load(){
+  const q = document.getElementById('q').value.trim();
+  const st = document.getElementById('status').value;
+  let url = `/api/kb2/${kbKey}?q=${encodeURIComponent(q)}&status=${encodeURIComponent(st)}&page=${page}&size=${size}`;
+  for (const [k, v] of Object.entries(filters)) {
+    if (v && v.length) url += `&f_${encodeURIComponent(k)}=${encodeURIComponent(v.join(SEP))}`;
+  }
+  const r = await fetch(url);
+  if (!r.ok) {
+    document.getElementById('rows').innerHTML =
+      `<tr><td class="muted" style="padding:18px">加载失败：HTTP ${r.status}</td></tr>`;
+    return;
+  }
+  const d = await r.json();
+  meta = d.meta; total = d.total;
+
+  document.getElementById('kbName').textContent = meta.name;
+  document.getElementById('kbDesc').textContent = meta.desc || '';
+  document.getElementById('kbTable').textContent = '数据来源：' + meta.table;
+  document.getElementById('hint').textContent = `共 ${total} 条`;
+  document.getElementById('pageInfo').textContent =
+    `第 ${page} / ${Math.max(1, Math.ceil(total/size))} 页`;
+  document.getElementById('btnAdd').style.display = meta.creatable ? '' : 'none';
+
+  // 表头两行：中文列名 + 数据来源；第二行是每列的筛选控件
+  // 首列不再显示数据库自增 ID（会跳号，对业务无意义）；
+  // 有 store_code 的知识库直接看「商家编码」，没有的才显示主键值。
+  const hasStoreCode = meta.columns.some(c => c.field === 'store_code');
+  const pkLabel = hasStoreCode ? null : (meta.pk === 'project_code' ? '项目' : '主键');
+
+  document.getElementById('thead').innerHTML =
+    '<tr>' +
+      (pkLabel ? `<th style="width:100px">${pkLabel}<span class="src">${esc(meta.table)}.${esc(meta.pk)}</span></th>` : '') +
+      meta.columns.map(c =>
+        `<th style="min-width:${c.width}px">${esc(c.label)}<span class="src">${esc(c.src)}</span></th>`
+      ).join('') +
+      '<th style="width:120px">操作</th>' +
+    '</tr>' +
+    '<tr class="filters">' +
+      (pkLabel ? '<th></th>' : '') +
+      meta.columns.map(c => `<th>${filterControl(c)}</th>`).join('') +
+      '<th></th>' +
+    '</tr>';
+
+  const rows = d.rows || [];
+  const colCount = meta.columns.length + 1 + (pkLabel ? 1 : 0);
+  if (!rows.length) {
+    document.getElementById('rows').innerHTML =
+      `<tr><td colspan="${colCount}" class="muted" style="padding:18px">没有数据</td></tr>`;
+    return;
+  }
+
+  document.getElementById('rows').innerHTML = rows.map(row => {
+    const pk = row.__pk;
+    const cells = meta.columns.map(c => {
+      const v = row[c.field];
+      if (c.field === 'status') {
+        return `<td><span class="pill ${v}">${S_CN[v] || v || ''}</span></td>`;
+      }
+      if (c.options && c.options.length) {
+        return `<td><select id="f-${pk}-${c.field}">` +
+          c.options.map(o => `<option value="${esc(o)}" ${String(v) === String(o) ? 'selected' : ''}>${esc(o)}</option>`).join('') +
+          `</select></td>`;
+      }
+      if (c.field === 'tags' || c.field === 'tag_evidence') {
+        return `<td class="mono muted" style="max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(JSON.stringify(v))}">${esc(JSON.stringify(v))}</td>`;
+      }
+      return `<td><input id="f-${pk}-${c.field}" value="${esc(v ?? '')}"></td>`;
+    }).join('');
+    const pkCell = pkLabel ? `<td class="mono">${esc(pk)}</td>` : '';
+    return `<tr data-pk="${esc(pk)}">${pkCell}${cells}
+      <td>
+        <button class="primary" onclick="save('${esc(pk)}')">保存</button>
+        ${meta.deletable ? `<button class="danger" onclick="del('${esc(pk)}')">删除</button>` : ''}
+      </td></tr>`;
+  }).join('');
+
+  document.querySelector('main').scrollTop = 0;   // 换页/查询后回到顶部第一行
+}
+
+// ---- 列筛选（点击表头展开该列全部值，多选） ----
+const SEP = '\u001f';           // 多值分隔符，避免与逗号冲突
+let filters = {};               // field -> [values]
+let panelEl = null, panelField = null, panelValues = [], panelSel = new Set(), panelTotal = null;
+
+function filterControl(c) {
+  const sel = filters[c.field] || [];
+  const on = sel.length ? ' on' : '';
+  const text = sel.length === 0 ? '全部'
+             : sel.length === 1 ? sel[0]
+             : `已选 ${sel.length} 项`;
+  const count = sel.length ? `<span class="c">${sel.length}</span>` : '<span class="c">▾</span>';
+  return `<button class="fbtn${on}" data-field="${c.field}"
+            onclick="openFilter(event,'${c.field}')"
+            title="${esc(text)}"><span class="t">${esc(text)}</span>${count}</button>`;
+}
+
+async function openFilter(ev, field) {
+  ev.stopPropagation();
+  // 注意：await 之后 ev.currentTarget 会变成 null，必须先保存按钮引用
+  const btn = ev.currentTarget || document.querySelector(`.fbtn[data-field="${field}"]`);
+  if (panelField === field && panelEl && panelEl.classList.contains('show')) {
+    closeFilter(); return;
+  }
+  closeFilter();
+  let values = [];
+  try {
+    // 联动：带上其它列的筛选值 + 搜索词/状态，后端会排除本列自身
+    let url = `/api/kb2/${kbKey}/values?field=${encodeURIComponent(field)}`;
+    for (const [k, v] of Object.entries(filters)) {
+      if (k === field || !v || !v.length) continue;
+      url += `&f_${encodeURIComponent(k)}=${encodeURIComponent(v.join(SEP))}`;
+    }
+    const qv = document.getElementById('q').value.trim();
+    const sv = document.getElementById('status').value;
+    if (qv) url += `&q=${encodeURIComponent(qv)}`;
+    if (sv) url += `&status=${encodeURIComponent(sv)}`;
+    const r = await fetch(url);
+    const d = await r.json();
+    values = d.values || [];
+    panelTotal = d.total ?? null;
+  } catch (e) {
+    values = [];
+  }
+  panelValues = values;
+  panelField = field;
+  panelSel = new Set(filters[field] || []);
+
+  if (!panelEl) {
+    panelEl = document.createElement('div');
+    panelEl.className = 'fpanel';
+    document.body.appendChild(panelEl);
+  }
+  panelEl.innerHTML = `
+    <div class="ph"><input id="fsearch" placeholder="搜索值…"
+      oninput="renderPanelList()"></div>
+    <div class="plist" id="flist"></div>
+    <div class="pf">
+      <span class="muted" style="margin-right:auto;font-size:10.5px;align-self:center">
+        ${panelTotal !== null ? '当前筛选下 ' + panelTotal + ' 条' : ''}</span>
+      <button onclick="panelSelectAll()">全选</button>
+      <button onclick="panelClear()">清空</button>
+      <button class="primary" onclick="applyFilter()">确定</button>
+    </div>`;
+  renderPanelList();
+
+  const rect = btn ? btn.getBoundingClientRect() : { left: 40, bottom: 120 };
+  panelEl.style.left = Math.max(8, Math.min(rect.left, window.innerWidth - 262)) + 'px';
+  panelEl.style.top = (rect.bottom + 4) + 'px';
+  panelEl.classList.add('show');
+  setTimeout(() => document.getElementById('fsearch')?.focus(), 30);
+}
+
+function renderPanelList() {
+  const kw = (document.getElementById('fsearch')?.value || '').toLowerCase();
+  const list = panelValues.filter(x => !kw || x.v.toLowerCase().includes(kw));
+  const box = document.getElementById('flist');
+  if (!box) return;
+  box.innerHTML = list.length ? list.map(x => `
+    <label class="pitem">
+      <input type="checkbox" ${panelSel.has(x.v) ? 'checked' : ''}
+        onchange="panelToggle('${esc(x.v).replace(/'/g, "\\'")}', this.checked)">
+      <span class="lbl" title="${esc(x.v)}">${esc(x.v === '' ? '(空)' : x.v)}</span>
+      <span class="n">${x.n}</span>
+    </label>`).join('')
+    : '<div class="pitem muted">没有匹配的值</div>';
+}
+
+function panelToggle(v, on){ if (on) panelSel.add(v); else panelSel.delete(v); }
+function panelSelectAll(){
+  const kw = (document.getElementById('fsearch')?.value || '').toLowerCase();
+  panelValues.filter(x => !kw || x.v.toLowerCase().includes(kw)).forEach(x => panelSel.add(x.v));
+  renderPanelList();
+}
+function panelClear(){ panelSel.clear(); renderPanelList(); }
+
+function applyFilter(){
+  const vals = [...panelSel];
+  if (vals.length) filters[panelField] = vals; else delete filters[panelField];
+  closeFilter();
+  page = 1; load();
+}
+
+function closeFilter(){ if (panelEl) panelEl.classList.remove('show'); panelField = null; }
+document.addEventListener('click', e => {
+  if (panelEl && panelEl.classList.contains('show') &&
+      !panelEl.contains(e.target) && !e.target.closest('.fbtn')) closeFilter();
+});
+window.addEventListener('resize', closeFilter);
+
+function clearFilters(){ filters = {}; page = 1; load(); }
+
+function collect(pk){  const values = {};
+  for (const c of meta.columns) {
+    const el = document.getElementById(`f-${pk}-${c.field}`);
+    if (el) values[c.field] = el.value;
+  }
+  return values;
+}
+
+async function save(pk){
+  const r = await fetch(`/api/kb2/${kbKey}/${encodeURIComponent(pk)}`, {method:'PATCH',
+    headers:{'Content-Type':'application/json'}, body: JSON.stringify({values: collect(pk)})});
+  const d = await r.json().catch(() => ({}));
+  toast(r.ok ? '已保存' + (meta.reindex ? '（向量已重建）' : '') : ('保存失败：' + (d.detail || '')));
+}
+
+async function del(pk){
+  if (!confirm(`确认删除 ${pk}？此操作不可撤销。`)) return;
+  const r = await fetch(`/api/kb2/${kbKey}/${encodeURIComponent(pk)}`, {method:'DELETE'});
+  const d = await r.json().catch(() => ({}));
+  toast(r.ok ? '已删除' : ('删除失败：' + (d.detail || '')));
+  if (r.ok) load();
+}
+
+function openCreate(){
+  document.getElementById('dialog').innerHTML =
+    `<h3>新增 · ${esc(meta.name)}</h3>` +
+    meta.columns.map(c => `<div class="field">
+        <span>${esc(c.label)}<br><span class="mono" style="font-size:10px;color:#5f6b80">${esc(c.src)}</span></span>
+        ${c.options && c.options.length
+          ? `<select id="n-${c.field}">${c.options.map(o => `<option>${esc(o)}</option>`).join('')}</select>`
+          : `<input id="n-${c.field}">`}
+      </div>`).join('') +
+    `<div class="foot"><button onclick="closeDialog()">取消</button>
+       <button class="primary" onclick="submitCreate()">保存</button></div>`;
+  document.getElementById('overlay').classList.add('show');
+}
+
+async function submitCreate(){
+  const values = {};
+  for (const c of meta.columns) {
+    const el = document.getElementById('n-' + c.field);
+    if (el) values[c.field] = el.value;
+  }
+  const r = await fetch(`/api/kb2/${kbKey}`, {method:'POST',
+    headers:{'Content-Type':'application/json'}, body: JSON.stringify({values})});
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) { toast('新增失败：' + (d.detail || '')); return; }
+  closeDialog(); toast('已新增'); load();
+}
+
+function closeDialog(){document.getElementById('overlay').classList.remove('show');}
+document.getElementById('overlay').onclick = e => { if (e.target.id === 'overlay') closeDialog(); };
+
+function doSearch(){ page = 1; load(); }
+function prevPage(){ if (page > 1) { page--; load(); } }
+function nextPage(){ if (page * size < total) { page++; load(); } }
+
+document.getElementById('status').onchange = doSearch;
+document.getElementById('q').addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
+
+load();
+</script>
+</body>
+</html>

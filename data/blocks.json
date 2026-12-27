@@ -1,0 +1,8714 @@
+[
+  {
+    "store_code": "S001",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「优超市」经营生鲜与进口食品，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S002",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「家生鲜」经营生鲜与进口食品，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S003",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「优生鲜」经营生鲜与进口食品，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S003",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "优生鲜满350减30，每周五可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S004",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「香米粉」主打现做小吃，环境舒适，适合一人食。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S004",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "香米粉的现做小吃，售价 132 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S004",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "香米粉的现做小吃，售价 32 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S004",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "香米粉的现做小吃，售价 80 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S005",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「面饺子馆」以现做小吃见长，出餐快，中午人比较多。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S005",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "面饺子馆的现做小吃，售价 64 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S005",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "面饺子馆的现做小吃，售价 64 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S006",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「好饺子馆」以现做小吃见长，出餐快，中午人比较多。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S006",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "好饺子馆的现做小吃，售价 112 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S007",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「快粥铺」主打现做小吃，环境舒适，适合一人食。店内提供儿童座椅和儿童游乐区，亲子友好。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S007",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "快粥铺的现做小吃，售价 116 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S007",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "快粥铺的现做小吃，售价 44 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S008",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「米饺子馆」主打现做小吃，环境舒适，适合家庭聚餐。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S008",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "米饺子馆的现做小吃，售价 52 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S008",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "米饺子馆的现做小吃，售价 88 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S009",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「面米粉」以现做小吃见长，出餐快，中午人比较多。设有亲子座位区。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S009",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "面米粉的现做小吃，售价 156 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S009",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "面米粉的现做小吃，售价 100 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S009",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "面米粉的现做小吃，售价 140 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S009",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "面米粉满150减30，每周五可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S010",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「米快餐」主打现做小吃，环境舒适，适合商务宴请。设有亲子座位区。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S010",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "米快餐的现做小吃，售价 132 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S010",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "米快餐的现做小吃，售价 104 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S010",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "米快餐的现做小吃，售价 84 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S010",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "米快餐的现做小吃，售价 108 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S010",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "米快餐满100减20，每周五可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S011",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「好小吃」以现做小吃见长，出餐快，中午人比较多。设有亲子座位区。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S011",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "好小吃的现做小吃，售价 128 元，适合两人分食。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S012",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「香便当」以现做小吃见长，出餐快，中午人比较多。店内提供儿童座椅和儿童游乐区，亲子友好。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S012",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "香便当的现做小吃，售价 108 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S013",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「米小吃」以现做小吃见长，出餐快，中午人比较多。",
+    "status": "offline",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S013",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "米小吃的现做小吃，售价 156 元，每日限量。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S014",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「快米粉」以现做小吃见长，出餐快，中午人比较多。有宝宝椅和儿童餐具。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S014",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "快米粉的现做小吃，售价 152 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S014",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "快米粉的现做小吃，售价 52 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S014",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "快米粉满100减30，每周一可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S015",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「香小吃」以现做小吃见长，出餐快，中午人比较多。有宝宝椅和儿童餐具。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S015",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "香小吃的现做小吃，售价 104 元，适合两人分食。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S015",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "香小吃的现做小吃，售价 56 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S015",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "香小吃的现做小吃，售价 60 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S015",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "香小吃的现做小吃，售价 104 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S016",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「便快递点」提供洗护与维修，需提前预约。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S017",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「净照相馆」提供洗护与维修，需提前预约。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S018",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「净快递点」提供洗护与维修，需提前预约。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S019",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「快洗护」提供洗护与维修，需提前预约。",
+    "status": "offline",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S019",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "快洗护满150减50，每周五可用。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S020",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「便照相馆」提供洗护与维修，需提前预约。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S021",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「净维修」提供洗护与维修，需提前预约。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S022",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「快维修」提供洗护与维修，需提前预约。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S022",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "快维修满100减30，每周五可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S023",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「便洗护」提供洗护与维修，需提前预约。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S024",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「便维修」提供洗护与维修，需提前预约。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S025",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「快照相馆」提供洗护与维修，需提前预约。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S025",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "快照相馆满250减50，每周一可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S026",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「茶果茶」主推鲜果茶，可堂食可外带。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S027",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「一柠檬茶」主推鲜果茶，可堂食可外带。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S028",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「一奶茶」主推鲜果茶，可堂食可外带。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S029",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「鲜奶茶」主推鲜果茶，可堂食可外带。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S030",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「茶饮品」主推鲜果茶，可堂食可外带。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S031",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「喜柠檬茶」主推鲜果茶，可堂食可外带。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S031",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "喜柠檬茶满200减50，每周一可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S032",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「果鲜榨」主推鲜果茶，可堂食可外带。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S033",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「茶鲜榨」主推鲜果茶，可堂食可外带。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S034",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「艺造型」提供剪发烫染，需提前预约。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S034",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "艺造型满350减30，每周三可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S035",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「型美发」提供剪发烫染，需提前预约。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S036",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「艺美发」提供剪发烫染，需提前预约。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S037",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「剪造型」提供剪发烫染，需提前预约。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S038",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「招银行」提供个人与对公业务，需提前预约。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S039",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「招支行」提供个人与对公业务，需提前预约。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S040",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「宝钟表」经营黄金与钻石饰品，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S041",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「宝金行」经营黄金与钻石饰品，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S042",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「瑞钟表」经营黄金与钻石饰品，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S043",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「瑞金行」经营黄金与钻石饰品，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S044",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「周钟表」经营黄金与钻石饰品，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S045",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「宝钻石」经营黄金与钻石饰品，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S046",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「金钟表」经营黄金与钻石饰品，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S047",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「宝珠宝」经营黄金与钻石饰品，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S047",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "宝珠宝满100减50，每周一可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S048",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「金珠宝」经营黄金与钻石饰品，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S049",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「瑞珠宝」经营黄金与钻石饰品，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S050",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「周钻石」经营黄金与钻石饰品，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S050",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "周钻石满300减20，每周三可用。",
+    "status": "pending",
+    "source": "manual"
+  },
+  {
+    "store_code": "S051",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「周珠宝」经营黄金与钻石饰品，支持会员积分与退换货。",
+    "status": "offline",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S051",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "周珠宝满200减50，每周一可用。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S052",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「周金行」经营黄金与钻石饰品，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S053",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「瑞钻石」经营黄金与钻石饰品，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S054",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「悦护肤」经营国际护肤彩妆，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S055",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「花美妆」经营国际护肤彩妆，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S056",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「悦美妆」经营国际护肤彩妆，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S057",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「悦化妆品」经营国际护肤彩妆，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S058",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「兰美妆」经营国际护肤彩妆，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S059",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「花化妆品」经营国际护肤彩妆，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S060",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「兰护肤」经营国际护肤彩妆，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S061",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「雅美妆」经营国际护肤彩妆，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S062",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「花护肤」经营国际护肤彩妆，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S063",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「兰化妆品」经营国际护肤彩妆，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S064",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「雅护肤」经营国际护肤彩妆，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S064",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "雅护肤满150减20，每周五可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S065",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「雅化妆品」经营国际护肤彩妆，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S066",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「悦美妆（2店）」经营国际护肤彩妆，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S067",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「悦美妆（3店）」经营国际护肤彩妆，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S068",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「花美妆（2店）」经营国际护肤彩妆，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S069",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「雅化妆品（2店）」经营国际护肤彩妆，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S070",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「品皮具」经营轻奢皮具与配饰，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S071",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「品轻奢」经营轻奢皮具与配饰，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S072",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「尚轻奢」经营轻奢皮具与配饰，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S072",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "尚轻奢满200减30，每周一可用。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S073",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「悦精品」经营轻奢皮具与配饰，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S074",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「尚精品」经营轻奢皮具与配饰，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S075",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「品精品」经营轻奢皮具与配饰，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S076",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「尚皮具」经营轻奢皮具与配饰，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S077",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「悦皮具」经营轻奢皮具与配饰，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S078",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「悦轻奢」经营轻奢皮具与配饰，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S078",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "悦轻奢满200减30，每周三可用。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S079",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「尚轻奢（2店）」经营轻奢皮具与配饰，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S080",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「尚皮具（2店）」经营轻奢皮具与配饰，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S081",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「悦精品（2店）」经营轻奢皮具与配饰，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S082",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「果奶茶」主推鲜果茶，可堂食可外带。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S083",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「鲜茶铺」主推鲜果茶，可堂食可外带。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S084",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「沐鲜榨」主推鲜果茶，可堂食可外带。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S084",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "沐鲜榨满250减20，每周五可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S085",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「喜果茶」主推鲜果茶，可堂食可外带。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S086",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「鲜果茶」主推鲜果茶，可堂食可外带。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S086",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "鲜果茶满300减30，每周三可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S087",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「喜饮品」主推鲜果茶，可堂食可外带。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S088",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「茶柠檬茶」主推鲜果茶，可堂食可外带。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S089",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「果饮品」主推鲜果茶，可堂食可外带。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S090",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「一果茶」主推鲜果茶，可堂食可外带。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S091",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「沐饮品」主推鲜果茶，可堂食可外带。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S092",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「华智能」经营手机与智能家居，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S093",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「智数码」经营手机与智能家居，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S093",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "智数码满300减20，每周五可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S094",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「米数码」经营手机与智能家居，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S095",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「果智能」经营手机与智能家居，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S096",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「果手机」经营手机与智能家居，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S097",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「智手机」经营手机与智能家居，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S098",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「简风尚」经营当季女装与基础款，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S098",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "简风尚满100减30，每周三可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S099",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「雅风尚」经营当季女装与基础款，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S100",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「素风尚」经营当季女装与基础款，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S101",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「素服饰」经营当季女装与基础款，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S102",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「简服饰」经营当季女装与基础款，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S103",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「悦集合店」经营当季女装与基础款，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S103",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "悦集合店满150减50，每周一可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S104",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「尚风尚」经营当季女装与基础款，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S105",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「摩女装」经营当季女装与基础款，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S106",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「雅服饰」经营当季女装与基础款，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S107",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「悦衣橱」经营当季女装与基础款，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S108",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「尚集合店」经营当季女装与基础款，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S109",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「摩衣橱」经营当季女装与基础款，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S110",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「雅女装」经营当季女装与基础款，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S111",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「尚女装」经营当季女装与基础款，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S112",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「摩风尚」经营当季女装与基础款，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S112",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "摩风尚满150减50，每周三可用。",
+    "status": "pending",
+    "source": "manual"
+  },
+  {
+    "store_code": "S113",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「摩集合店」经营当季女装与基础款，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S114",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「悦服饰」经营当季女装与基础款，支持会员积分与退换货。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S115",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「素集合店」经营当季女装与基础款，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S116",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「尚衣橱」经营当季女装与基础款，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S116",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "尚衣橱满350减20，每周五可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S117",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「尚服饰」经营当季女装与基础款，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S118",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「雅衣橱」经营当季女装与基础款，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S119",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「简集合店」经营当季女装与基础款，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S119",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "简集合店满200减50，每周一可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S120",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「素女装」经营当季女装与基础款，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S121",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「雅集合店」经营当季女装与基础款，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S122",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「悦女装」经营当季女装与基础款，支持会员积分与退换货。",
+    "status": "offline",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S123",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「素衣橱」经营当季女装与基础款，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S124",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「金配饰」经营银饰与轻珠宝，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S125",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「金饰品」经营银饰与轻珠宝，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S126",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「银首饰」经营银饰与轻珠宝，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S127",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「金首饰」经营银饰与轻珠宝，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S128",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「银配饰」经营银饰与轻珠宝，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S129",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「饰配饰」经营银饰与轻珠宝，支持会员积分与退换货。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S130",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「银饰品」经营银饰与轻珠宝，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S130",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "银饰品满250减30，每周五可用。",
+    "status": "pending",
+    "source": "manual"
+  },
+  {
+    "store_code": "S131",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「饰首饰」经营银饰与轻珠宝，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S132",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「银首饰（2店）」经营银饰与轻珠宝，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S132",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "银首饰（2店）满200减20，每周五可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S133",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「饰首饰（2店）」经营银饰与轻珠宝，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S134",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「肌护肤」经营国货彩妆集合，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S135",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「肌美妆」经营国货彩妆集合，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S136",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「花彩妆」经营国货彩妆集合，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S136",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "花彩妆满100减30，每周一可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S137",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「颜美妆」经营国货彩妆集合，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S138",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「肌彩妆」经营国货彩妆集合，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S138",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "肌彩妆满200减50，每周五可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S139",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「颜彩妆」经营国货彩妆集合，支持会员积分与退换货。",
+    "status": "offline",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S140",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「颜护肤」经营国货彩妆集合，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S140",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "颜护肤满250减50，每周三可用。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S141",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「花彩妆（2店）」经营国货彩妆集合，支持会员积分与退换货。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S142",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「拾咖啡」主推手冲咖啡，可堂食可外带。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S143",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「北手冲」主推手冲咖啡，可堂食可外带。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S144",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「初烘焙」主推手冲咖啡，可堂食可外带。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S145",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「山烘焙」主推手冲咖啡，可堂食可外带。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S146",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「北咖啡」主推手冲咖啡，可堂食可外带。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S146",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "北咖啡满350减30，每周一可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S147",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「初咖啡馆」主推手冲咖啡，可堂食可外带。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S148",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「奶冰淇淋」主打现烤蛋糕，环境舒适，适合一人食。有宝宝椅和儿童餐具。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S148",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "奶冰淇淋的现烤蛋糕，售价 52 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S148",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "奶冰淇淋的现烤蛋糕，售价 148 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S148",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "奶冰淇淋满250减20，每周一可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S149",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「冰甜品」以现烤蛋糕见长，出餐快，中午人比较多。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S149",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "冰甜品的现烤蛋糕，售价 88 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S149",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "冰甜品的现烤蛋糕，售价 124 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S149",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "冰甜品的现烤蛋糕，售价 84 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S149",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "冰甜品的现烤蛋糕，售价 132 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S150",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「冰蛋糕」以现烤蛋糕见长，出餐快，中午人比较多。设有亲子座位区。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S150",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "冰蛋糕的现烤蛋糕，售价 148 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S150",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "冰蛋糕的现烤蛋糕，售价 52 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S150",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "冰蛋糕满100减30，每周三可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S151",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「甜糖水」主打现烤蛋糕，环境舒适，适合一人食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S151",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "甜糖水的现烤蛋糕，售价 56 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S152",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「蜜糖水」主打现烤蛋糕，环境舒适，适合家庭聚餐。设有亲子座位区。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S152",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "蜜糖水的现烤蛋糕，售价 140 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S152",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "蜜糖水的现烤蛋糕，售价 76 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S152",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "蜜糖水的现烤蛋糕，售价 36 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S153",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「蜜蛋糕」主打现烤蛋糕，环境舒适，适合商务宴请。有宝宝椅和儿童餐具。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S153",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "蜜蛋糕的现烤蛋糕，售价 164 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S153",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "蜜蛋糕的现烤蛋糕，售价 144 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S153",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "蜜蛋糕的现烤蛋糕，售价 32 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S153",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "蜜蛋糕的现烤蛋糕，售价 92 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S154",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「型男装」经营商务休闲男装，支持会员积分与退换货。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S155",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「型休闲」经营商务休闲男装，支持会员积分与退换货。",
+    "status": "offline",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S155",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "型休闲满100减20，每周五可用。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S156",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「睿男装」经营商务休闲男装，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S157",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「尚休闲」经营商务休闲男装，支持会员积分与退换货。",
+    "status": "offline",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S158",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「绅休闲」经营商务休闲男装，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S159",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「睿休闲」经营商务休闲男装，支持会员积分与退换货。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S160",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「尚西装定制」经营商务休闲男装，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S160",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "尚西装定制满100减20，每周一可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S161",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「极休闲」经营商务休闲男装，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S161",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "极休闲满150减50，每周三可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S162",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「尚男装」经营商务休闲男装，支持会员积分与退换货。",
+    "status": "offline",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S163",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「型西装定制」经营商务休闲男装，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S164",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「极服饰」经营商务休闲男装，支持会员积分与退换货。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S165",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「绅西装定制」经营商务休闲男装，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S165",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "绅西装定制满150减20，每周一可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S166",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「极西装定制」经营商务休闲男装，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S167",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「绅服饰」经营商务休闲男装，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S167",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "绅服饰满200减20，每周三可用。",
+    "status": "pending",
+    "source": "manual"
+  },
+  {
+    "store_code": "S168",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「型服饰」经营商务休闲男装，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S169",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「睿服饰」经营商务休闲男装，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S169",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "睿服饰满150减30，每周一可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S170",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「睿西装定制」经营商务休闲男装，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S171",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「极男装」经营商务休闲男装，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S171",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "极男装满350减20，每周一可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S172",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「动健身装备」经营运动鞋服与户外装备，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S173",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「悦运动」经营运动鞋服与户外装备，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S173",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "悦运动满200减30，每周一可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S174",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「越户外」经营运动鞋服与户外装备，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S175",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「锐健身装备」经营运动鞋服与户外装备，支持会员积分与退换货。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S176",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「悦健身装备」经营运动鞋服与户外装备，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S177",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「动运动」经营运动鞋服与户外装备，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S178",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「动跑步」经营运动鞋服与户外装备，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S179",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「越健身装备」经营运动鞋服与户外装备，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S179",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "越健身装备满350减50，每周三可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S180",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「锐运动」经营运动鞋服与户外装备，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S181",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「悦跑步」经营运动鞋服与户外装备，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S182",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「动户外」经营运动鞋服与户外装备，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S182",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "动户外满150减50，每周五可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S183",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「越跑步」经营运动鞋服与户外装备，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S184",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「乐童趣」经营童装与亲子穿搭，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S184",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "乐童趣满300减30，每周三可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S185",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「小童装」经营童装与亲子穿搭，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S186",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「萌童装」经营童装与亲子穿搭，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S187",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「小童趣」经营童装与亲子穿搭，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S188",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「乐童装」经营童装与亲子穿搭，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S188",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "乐童装满300减50，每周五可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S189",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「萌kids」经营童装与亲子穿搭，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S190",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「小kids」经营童装与亲子穿搭，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S191",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「萌童品」经营童装与亲子穿搭，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S192",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「乐kids」经营童装与亲子穿搭，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S192",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "乐kids满200减20，每周五可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S193",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「小童品」经营童装与亲子穿搭，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S193",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "小童品满200减30，每周一可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S194",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「宝婴童」提供奶粉纸尿裤与童装，家长可陪同，周末建议提前预约。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S195",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「妈婴童」提供奶粉纸尿裤与童装，家长可陪同，周末建议提前预约。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S195",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "妈婴童满100减20，每周一可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S196",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「萌婴童」提供奶粉纸尿裤与童装，家长可陪同，周末建议提前预约。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S197",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「妈母婴」提供奶粉纸尿裤与童装，家长可陪同，周末建议提前预约。",
+    "status": "offline",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S198",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「萌母婴」提供奶粉纸尿裤与童装，家长可陪同，周末建议提前预约。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S199",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「宝母婴」提供奶粉纸尿裤与童装，家长可陪同，周末建议提前预约。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S200",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「智少儿英语」提供少儿英语课程，家长可陪同，周末建议提前预约。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S201",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「智教育」提供少儿英语课程，家长可陪同，周末建议提前预约。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S202",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「启早教」提供少儿英语课程，家长可陪同，周末建议提前预约。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S203",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「学教育」提供少儿英语课程，家长可陪同，周末建议提前预约。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S204",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「智早教」提供少儿英语课程，家长可陪同，周末建议提前预约。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S205",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「学早教」提供少儿英语课程，家长可陪同，周末建议提前预约。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S206",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「阅书店」经营图书与文创，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S206",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "阅书店满300减30，每周五可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S207",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「知书院」经营图书与文创，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S207",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "知书院满250减30，每周三可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S208",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「知书房」经营图书与文创，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S208",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "知书房满300减50，每周五可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S209",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「阅书院」经营图书与文创，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S210",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「尚食府」主打本地家常菜，环境舒适，适合商务宴请。店内提供儿童座椅和儿童游乐区，亲子友好。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S210",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "尚食府的本地家常菜，售价 60 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S210",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "尚食府的本地家常菜，售价 32 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S210",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "尚食府的本地家常菜，售价 152 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S211",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「尚厨房」主打本地家常菜，环境舒适，适合约会。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S211",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "尚厨房的本地家常菜，售价 68 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S211",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "尚厨房的本地家常菜，售价 72 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S211",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "尚厨房的本地家常菜，售价 72 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S211",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "尚厨房的本地家常菜，售价 64 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S212",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「聚食堂」主打本地家常菜，环境舒适，适合家庭聚餐。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S212",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "聚食堂的本地家常菜，售价 52 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S212",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "聚食堂的本地家常菜，售价 116 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S212",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "聚食堂的本地家常菜，售价 88 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S212",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "聚食堂满100减50，每周一可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S213",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「本人家」以本地家常菜见长，出餐快，中午人比较多。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S213",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "本人家的本地家常菜，售价 132 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S213",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "本人家的本地家常菜，售价 76 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S213",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "本人家的本地家常菜，售价 124 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S214",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「聚小馆」主打本地家常菜，环境舒适，适合朋友聚餐。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S214",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "聚小馆的本地家常菜，售价 120 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S214",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "聚小馆的本地家常菜，售价 36 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S214",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "聚小馆满250减50，每周五可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S215",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「小食府」主打本地家常菜，环境舒适，适合带娃出行。有宝宝椅和儿童餐具。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S215",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "小食府的本地家常菜，售价 88 元，每日限量。",
+    "status": "pending",
+    "source": "manual"
+  },
+  {
+    "store_code": "S215",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "小食府的本地家常菜，售价 92 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S215",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "小食府满150减20，每周三可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S216",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「家食府」以本地家常菜见长，出餐快，中午人比较多。有宝宝椅和儿童餐具。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S216",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "家食府的本地家常菜，售价 32 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S216",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "家食府的本地家常菜，售价 64 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S216",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "家食府的本地家常菜，售价 136 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S217",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「聚味道」以本地家常菜见长，出餐快，中午人比较多。店内提供儿童座椅和儿童游乐区，亲子友好。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S217",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "聚味道的本地家常菜，售价 144 元，适合两人分食。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S217",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "聚味道的本地家常菜，售价 112 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S218",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「小餐厅」主打本地家常菜，环境舒适，适合一人食。设有亲子座位区。",
+    "status": "offline",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S218",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "小餐厅的本地家常菜，售价 84 元，每日限量。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S218",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "小餐厅的本地家常菜，售价 52 元，适合两人分食。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S218",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "小餐厅的本地家常菜，售价 100 元，回头客必点。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S218",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "小餐厅的本地家常菜，售价 104 元，点单率最高。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S218",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "小餐厅满300减20，每周一可用。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S219",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「小食堂」主打本地家常菜，环境舒适，适合带娃出行。有宝宝椅和儿童餐具。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S219",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "小食堂的本地家常菜，售价 144 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S219",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "小食堂的本地家常菜，售价 36 元，点单率最高。",
+    "status": "pending",
+    "source": "manual"
+  },
+  {
+    "store_code": "S220",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「新人家」主打本地家常菜，环境舒适，适合约会。有宝宝椅和儿童餐具。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S220",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "新人家的本地家常菜，售价 48 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S220",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "新人家的本地家常菜，售价 144 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S220",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "新人家的本地家常菜，售价 152 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S220",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "新人家满350减50，每周五可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S221",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「家人家」主打本地家常菜，环境舒适，适合约会。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S221",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "家人家的本地家常菜，售价 140 元，点单率最高。",
+    "status": "pending",
+    "source": "manual"
+  },
+  {
+    "store_code": "S221",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "家人家的本地家常菜，售价 144 元，回头客必点。",
+    "status": "pending",
+    "source": "manual"
+  },
+  {
+    "store_code": "S221",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "家人家满300减20，每周三可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S222",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「味厨房」以本地家常菜见长，出餐快，中午人比较多。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S222",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "味厨房的本地家常菜，售价 60 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S222",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "味厨房满200减30，每周五可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S223",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「家餐厅」主打本地家常菜，环境舒适，适合一人食。店内提供儿童座椅和儿童游乐区，亲子友好。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S223",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "家餐厅的本地家常菜，售价 64 元，回头客必点。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S223",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "家餐厅的本地家常菜，售价 164 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S223",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "家餐厅满150减30，每周三可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S224",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「食小馆」以本地家常菜见长，出餐快，中午人比较多。有宝宝椅和儿童餐具。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S224",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "食小馆的本地家常菜，售价 68 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S225",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「尚餐厅」主打本地家常菜，环境舒适，适合朋友聚餐。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S225",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "尚餐厅的本地家常菜，售价 128 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S225",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "尚餐厅的本地家常菜，售价 108 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S225",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "尚餐厅的本地家常菜，售价 160 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S225",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "尚餐厅的本地家常菜，售价 152 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S225",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "尚餐厅满150减30，每周一可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S226",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「小烧」以本地家常菜见长，出餐快，中午人比较多。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S226",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "小烧的本地家常菜，售价 72 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S226",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "小烧的本地家常菜，售价 148 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S226",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "小烧的本地家常菜，售价 80 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S226",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "小烧的本地家常菜，售价 84 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S227",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「新食堂」主打本地家常菜，环境舒适，适合朋友聚餐。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S227",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "新食堂的本地家常菜，售价 104 元，回头客必点。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S227",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "新食堂的本地家常菜，售价 76 元，适合两人分食。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S227",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "新食堂满300减20，每周五可用。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S228",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「食厨房」主打本地家常菜，环境舒适，适合带娃出行。设有亲子座位区。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S228",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "食厨房的本地家常菜，售价 68 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S228",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "食厨房的本地家常菜，售价 88 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S229",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「尚小馆」主打本地家常菜，环境舒适，适合商务宴请。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S229",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "尚小馆的本地家常菜，售价 28 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S229",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "尚小馆的本地家常菜，售价 100 元，回头客必点。",
+    "status": "pending",
+    "source": "manual"
+  },
+  {
+    "store_code": "S229",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "尚小馆满250减50，每周五可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S230",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「食餐厅」主打本地家常菜，环境舒适，适合商务宴请。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S230",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "食餐厅的本地家常菜，售价 148 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S230",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "食餐厅的本地家常菜，售价 52 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S230",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "食餐厅的本地家常菜，售价 72 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S230",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "食餐厅满300减30，每周一可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S231",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「新味道」主打本地家常菜，环境舒适，适合商务宴请。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S231",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "新味道的本地家常菜，售价 32 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S231",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "新味道的本地家常菜，售价 84 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S231",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "新味道的本地家常菜，售价 112 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S232",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「新厨房」以本地家常菜见长，出餐快，中午人比较多。设有亲子座位区。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S232",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "新厨房的本地家常菜，售价 68 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S233",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「本食堂」以本地家常菜见长，出餐快，中午人比较多。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S233",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "本食堂的本地家常菜，售价 112 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S233",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "本食堂的本地家常菜，售价 144 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S233",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "本食堂的本地家常菜，售价 52 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S233",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "本食堂的本地家常菜，售价 76 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S234",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「聚餐厅」主打本地家常菜，环境舒适，适合一人食。设有亲子座位区。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S234",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "聚餐厅的本地家常菜，售价 56 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S234",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "聚餐厅的本地家常菜，售价 28 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S235",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「尚味道」主打本地家常菜，环境舒适，适合带娃出行。设有亲子座位区。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S235",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "尚味道的本地家常菜，售价 92 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S235",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "尚味道的本地家常菜，售价 104 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S236",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「本小馆」以本地家常菜见长，出餐快，中午人比较多。设有亲子座位区。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S236",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "本小馆的本地家常菜，售价 164 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S236",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "本小馆的本地家常菜，售价 152 元，点单率最高。",
+    "status": "pending",
+    "source": "manual"
+  },
+  {
+    "store_code": "S236",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "本小馆的本地家常菜，售价 112 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S236",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "本小馆满250减30，每周五可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S237",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「尚烧」以本地家常菜见长，出餐快，中午人比较多。店内提供儿童座椅和儿童游乐区，亲子友好。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S237",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "尚烧的本地家常菜，售价 96 元，适合两人分食。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S237",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "尚烧的本地家常菜，售价 64 元，回头客必点。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S238",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「味小馆」以本地家常菜见长，出餐快，中午人比较多。店内提供儿童座椅和儿童游乐区，亲子友好。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S238",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "味小馆的本地家常菜，售价 112 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S238",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "味小馆满300减20，每周一可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S239",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「聚人家」以本地家常菜见长，出餐快，中午人比较多。店内提供儿童座椅和儿童游乐区，亲子友好。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S239",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "聚人家的本地家常菜，售价 140 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S239",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "聚人家的本地家常菜，售价 144 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S239",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "聚人家的本地家常菜，售价 80 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S239",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "聚人家满150减30，每周三可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S240",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「家味道」主打本地家常菜，环境舒适，适合带娃出行。设有亲子座位区。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S240",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "家味道的本地家常菜，售价 60 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S241",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「本烧」主打本地家常菜，环境舒适，适合朋友聚餐。店内提供儿童座椅和儿童游乐区，亲子友好。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S241",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "本烧的本地家常菜，售价 104 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S241",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "本烧的本地家常菜，售价 108 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S241",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "本烧的本地家常菜，售价 144 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S241",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "本烧的本地家常菜，售价 92 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S241",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "本烧满350减30，每周三可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S242",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「味烧」主打本地家常菜，环境舒适，适合约会。店内提供儿童座椅和儿童游乐区，亲子友好。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S242",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "味烧的本地家常菜，售价 108 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S242",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "味烧的本地家常菜，售价 124 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S243",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「聚厨房」主打本地家常菜，环境舒适，适合一人食。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S243",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "聚厨房的本地家常菜，售价 88 元，点单率最高。",
+    "status": "pending",
+    "source": "manual"
+  },
+  {
+    "store_code": "S244",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「新餐厅」主打本地家常菜，环境舒适，适合一人食。设有亲子座位区。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S244",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "新餐厅的本地家常菜，售价 156 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S244",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "新餐厅的本地家常菜，售价 160 元，每日限量。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S244",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "新餐厅的本地家常菜，售价 164 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S244",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "新餐厅满300减30，每周三可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S245",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「小味道」以本地家常菜见长，出餐快，中午人比较多。有宝宝椅和儿童餐具。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S245",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "小味道的本地家常菜，售价 32 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S245",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "小味道的本地家常菜，售价 36 元，回头客必点。",
+    "status": "pending",
+    "source": "manual"
+  },
+  {
+    "store_code": "S245",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "小味道的本地家常菜，售价 64 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S245",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "小味道的本地家常菜，售价 44 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S246",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「尚食堂」主打本地家常菜，环境舒适，适合带娃出行。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S246",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "尚食堂的本地家常菜，售价 84 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S246",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "尚食堂的本地家常菜，售价 64 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S246",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "尚食堂的本地家常菜，售价 92 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S246",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "尚食堂的本地家常菜，售价 40 元，回头客必点。",
+    "status": "pending",
+    "source": "manual"
+  },
+  {
+    "store_code": "S247",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「本味道」主打本地家常菜，环境舒适，适合一人食。有宝宝椅和儿童餐具。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S247",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "本味道的本地家常菜，售价 116 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S247",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "本味道的本地家常菜，售价 52 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S247",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "本味道的本地家常菜，售价 84 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S248",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「聚食府」主打本地家常菜，环境舒适，适合约会。店内提供儿童座椅和儿童游乐区，亲子友好。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S248",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "聚食府的本地家常菜，售价 156 元，每日限量。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S248",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "聚食府的本地家常菜，售价 108 元，每日限量。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S248",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "聚食府的本地家常菜，售价 128 元，点单率最高。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S248",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "聚食府的本地家常菜，售价 44 元，每日限量。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S248",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "聚食府满100减20，每周三可用。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S249",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「聚烧」以本地家常菜见长，出餐快，中午人比较多。有宝宝椅和儿童餐具。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S249",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "聚烧的本地家常菜，售价 164 元，回头客必点。",
+    "status": "pending",
+    "source": "manual"
+  },
+  {
+    "store_code": "S249",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "聚烧的本地家常菜，售价 120 元，适合两人分食。",
+    "status": "pending",
+    "source": "manual"
+  },
+  {
+    "store_code": "S250",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「宜家饰」经营家居软装，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S250",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "宜家饰满150减30，每周一可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S251",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「宜生活馆」经营家居软装，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S252",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「木家饰」经营家居软装，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S253",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「木家居」经营家居软装，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S254",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「木生活馆」经营家居软装，支持会员积分与退换货。",
+    "status": "offline",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S255",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「宜家居」经营家居软装，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S256",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「家生活馆」经营家居软装，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S256",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "家生活馆满150减50，每周一可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S257",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「家生活馆（2店）」经营家居软装，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S258",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「家家饰（2店）」经营家居软装，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S259",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「木生活馆（2店）」经营家居软装，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S260",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「华手机」经营手机与智能家居，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S261",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「华体验店」经营手机与智能家居，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S262",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「果体验店」经营手机与智能家居，支持会员积分与退换货。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S262",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "果体验店满350减20，每周一可用。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S263",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「智体验店」经营手机与智能家居，支持会员积分与退换货。",
+    "status": "offline",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S264",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「果数码」经营手机与智能家居，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S265",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「华数码」经营手机与智能家居，支持会员积分与退换货。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S265",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "华数码满350减30，每周三可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S266",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「米体验店」经营手机与智能家居，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S267",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「米手机」经营手机与智能家居，支持会员积分与退换货。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S267",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "米手机满200减20，每周三可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S268",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「奇儿童乐园」提供淘气堡与蹦床，家长可陪同，周末建议提前预约。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S269",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「奇乐园」提供淘气堡与蹦床，家长可陪同，周末建议提前预约。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S270",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「奇游乐」提供淘气堡与蹦床，家长可陪同，周末建议提前预约。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S271",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「童儿童乐园」提供淘气堡与蹦床，家长可陪同，周末建议提前预约。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S272",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「味人家」以本地家常菜见长，出餐快，中午人比较多。设有亲子座位区。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S272",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "味人家的本地家常菜，售价 120 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S272",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "味人家满100减30，每周五可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S273",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「本厨房」以本地家常菜见长，出餐快，中午人比较多。店内提供儿童座椅和儿童游乐区，亲子友好。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S273",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "本厨房的本地家常菜，售价 60 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S273",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "本厨房的本地家常菜，售价 40 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S274",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「食味道」主打本地家常菜，环境舒适，适合带娃出行。设有亲子座位区。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S274",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "食味道的本地家常菜，售价 120 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S274",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "食味道满350减20，每周五可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S275",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「小厨房」主打本地家常菜，环境舒适，适合家庭聚餐。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S275",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "小厨房的本地家常菜，售价 128 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S276",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「尚人家」以本地家常菜见长，出餐快，中午人比较多。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S276",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "尚人家的本地家常菜，售价 140 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S276",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "尚人家的本地家常菜，售价 140 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S276",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "尚人家的本地家常菜，售价 108 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S276",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "尚人家的本地家常菜，售价 100 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S277",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「新食府」主打本地家常菜，环境舒适，适合朋友聚餐。店内提供儿童座椅和儿童游乐区，亲子友好。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S277",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "新食府的本地家常菜，售价 52 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S277",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "新食府的本地家常菜，售价 132 元，每日限量。",
+    "status": "pending",
+    "source": "manual"
+  },
+  {
+    "store_code": "S277",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "新食府的本地家常菜，售价 152 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S277",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "新食府的本地家常菜，售价 124 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S278",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「新烧」主打本地家常菜，环境舒适，适合一人食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S278",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "新烧的本地家常菜，售价 128 元，适合两人分食。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S278",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "新烧的本地家常菜，售价 96 元，每日限量。",
+    "status": "pending",
+    "source": "manual"
+  },
+  {
+    "store_code": "S278",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "新烧的本地家常菜，售价 36 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S279",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「家厨房」主打本地家常菜，环境舒适，适合商务宴请。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S279",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "家厨房的本地家常菜，售价 80 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S279",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "家厨房的本地家常菜，售价 156 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S279",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "家厨房满300减30，每周一可用。",
+    "status": "pending",
+    "source": "manual"
+  },
+  {
+    "store_code": "S280",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「味食堂」主打本地家常菜，环境舒适，适合约会。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S280",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "味食堂的本地家常菜，售价 32 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S280",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "味食堂的本地家常菜，售价 72 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S281",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「家食堂」以本地家常菜见长，出餐快，中午人比较多。设有亲子座位区。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S281",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "家食堂的本地家常菜，售价 132 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S281",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "家食堂的本地家常菜，售价 112 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S281",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "家食堂的本地家常菜，售价 36 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S281",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "家食堂的本地家常菜，售价 60 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S282",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「小人家」主打本地家常菜，环境舒适，适合一人食。店内提供儿童座椅和儿童游乐区，亲子友好。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S282",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "小人家的本地家常菜，售价 76 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S282",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "小人家的本地家常菜，售价 36 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S282",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "小人家的本地家常菜，售价 28 元，每日限量。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S283",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「家小馆」以本地家常菜见长，出餐快，中午人比较多。设有亲子座位区。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S283",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "家小馆的本地家常菜，售价 160 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S283",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "家小馆的本地家常菜，售价 112 元，每日限量。",
+    "status": "pending",
+    "source": "manual"
+  },
+  {
+    "store_code": "S284",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「食人家」以本地家常菜见长，出餐快，中午人比较多。有宝宝椅和儿童餐具。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S284",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "食人家的本地家常菜，售价 96 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S284",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "食人家的本地家常菜，售价 120 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S284",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "食人家的本地家常菜，售价 92 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S284",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "食人家的本地家常菜，售价 40 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S285",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「味餐厅」主打本地家常菜，环境舒适，适合带娃出行。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S285",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "味餐厅的本地家常菜，售价 76 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S285",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "味餐厅的本地家常菜，售价 80 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S286",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「新小馆」主打本地家常菜，环境舒适，适合一人食。有宝宝椅和儿童餐具。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S286",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "新小馆的本地家常菜，售价 144 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S286",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "新小馆的本地家常菜，售价 116 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S286",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "新小馆的本地家常菜，售价 60 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S286",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "新小馆的本地家常菜，售价 36 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S287",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「食烧」以本地家常菜见长，出餐快，中午人比较多。有宝宝椅和儿童餐具。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S287",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "食烧的本地家常菜，售价 80 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S288",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「本食府」主打本地家常菜，环境舒适，适合带娃出行。设有亲子座位区。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S288",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "本食府的本地家常菜，售价 88 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S288",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "本食府的本地家常菜，售价 44 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S288",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "本食府的本地家常菜，售价 132 元，每日限量。",
+    "status": "pending",
+    "source": "manual"
+  },
+  {
+    "store_code": "S288",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "本食府的本地家常菜，售价 120 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S289",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「家烧」以本地家常菜见长，出餐快，中午人比较多。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S289",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "家烧的本地家常菜，售价 160 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S289",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "家烧的本地家常菜，售价 148 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S289",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "家烧的本地家常菜，售价 136 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S289",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "家烧的本地家常菜，售价 156 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S290",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「本餐厅」以本地家常菜见长，出餐快，中午人比较多。设有亲子座位区。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S290",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "本餐厅的本地家常菜，售价 124 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S290",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "本餐厅的本地家常菜，售价 64 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S290",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "本餐厅的本地家常菜，售价 60 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S291",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「味食府」主打本地家常菜，环境舒适，适合约会。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S291",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "味食府的本地家常菜，售价 64 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S291",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "味食府的本地家常菜，售价 124 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S292",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「小烧（2店）」主打本地家常菜，环境舒适，适合带娃出行。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S292",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "小烧（2店）的本地家常菜，售价 96 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S293",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「尚食堂（2店）」主打本地家常菜，环境舒适，适合一人食。设有亲子座位区。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S293",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "尚食堂（2店）的本地家常菜，售价 96 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S293",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "尚食堂（2店）的本地家常菜，售价 112 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S293",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "尚食堂（2店）的本地家常菜，售价 92 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S294",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「聚小馆（2店）」以本地家常菜见长，出餐快，中午人比较多。店内提供儿童座椅和儿童游乐区，亲子友好。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S294",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "聚小馆（2店）的本地家常菜，售价 112 元，每日限量。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S294",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "聚小馆（2店）的本地家常菜，售价 104 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S294",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "聚小馆（2店）满100减30，每周三可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S295",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「尚味道（2店）」以本地家常菜见长，出餐快，中午人比较多。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S295",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "尚味道（2店）的本地家常菜，售价 56 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S295",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "尚味道（2店）的本地家常菜，售价 164 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S295",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "尚味道（2店）的本地家常菜，售价 156 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S296",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「本食堂（2店）」主打本地家常菜，环境舒适，适合约会。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S296",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "本食堂（2店）的本地家常菜，售价 148 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S296",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "本食堂（2店）的本地家常菜，售价 140 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S296",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "本食堂（2店）的本地家常菜，售价 128 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S296",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "本食堂（2店）的本地家常菜，售价 84 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S296",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "本食堂（2店）满300减30，每周一可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S297",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「本食堂（3店）」主打本地家常菜，环境舒适，适合家庭聚餐。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S297",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "本食堂（3店）的本地家常菜，售价 160 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S297",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "本食堂（3店）的本地家常菜，售价 140 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S297",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "本食堂（3店）满150减30，每周五可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S298",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「本人家（2店）」以本地家常菜见长，出餐快，中午人比较多。设有亲子座位区。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S298",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "本人家（2店）的本地家常菜，售价 100 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S298",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "本人家（2店）的本地家常菜，售价 28 元，点单率最高。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S299",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「新味道（2店）」主打本地家常菜，环境舒适，适合朋友聚餐。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S299",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "新味道（2店）的本地家常菜，售价 116 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S299",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "新味道（2店）的本地家常菜，售价 132 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S299",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "新味道（2店）的本地家常菜，售价 92 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S300",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「尚烧（2店）」以本地家常菜见长，出餐快，中午人比较多。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S300",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "尚烧（2店）的本地家常菜，售价 48 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S301",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「尚餐厅（2店）」主打本地家常菜，环境舒适，适合商务宴请。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S301",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "尚餐厅（2店）的本地家常菜，售价 44 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S301",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "尚餐厅（2店）的本地家常菜，售价 120 元，每日限量。",
+    "status": "pending",
+    "source": "manual"
+  },
+  {
+    "store_code": "S302",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「本烧（2店）」以本地家常菜见长，出餐快，中午人比较多。有宝宝椅和儿童餐具。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S302",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "本烧（2店）的本地家常菜，售价 104 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S302",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "本烧（2店）的本地家常菜，售价 68 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S303",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「食食堂（2店）」主打本地家常菜，环境舒适，适合家庭聚餐。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S303",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "食食堂（2店）的本地家常菜，售价 32 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S303",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "食食堂（2店）的本地家常菜，售价 60 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S303",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "食食堂（2店）的本地家常菜，售价 40 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S304",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「本食府（2店）」以本地家常菜见长，出餐快，中午人比较多。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S304",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "本食府（2店）的本地家常菜，售价 156 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S305",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「味食堂（2店）」以本地家常菜见长，出餐快，中午人比较多。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S305",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "味食堂（2店）的本地家常菜，售价 148 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S305",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "味食堂（2店）的本地家常菜，售价 44 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S305",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "味食堂（2店）的本地家常菜，售价 40 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S306",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「食食堂（3店）」主打本地家常菜，环境舒适，适合家庭聚餐。有宝宝椅和儿童餐具。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S306",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "食食堂（3店）的本地家常菜，售价 100 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S307",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「味食堂（3店）」以本地家常菜见长，出餐快，中午人比较多。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S307",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "味食堂（3店）的本地家常菜，售价 148 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S307",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "味食堂（3店）的本地家常菜，售价 60 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S307",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "味食堂（3店）的本地家常菜，售价 36 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S308",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「新人家（2店）」主打本地家常菜，环境舒适，适合家庭聚餐。有宝宝椅和儿童餐具。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S308",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "新人家（2店）的本地家常菜，售价 92 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S308",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "新人家（2店）的本地家常菜，售价 32 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S308",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "新人家（2店）的本地家常菜，售价 84 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S308",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "新人家（2店）的本地家常菜，售价 68 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S309",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「本食府（3店）」主打本地家常菜，环境舒适，适合约会。店内提供儿童座椅和儿童游乐区，亲子友好。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S309",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "本食府（3店）的本地家常菜，售价 156 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S309",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "本食府（3店）的本地家常菜，售价 112 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S309",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "本食府（3店）的本地家常菜，售价 32 元，点单率最高。",
+    "status": "pending",
+    "source": "manual"
+  },
+  {
+    "store_code": "S309",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "本食府（3店）的本地家常菜，售价 68 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S310",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「万国际影城」IMAX 影厅，支持线上购票。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S311",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「万影城」IMAX 影厅，支持线上购票。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S311",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "万影城满300减20，每周三可用。",
+    "status": "pending",
+    "source": "manual"
+  },
+  {
+    "store_code": "S312",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「潮电玩城」电玩与密室，支持线上购票。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S313",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「玩电玩城」电玩与密室，支持线上购票。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S314",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「酷密室」电玩与密室，支持线上购票。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S315",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「玩密室」电玩与密室，支持线上购票。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S316",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「玩娱乐」电玩与密室，支持线上购票。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S316",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "玩娱乐满300减50，每周三可用。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S317",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「潮密室」电玩与密室，支持线上购票。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S318",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「超运动馆」提供团课与私教，需提前预约。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S319",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「型运动馆」提供团课与私教，需提前预约。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S320",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「超健身俱乐部」提供团课与私教，需提前预约。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S321",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「型健身」提供团课与私教，需提前预约。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S322",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「尚厨房（2店）」主打本地家常菜，环境舒适，适合商务宴请。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S322",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "尚厨房（2店）的本地家常菜，售价 148 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S322",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "尚厨房（2店）的本地家常菜，售价 60 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S322",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "尚厨房（2店）的本地家常菜，售价 140 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S322",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "尚厨房（2店）满200减20，每周一可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S323",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「新味道（3店）」以本地家常菜见长，出餐快，中午人比较多。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S323",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "新味道（3店）的本地家常菜，售价 28 元，回头客必点。",
+    "status": "pending",
+    "source": "manual"
+  },
+  {
+    "store_code": "S323",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "新味道（3店）的本地家常菜，售价 92 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S323",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "新味道（3店）的本地家常菜，售价 144 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S324",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「本食府（4店）」以本地家常菜见长，出餐快，中午人比较多。店内提供儿童座椅和儿童游乐区，亲子友好。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S324",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "本食府（4店）的本地家常菜，售价 156 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S324",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "本食府（4店）的本地家常菜，售价 36 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S324",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "本食府（4店）满300减20，每周三可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S325",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「聚味道（2店）」主打本地家常菜，环境舒适，适合带娃出行。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S325",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "聚味道（2店）的本地家常菜，售价 32 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S326",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「本餐厅（2店）」主打本地家常菜，环境舒适，适合带娃出行。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S326",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "本餐厅（2店）的本地家常菜，售价 84 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S327",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「新小馆（2店）」主打本地家常菜，环境舒适，适合朋友聚餐。有宝宝椅和儿童餐具。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S327",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "新小馆（2店）的本地家常菜，售价 128 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S328",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「尚食堂（3店）」以本地家常菜见长，出餐快，中午人比较多。有宝宝椅和儿童餐具。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S328",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "尚食堂（3店）的本地家常菜，售价 112 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S328",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "尚食堂（3店）的本地家常菜，售价 140 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S328",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "尚食堂（3店）的本地家常菜，售价 92 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S329",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「尚餐厅（3店）」主打本地家常菜，环境舒适，适合带娃出行。有宝宝椅和儿童餐具。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S329",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "尚餐厅（3店）的本地家常菜，售价 52 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S329",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "尚餐厅（3店）的本地家常菜，售价 56 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S329",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "尚餐厅（3店）的本地家常菜，售价 68 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S330",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「本人家（3店）」以本地家常菜见长，出餐快，中午人比较多。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S330",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "本人家（3店）的本地家常菜，售价 84 元，适合两人分食。",
+    "status": "pending",
+    "source": "manual"
+  },
+  {
+    "store_code": "S330",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "本人家（3店）的本地家常菜，售价 160 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S330",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "本人家（3店）的本地家常菜，售价 44 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S330",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "本人家（3店）的本地家常菜，售价 128 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S331",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「新厨房（2店）」主打本地家常菜，环境舒适，适合一人食。设有亲子座位区。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S331",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "新厨房（2店）的本地家常菜，售价 136 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S331",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "新厨房（2店）的本地家常菜，售价 68 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S332",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「小食府（2店）」主打本地家常菜，环境舒适，适合家庭聚餐。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S332",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "小食府（2店）的本地家常菜，售价 156 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S332",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "小食府（2店）的本地家常菜，售价 96 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S332",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "小食府（2店）的本地家常菜，售价 120 元，适合两人分食。",
+    "status": "pending",
+    "source": "manual"
+  },
+  {
+    "store_code": "S332",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "小食府（2店）满300减20，每周三可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S333",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「味食府（2店）」以本地家常菜见长，出餐快，中午人比较多。店内提供儿童座椅和儿童游乐区，亲子友好。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S333",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "味食府（2店）的本地家常菜，售价 156 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S333",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "味食府（2店）满300减30，每周三可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S334",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「新人家（3店）」以本地家常菜见长，出餐快，中午人比较多。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S334",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "新人家（3店）的本地家常菜，售价 72 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S334",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "新人家（3店）的本地家常菜，售价 124 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S334",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "新人家（3店）的本地家常菜，售价 44 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S334",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "新人家（3店）的本地家常菜，售价 48 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S335",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「聚人家（2店）」以本地家常菜见长，出餐快，中午人比较多。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S335",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "聚人家（2店）的本地家常菜，售价 80 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S335",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "聚人家（2店）的本地家常菜，售价 36 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S336",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「尚人家（2店）」主打本地家常菜，环境舒适，适合约会。设有亲子座位区。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S336",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "尚人家（2店）的本地家常菜，售价 80 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S336",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "尚人家（2店）的本地家常菜，售价 144 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S336",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "尚人家（2店）的本地家常菜，售价 76 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S337",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「本食府（5店）」以本地家常菜见长，出餐快，中午人比较多。店内提供儿童座椅和儿童游乐区，亲子友好。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S337",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "本食府（5店）的本地家常菜，售价 156 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S337",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "本食府（5店）的本地家常菜，售价 88 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S337",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "本食府（5店）的本地家常菜，售价 160 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S337",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "本食府（5店）的本地家常菜，售价 136 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S337",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "本食府（5店）满300减20，每周五可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S338",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「尚小馆（2店）」以本地家常菜见长，出餐快，中午人比较多。有宝宝椅和儿童餐具。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S338",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "尚小馆（2店）的本地家常菜，售价 84 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S338",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "尚小馆（2店）的本地家常菜，售价 108 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S338",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "尚小馆（2店）的本地家常菜，售价 100 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S339",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「本味道（2店）」以本地家常菜见长，出餐快，中午人比较多。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S339",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "本味道（2店）的本地家常菜，售价 72 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S340",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「家小馆（2店）」以本地家常菜见长，出餐快，中午人比较多。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S340",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "家小馆（2店）的本地家常菜，售价 36 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S341",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「尚小馆（3店）」以本地家常菜见长，出餐快，中午人比较多。设有亲子座位区。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S341",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "尚小馆（3店）的本地家常菜，售价 160 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S341",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "尚小馆（3店）的本地家常菜，售价 96 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S341",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "尚小馆（3店）的本地家常菜，售价 56 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S341",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "尚小馆（3店）的本地家常菜，售价 140 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S342",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「本烧（3店）」主打本地家常菜，环境舒适，适合家庭聚餐。店内提供儿童座椅和儿童游乐区，亲子友好。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S342",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "本烧（3店）的本地家常菜，售价 104 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S343",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「小味道（2店）」以本地家常菜见长，出餐快，中午人比较多。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S343",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "小味道（2店）的本地家常菜，售价 48 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S343",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "小味道（2店）的本地家常菜，售价 88 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S343",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "小味道（2店）满150减30，每周三可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S344",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「小餐厅（2店）」以本地家常菜见长，出餐快，中午人比较多。有宝宝椅和儿童餐具。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S344",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "小餐厅（2店）的本地家常菜，售价 148 元，回头客必点。",
+    "status": "pending",
+    "source": "manual"
+  },
+  {
+    "store_code": "S344",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "小餐厅（2店）的本地家常菜，售价 116 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S344",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "小餐厅（2店）满150减30，每周五可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S345",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「新餐厅（2店）」以本地家常菜见长，出餐快，中午人比较多。设有亲子座位区。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S345",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "新餐厅（2店）的本地家常菜，售价 164 元，每日限量。",
+    "status": "pending",
+    "source": "manual"
+  },
+  {
+    "store_code": "S345",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "新餐厅（2店）的本地家常菜，售价 164 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S345",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "新餐厅（2店）的本地家常菜，售价 120 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S346",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「小烧（3店）」以本地家常菜见长，出餐快，中午人比较多。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S346",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "小烧（3店）的本地家常菜，售价 80 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S346",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "小烧（3店）的本地家常菜，售价 88 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S346",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "小烧（3店）的本地家常菜，售价 128 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S347",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「新味道（4店）」以本地家常菜见长，出餐快，中午人比较多。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S347",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "新味道（4店）的本地家常菜，售价 136 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S347",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "新味道（4店）的本地家常菜，售价 140 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S347",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "新味道（4店）的本地家常菜，售价 128 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S348",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「本烧（4店）」以本地家常菜见长，出餐快，中午人比较多。设有亲子座位区。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S348",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "本烧（4店）的本地家常菜，售价 28 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S348",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "本烧（4店）的本地家常菜，售价 148 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S348",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "本烧（4店）的本地家常菜，售价 112 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S348",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "本烧（4店）的本地家常菜，售价 96 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S348",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "本烧（4店）满300减50，每周五可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S349",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「新烧（2店）」以本地家常菜见长，出餐快，中午人比较多。设有亲子座位区。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S349",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "新烧（2店）的本地家常菜，售价 128 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S349",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "新烧（2店）的本地家常菜，售价 108 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S350",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「家食堂（2店）」主打本地家常菜，环境舒适，适合家庭聚餐。店内提供儿童座椅和儿童游乐区，亲子友好。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S350",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "家食堂（2店）的本地家常菜，售价 84 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S350",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "家食堂（2店）的本地家常菜，售价 140 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S350",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "家食堂（2店）的本地家常菜，售价 68 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S351",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「尚餐厅（4店）」主打本地家常菜，环境舒适，适合一人食。",
+    "status": "offline",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S351",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "尚餐厅（4店）的本地家常菜，售价 96 元，点单率最高。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S351",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "尚餐厅（4店）的本地家常菜，售价 124 元，每日限量。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S351",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "尚餐厅（4店）的本地家常菜，售价 112 元，点单率最高。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S352",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「超健身」提供团课与私教，需提前预约。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S352",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "超健身满350减30，每周一可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S353",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「力健身俱乐部」提供团课与私教，需提前预约。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S354",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「型健身俱乐部」提供团课与私教，需提前预约。",
+    "status": "offline",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S355",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「力运动馆」提供团课与私教，需提前预约。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S356",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「力健身」提供团课与私教，需提前预约。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S357",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「型运动馆（2店）」提供团课与私教，需提前预约。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S358",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「美养生馆」提供皮肤护理，需提前预约。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S359",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「焕养生馆」提供皮肤护理，需提前预约。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S360",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「焕美容」提供皮肤护理，需提前预约。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S361",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「颜美容」提供皮肤护理，需提前预约。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S362",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「焕SPA」提供皮肤护理，需提前预约。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S363",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「美SPA」提供皮肤护理，需提前预约。",
+    "status": "offline",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S364",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「颜SPA」提供皮肤护理，需提前预约。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S365",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「颜养生馆」提供皮肤护理，需提前预约。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S365",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "颜养生馆满100减50，每周三可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S366",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「唱KTV」主题包厢，支持线上购票。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S367",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「乐量贩KTV」主题包厢，支持线上购票。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S367",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "乐量贩KTV满150减20，每周五可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S368",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「聚食府（2店）」以本地家常菜见长，出餐快，中午人比较多。设有亲子座位区。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S368",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "聚食府（2店）的本地家常菜，售价 80 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S368",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "聚食府（2店）的本地家常菜，售价 156 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S368",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "聚食府（2店）的本地家常菜，售价 104 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S368",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "聚食府（2店）的本地家常菜，售价 128 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S368",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "聚食府（2店）满300减50，每周五可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S369",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「食小馆（2店）」以本地家常菜见长，出餐快，中午人比较多。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S369",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "食小馆（2店）的本地家常菜，售价 36 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S370",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「聚餐厅（2店）」主打本地家常菜，环境舒适，适合一人食。有宝宝椅和儿童餐具。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S370",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "聚餐厅（2店）的本地家常菜，售价 44 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S370",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "聚餐厅（2店）的本地家常菜，售价 152 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S371",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「食烧（2店）」以本地家常菜见长，出餐快，中午人比较多。设有亲子座位区。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S371",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "食烧（2店）的本地家常菜，售价 160 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S371",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "食烧（2店）的本地家常菜，售价 48 元，点单率最高。",
+    "status": "pending",
+    "source": "manual"
+  },
+  {
+    "store_code": "S371",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "食烧（2店）的本地家常菜，售价 108 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S372",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「食餐厅（2店）」以本地家常菜见长，出餐快，中午人比较多。店内提供儿童座椅和儿童游乐区，亲子友好。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S372",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "食餐厅（2店）的本地家常菜，售价 88 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S372",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "食餐厅（2店）的本地家常菜，售价 144 元，点单率最高。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S372",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "食餐厅（2店）的本地家常菜，售价 152 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S372",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "食餐厅（2店）的本地家常菜，售价 160 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S373",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「新味道（5店）」以本地家常菜见长，出餐快，中午人比较多。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S373",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "新味道（5店）的本地家常菜，售价 36 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S373",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "新味道（5店）的本地家常菜，售价 120 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S373",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "新味道（5店）的本地家常菜，售价 68 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S374",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「本食堂（4店）」以本地家常菜见长，出餐快，中午人比较多。设有亲子座位区。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S374",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "本食堂（4店）的本地家常菜，售价 64 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S374",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "本食堂（4店）的本地家常菜，售价 108 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S375",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「家食府（2店）」以本地家常菜见长，出餐快，中午人比较多。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S375",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "家食府（2店）的本地家常菜，售价 112 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S375",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "家食府（2店）的本地家常菜，售价 96 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S375",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "家食府（2店）的本地家常菜，售价 152 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S375",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "家食府（2店）的本地家常菜，售价 124 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S376",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「聚餐厅（3店）」以本地家常菜见长，出餐快，中午人比较多。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S376",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "聚餐厅（3店）的本地家常菜，售价 156 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S376",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "聚餐厅（3店）的本地家常菜，售价 28 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S376",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "聚餐厅（3店）的本地家常菜，售价 36 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S377",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「家人家（2店）」主打本地家常菜，环境舒适，适合家庭聚餐。设有亲子座位区。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S377",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "家人家（2店）的本地家常菜，售价 52 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S377",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "家人家（2店）的本地家常菜，售价 100 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S378",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「小人家（2店）」以本地家常菜见长，出餐快，中午人比较多。有宝宝椅和儿童餐具。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S378",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "小人家（2店）的本地家常菜，售价 96 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S378",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "小人家（2店）的本地家常菜，售价 164 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S378",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "小人家（2店）的本地家常菜，售价 160 元，点单率最高。",
+    "status": "pending",
+    "source": "manual"
+  },
+  {
+    "store_code": "S378",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "小人家（2店）的本地家常菜，售价 48 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S378",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "小人家（2店）满200减30，每周三可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S379",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「聚餐厅（4店）」以本地家常菜见长，出餐快，中午人比较多。店内提供儿童座椅和儿童游乐区，亲子友好。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S379",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "聚餐厅（4店）的本地家常菜，售价 140 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S379",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "聚餐厅（4店）的本地家常菜，售价 32 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S379",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "聚餐厅（4店）的本地家常菜，售价 136 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S380",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「本小馆（2店）」以本地家常菜见长，出餐快，中午人比较多。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S380",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "本小馆（2店）的本地家常菜，售价 28 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S380",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "本小馆（2店）的本地家常菜，售价 120 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S380",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "本小馆（2店）的本地家常菜，售价 116 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S381",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「家餐厅（2店）」以本地家常菜见长，出餐快，中午人比较多。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S381",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "家餐厅（2店）的本地家常菜，售价 164 元，回头客必点。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S381",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "家餐厅（2店）的本地家常菜，售价 36 元，点单率最高。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S381",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "家餐厅（2店）的本地家常菜，售价 48 元，适合两人分食。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S381",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "家餐厅（2店）的本地家常菜，售价 88 元，点单率最高。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S382",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「味食堂（4店）」主打本地家常菜，环境舒适，适合朋友聚餐。有宝宝椅和儿童餐具。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S382",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "味食堂（4店）的本地家常菜，售价 104 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S382",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "味食堂（4店）的本地家常菜，售价 40 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S382",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "味食堂（4店）的本地家常菜，售价 92 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S382",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "味食堂（4店）满300减30，每周一可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S383",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「聚小馆（3店）」主打本地家常菜，环境舒适，适合朋友聚餐。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S383",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "聚小馆（3店）的本地家常菜，售价 44 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S383",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "聚小馆（3店）的本地家常菜，售价 48 元，适合两人分食。",
+    "status": "pending",
+    "source": "manual"
+  },
+  {
+    "store_code": "S384",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「小餐厅（3店）」以本地家常菜见长，出餐快，中午人比较多。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S384",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "小餐厅（3店）的本地家常菜，售价 136 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S384",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "小餐厅（3店）的本地家常菜，售价 32 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S384",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "小餐厅（3店）的本地家常菜，售价 40 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S384",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "小餐厅（3店）的本地家常菜，售价 44 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S385",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「本食堂（5店）」以本地家常菜见长，出餐快，中午人比较多。有宝宝椅和儿童餐具。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S385",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "本食堂（5店）的本地家常菜，售价 120 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S385",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "本食堂（5店）的本地家常菜，售价 136 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S385",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "本食堂（5店）的本地家常菜，售价 140 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S385",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "本食堂（5店）满300减50，每周五可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S386",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「味食府（3店）」主打本地家常菜，环境舒适，适合带娃出行。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S386",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "味食府（3店）的本地家常菜，售价 80 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S386",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "味食府（3店）的本地家常菜，售价 160 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S386",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "味食府（3店）的本地家常菜，售价 88 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S386",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "味食府（3店）的本地家常菜，售价 88 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S386",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "味食府（3店）满200减50，每周三可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S387",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「小餐厅（4店）」主打本地家常菜，环境舒适，适合商务宴请。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S387",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "小餐厅（4店）的本地家常菜，售价 140 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S388",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「聚味道（3店）」以本地家常菜见长，出餐快，中午人比较多。有宝宝椅和儿童餐具。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S388",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "聚味道（3店）的本地家常菜，售价 160 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S388",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "聚味道（3店）的本地家常菜，售价 56 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S389",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「味人家（2店）」主打本地家常菜，环境舒适，适合家庭聚餐。店内提供儿童座椅和儿童游乐区，亲子友好。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S389",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "味人家（2店）的本地家常菜，售价 40 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S389",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "味人家（2店）的本地家常菜，售价 148 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S390",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「小味道（3店）」主打本地家常菜，环境舒适，适合带娃出行。店内提供儿童座椅和儿童游乐区，亲子友好。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S390",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "小味道（3店）的本地家常菜，售价 56 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S390",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "小味道（3店）的本地家常菜，售价 44 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S390",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "小味道（3店）的本地家常菜，售价 128 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S391",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「新餐厅（3店）」主打本地家常菜，环境舒适，适合约会。店内提供儿童座椅和儿童游乐区，亲子友好。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S391",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "新餐厅（3店）的本地家常菜，售价 108 元，回头客必点。",
+    "status": "pending",
+    "source": "manual"
+  },
+  {
+    "store_code": "S392",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「新人家（4店）」以本地家常菜见长，出餐快，中午人比较多。有宝宝椅和儿童餐具。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S392",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "新人家（4店）的本地家常菜，售价 36 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S392",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "新人家（4店）的本地家常菜，售价 132 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S392",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "新人家（4店）的本地家常菜，售价 164 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S393",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「新餐厅（4店）」以本地家常菜见长，出餐快，中午人比较多。设有亲子座位区。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S393",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "新餐厅（4店）的本地家常菜，售价 148 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S394",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「本厨房（2店）」以本地家常菜见长，出餐快，中午人比较多。设有亲子座位区。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S394",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "本厨房（2店）的本地家常菜，售价 88 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S394",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "本厨房（2店）的本地家常菜，售价 68 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S395",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「本小馆（3店）」主打本地家常菜，环境舒适，适合带娃出行。店内提供儿童座椅和儿童游乐区，亲子友好。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S395",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "本小馆（3店）的本地家常菜，售价 60 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S396",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「新厨房（3店）」主打本地家常菜，环境舒适，适合带娃出行。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S396",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "新厨房（3店）的本地家常菜，售价 48 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S396",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "新厨房（3店）的本地家常菜，售价 148 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S397",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「味食堂（5店）」主打本地家常菜，环境舒适，适合带娃出行。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S397",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "味食堂（5店）的本地家常菜，售价 152 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S398",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「尚食府（2店）」主打本地家常菜，环境舒适，适合朋友聚餐。有宝宝椅和儿童餐具。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S398",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "尚食府（2店）的本地家常菜，售价 76 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S399",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「本烧（5店）」主打本地家常菜，环境舒适，适合约会。有宝宝椅和儿童餐具。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S399",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "本烧（5店）的本地家常菜，售价 52 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S399",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "本烧（5店）的本地家常菜，售价 140 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S399",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "本烧（5店）的本地家常菜，售价 52 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S399",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "本烧（5店）的本地家常菜，售价 92 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S399",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "本烧（5店）满150减20，每周三可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S400",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「家厨房（2店）」以本地家常菜见长，出餐快，中午人比较多。店内提供儿童座椅和儿童游乐区，亲子友好。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S400",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "家厨房（2店）的本地家常菜，售价 164 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S400",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "家厨房（2店）的本地家常菜，售价 140 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S400",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "家厨房（2店）的本地家常菜，售价 164 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S400",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "家厨房（2店）的本地家常菜，售价 112 元，点单率最高。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S400",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "家厨房（2店）满200减30，每周三可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S401",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「食人家（2店）」以本地家常菜见长，出餐快，中午人比较多。设有亲子座位区。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S401",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "食人家（2店）的本地家常菜，售价 132 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S401",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "食人家（2店）的本地家常菜，售价 108 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S401",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "食人家（2店）的本地家常菜，售价 48 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S401",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "食人家（2店）的本地家常菜，售价 148 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S401",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "食人家（2店）满350减50，每周五可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S402",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「聚小馆（4店）」主打本地家常菜，环境舒适，适合商务宴请。",
+    "status": "offline",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S402",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "聚小馆（4店）的本地家常菜，售价 112 元，点单率最高。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S402",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "聚小馆（4店）的本地家常菜，售价 40 元，回头客必点。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S402",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "聚小馆（4店）的本地家常菜，售价 84 元，每日限量。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S403",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「食烧（3店）」主打本地家常菜，环境舒适，适合朋友聚餐。店内提供儿童座椅和儿童游乐区，亲子友好。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S403",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "食烧（3店）的本地家常菜，售价 140 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S403",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "食烧（3店）的本地家常菜，售价 140 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S403",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "食烧（3店）的本地家常菜，售价 152 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S404",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「尚食府（3店）」主打本地家常菜，环境舒适，适合带娃出行。有宝宝椅和儿童餐具。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S404",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "尚食府（3店）的本地家常菜，售价 76 元，回头客必点。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S404",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "尚食府（3店）的本地家常菜，售价 136 元，回头客必点。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S404",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "尚食府（3店）的本地家常菜，售价 80 元，点单率最高。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S404",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "尚食府（3店）的本地家常菜，售价 56 元，回头客必点。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S405",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「家食堂（3店）」主打本地家常菜，环境舒适，适合商务宴请。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S405",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "家食堂（3店）的本地家常菜，售价 60 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S406",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「尚小馆（4店）」以本地家常菜见长，出餐快，中午人比较多。",
+    "status": "offline",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S406",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "尚小馆（4店）的本地家常菜，售价 152 元，每日限量。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S406",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "尚小馆（4店）的本地家常菜，售价 92 元，适合两人分食。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S406",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "尚小馆（4店）满350减20，每周一可用。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S407",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「食食堂（4店）」主打本地家常菜，环境舒适，适合朋友聚餐。设有亲子座位区。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S407",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "食食堂（4店）的本地家常菜，售价 128 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S407",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "食食堂（4店）的本地家常菜，售价 88 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S407",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "食食堂（4店）满250减30，每周一可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S408",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「小小馆（2店）」以本地家常菜见长，出餐快，中午人比较多。店内提供儿童座椅和儿童游乐区，亲子友好。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S408",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "小小馆（2店）的本地家常菜，售价 32 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S408",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "小小馆（2店）的本地家常菜，售价 64 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S408",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "小小馆（2店）满350减50，每周三可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S409",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「味烧（2店）」主打本地家常菜，环境舒适，适合带娃出行。设有亲子座位区。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S409",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "味烧（2店）的本地家常菜，售价 76 元，每日限量。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S409",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "味烧（2店）的本地家常菜，售价 120 元，适合两人分食。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S409",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "味烧（2店）的本地家常菜，售价 140 元，每日限量。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S409",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "味烧（2店）满300减30，每周三可用。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S410",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「家人家（3店）」主打本地家常菜，环境舒适，适合约会。设有亲子座位区。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S410",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "家人家（3店）的本地家常菜，售价 68 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S411",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「尚食堂（4店）」以本地家常菜见长，出餐快，中午人比较多。",
+    "status": "offline",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S411",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "尚食堂（4店）的本地家常菜，售价 100 元，点单率最高。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S412",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「尚食府（4店）」主打本地家常菜，环境舒适，适合约会。设有亲子座位区。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S412",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "尚食府（4店）的本地家常菜，售价 112 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S412",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "尚食府（4店）的本地家常菜，售价 152 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S413",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「尚小馆（5店）」主打本地家常菜，环境舒适，适合一人食。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S413",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "尚小馆（5店）的本地家常菜，售价 160 元，回头客必点。",
+    "status": "pending",
+    "source": "manual"
+  },
+  {
+    "store_code": "S413",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "尚小馆（5店）的本地家常菜，售价 52 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S414",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「新人家（5店）」以本地家常菜见长，出餐快，中午人比较多。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S414",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "新人家（5店）的本地家常菜，售价 76 元，回头客必点。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S415",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「尚厨房（3店）」以本地家常菜见长，出餐快，中午人比较多。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S415",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "尚厨房（3店）的本地家常菜，售价 100 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S415",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "尚厨房（3店）的本地家常菜，售价 76 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S415",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "尚厨房（3店）满100减20，每周一可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S416",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「食厨房（2店）」以本地家常菜见长，出餐快，中午人比较多。",
+    "status": "online",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S416",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "食厨房（2店）的本地家常菜，售价 144 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S416",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "食厨房（2店）的本地家常菜，售价 112 元，每日限量。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S416",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "食厨房（2店）的本地家常菜，售价 88 元，适合两人分食。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S416",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "食厨房（2店）的本地家常菜，售价 48 元，点单率最高。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S416",
+    "kind": "activity",
+    "slot_no": 1,
+    "title": "门店活动",
+    "text": "食厨房（2店）满250减50，每周五可用。",
+    "status": "online",
+    "source": "manual"
+  },
+  {
+    "store_code": "S417",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「小人家（3店）」主打本地家常菜，环境舒适，适合家庭聚餐。",
+    "status": "offline",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S417",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "小人家（3店）的本地家常菜，售价 72 元，每日限量。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S418",
+    "kind": "profile",
+    "slot_no": 0,
+    "title": "店铺介绍",
+    "text": "「聚餐厅（5店）」主打本地家常菜，环境舒适，适合带娃出行。店内提供儿童座椅和儿童游乐区，亲子友好。",
+    "status": "offline",
+    "source": "crawl"
+  },
+  {
+    "store_code": "S418",
+    "kind": "dish",
+    "slot_no": 1,
+    "title": "推荐菜品1",
+    "text": "聚餐厅（5店）的本地家常菜，售价 152 元，适合两人分食。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S418",
+    "kind": "dish",
+    "slot_no": 2,
+    "title": "推荐菜品2",
+    "text": "聚餐厅（5店）的本地家常菜，售价 148 元，每日限量。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S418",
+    "kind": "dish",
+    "slot_no": 3,
+    "title": "推荐菜品3",
+    "text": "聚餐厅（5店）的本地家常菜，售价 84 元，回头客必点。",
+    "status": "offline",
+    "source": "manual"
+  },
+  {
+    "store_code": "S418",
+    "kind": "dish",
+    "slot_no": 4,
+    "title": "推荐菜品4",
+    "text": "聚餐厅（5店）的本地家常菜，售价 48 元，每日限量。",
+    "status": "offline",
+    "source": "manual"
+  }
+]

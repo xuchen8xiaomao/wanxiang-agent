@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate" />
+<title>Tool 配置看板 · 北京时尚购物中心后台</title>
+<style>
+  :root{--bg:#0c1018;--panel:#121a29;--panel2:#182337;--line:#283750;--text:#eef2fa;--muted:#93a2ba;--dim:#6f7f98;--accent:#7aa7ff;--gold:#f0c987;--gold2:#d99a4e;--ok:#4cd7a5;--warn:#ffb454;--bad:#ff7b7b;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:13px/1.65 "Segoe UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.11);border-radius:99px}
+  button,input,textarea{font:inherit}
+  .pagehead{display:flex;align-items:flex-start;gap:16px;padding:20px 26px 14px;background:linear-gradient(180deg,#121a2a 0%,rgba(18,26,42,0) 100%)}
+  .pagehead h1{margin:0;font-size:19px;font-weight:650;letter-spacing:.6px}
+  .pagehead p{margin:5px 0 0;color:var(--muted);font-size:12px;line-height:1.8;max-width:980px}
+  .pagehead .spacer{flex:1}
+  .refresh{flex:none;border:1px solid rgba(122,167,255,.35);background:rgba(122,167,255,.08);color:#b8ceff;border-radius:9px;padding:7px 14px;font-size:12px;cursor:pointer}
+  .refresh:hover{background:rgba(122,167,255,.16)}.refresh:disabled{opacity:.55}
+  main{padding:0 26px 36px;max-width:1560px;margin:0 auto}
+  .stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:12px}
+  .stat{background:linear-gradient(135deg,rgba(24,35,55,.9),rgba(18,26,41,.9));border:1px solid rgba(255,255,255,.06);border-radius:13px;padding:11px 14px}
+  .stat .k{font-size:10.5px;color:var(--dim)}.stat .v{font-size:22px;font-weight:700;line-height:1.45;font-variant-numeric:tabular-nums}.stat .s{font-size:10px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stat.blue .v{color:#a9c3ff}.stat.gold .v{color:var(--gold)}.stat.green .v{color:var(--ok)}.stat.warn .v{color:var(--warn)}
+  .pilotbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:12px;border:1px solid rgba(240,201,135,.19);background:linear-gradient(135deg,rgba(240,201,135,.075),rgba(23,33,53,.55));margin-bottom:14px;font-size:11.5px;color:#d8c8a8}
+  .pilotbar b{color:var(--gold);font-weight:600}.pilotbar .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(76,215,165,.12)}.pilotbar .dot.off{background:var(--bad);box-shadow:0 0 0 3px rgba(255,123,123,.12)}
+  .pilotbar .spacer{flex:1}.pilotbar code{font-family:Consolas,monospace;background:rgba(8,12,20,.4);border:1px solid rgba(255,255,255,.07);border-radius:5px;padding:1px 6px;color:#d8e5fb;font-size:10.5px}
+  .flow{display:flex;flex-direction:column}
+  .stage{display:grid;grid-template-columns:205px minmax(0,1fr);gap:13px;align-items:stretch}
+  .rail{position:relative;display:flex;gap:10px;align-items:flex-start;padding:13px 12px;border-radius:13px;border:1px solid rgba(255,255,255,.065);background:rgba(18,26,41,.86);height:100%}
+  .rail .no{flex:none;width:29px;height:29px;border-radius:9px;display:grid;place-items:center;background:rgba(240,201,135,.11);border:1px solid rgba(240,201,135,.19);color:var(--gold);font:700 11px/1 Consolas,monospace}
+  .rail h3{margin:1px 0 3px;font-size:12.5px;font-weight:600;color:#edf2fb;line-height:1.45}
+  .rail .short{color:var(--dim);font-size:9.5px;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+  .rail p{margin:0;color:var(--muted);font-size:10.5px;line-height:1.7}
+  .stage.hl .rail{border-color:rgba(240,201,135,.3);background:linear-gradient(145deg,rgba(240,201,135,.1),rgba(18,26,41,.92) 55%)}
+  .stage.hl .rail .no{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#211606;border-color:transparent}
+  .stagebody{min-width:0;padding:10px;border-radius:13px;border:1px solid rgba(255,255,255,.055);background:rgba(15,22,36,.55)}
+  .stage.hl .stagebody{border-color:rgba(240,201,135,.15);background:linear-gradient(135deg,rgba(240,201,135,.035),rgba(15,22,36,.55))}
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .tool{position:relative;display:flex;gap:9px;align-items:flex-start;padding:10px 11px;border-radius:10px;border:1px solid rgba(255,255,255,.065);background:rgba(23,33,53,.7);cursor:pointer;transition:.15s;min-width:0}
+  .tool:hover{border-color:rgba(122,167,255,.35);background:rgba(28,41,65,.88);transform:translateY(-1px)}
+  .tool.disabled{opacity:.58}.tool.disabled .ti{filter:grayscale(.7)}
+  .tool .ti{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:12.5px;font-weight:650;background:rgba(122,167,255,.11);color:#b4ccff;border:1px solid rgba(122,167,255,.13)}
+  .tool.kind-react .ti{background:rgba(240,201,135,.12);color:var(--gold);border-color:rgba(240,201,135,.22)}
+  .tool.kind-skill .ti{background:rgba(76,215,165,.085);color:#84e3c4;border-color:rgba(76,215,165,.15)}
+  .tool.kind-pipeline .ti{background:rgba(122,167,255,.085);color:#9fc0ff;border-color:rgba(122,167,255,.13)}
+  .tool .tbody{min-width:0;flex:1}
+  .tool .tname{font-size:12px;font-weight:600;color:#eef3fc;line-height:1.5;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .tool .tdesc{font-size:10.5px;color:var(--muted);line-height:1.65;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .tool .tfoot{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:6px}
+  .tag{font-size:9.5px;padding:0 6px;line-height:1.7;border-radius:999px;border:1px solid rgba(255,255,255,.09);color:var(--dim);white-space:nowrap}
+  .tag.react{color:#f1d9a9;border-color:rgba(240,201,135,.24);background:rgba(240,201,135,.06)}
+  .tag.skill{color:#8cddc3;border-color:rgba(76,215,165,.2);background:rgba(76,215,165,.045)}
+  .tag.pipeline{color:#abc4fb;border-color:rgba(122,167,255,.2);background:rgba(122,167,255,.05)}
+  .tag.on{color:var(--ok);border-color:rgba(76,215,165,.25)}.tag.off{color:#ff9c91;border-color:rgba(255,123,123,.28)}
+  .tag.ov{color:var(--gold);border-color:rgba(240,201,135,.25)}
+  .arrow{display:flex;align-items:center;gap:8px;height:23px;padding-left:88px;color:rgba(240,201,135,.55);font-size:10px;letter-spacing:2px}
+  .arrow::before{content:"";height:17px;width:1px;background:linear-gradient(180deg,rgba(240,201,135,.55),rgba(240,201,135,.1));margin-left:1px}
+  .lib{margin-top:9px;border:1px dashed rgba(122,167,255,.24);border-radius:10px;padding:10px 11px;background:rgba(122,167,255,.035)}
+  .libhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px}
+  .libhead b{font-size:11.5px;color:#cfe0ff}.libhead span{font-size:10px;color:var(--dim)}.libhead .badge{margin-left:auto;font-size:9.5px;color:#9fbcf3;border:1px solid rgba(122,167,255,.2);border-radius:999px;padding:0 7px}
+  .intents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .intent{display:flex;gap:7px;align-items:flex-start;background:rgba(13,20,33,.55);border:1px solid rgba(255,255,255,.045);border-radius:8px;padding:6px 8px;min-width:0}
+  .intent code{flex:none;font:600 10px/1.8 Consolas,monospace;color:#f0d6a4}.intent .ib{min-width:0}.intent .in{font-size:11px;color:#dce6f7}.intent .ir{color:#8fa8d1;font-size:9.5px;margin-left:5px}.intent .ie{font-size:9.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+  .runs{margin-top:14px;border:1px solid rgba(255,255,255,.065);border-radius:13px;background:rgba(18,26,41,.86);overflow:hidden}
+  .runshead{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.055);font-size:12px;font-weight:600;color:#dfe9f9}
+  .runshead small{margin-left:auto;color:var(--dim);font-size:10.5px;font-weight:400}
+  .runs table{width:100%;border-collapse:collapse}.runs th,.runs td{padding:7px 12px;text-align:left;border-bottom:1px solid rgba(255,255,255,.04);font-size:11px;vertical-align:top}.runs th{color:var(--dim);font-weight:500;background:rgba(24,35,55,.5)}.runs tr:last-child td{border-bottom:none}.runs .q{max-width:380px;color:#d7e0ef}.runs .ans{max-width:400px;color:var(--muted);font-size:10.5px}.runs .mono{font-family:Consolas,monospace;font-size:10.5px}.runs .empty{text-align:center;padding:22px;color:var(--dim)}
+  .pill{display:inline-block;font-size:10px;border-radius:999px;padding:0 7px;line-height:1.8;border:1px solid rgba(255,255,255,.12);color:var(--muted);white-space:nowrap}.pill.finished{color:var(--ok);border-color:rgba(76,215,165,.3);background:rgba(76,215,165,.06)}.pill.fallback{color:#ffb0a6;border-color:rgba(255,123,123,.3);background:rgba(255,123,123,.06)}.pill.clarify{color:var(--warn);border-color:rgba(255,180,84,.3)}
+  /* detail drawer */
+  .mask{position:fixed;inset:0;background:rgba(3,7,14,.62);backdrop-filter:blur(3px);z-index:40;display:none}.mask.show{display:block}
+  .drawer{position:fixed;top:0;right:0;bottom:0;width:min(590px,94vw);background:#101827;border-left:1px solid rgba(122,167,255,.18);box-shadow:-16px 0 60px rgba(0,0,0,.45);z-index:41;transform:translateX(102%);transition:transform .2s ease;display:flex;flex-direction:column}
+  .drawer.show{transform:none}
+  .dhead{display:flex;gap:10px;align-items:flex-start;padding:17px 19px 13px;border-bottom:1px solid rgba(255,255,255,.065)}
+  .dhead .ti{flex:none;width:37px;height:37px;border-radius:11px;display:grid;place-items:center;background:rgba(240,201,135,.12);color:var(--gold);font-weight:700}
+  .dhead h2{margin:0;font-size:15px;font-weight:650;line-height:1.4}.dhead code{display:block;font:10.5px/1.8 Consolas,monospace;color:var(--dim);margin-top:1px}
+  .dhead .close{margin-left:auto;flex:none;width:28px;height:28px;border-radius:8px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);color:var(--muted);cursor:pointer}.dhead .close:hover{color:#fff}
+  .dbody{padding:15px 19px 22px;overflow:auto;flex:1}
+  .dsec{margin-bottom:16px}.dsec label{display:block;font-size:10.5px;color:var(--dim);margin-bottom:4px;letter-spacing:.3px}
+  .dsec input[type=text],.dsec textarea{width:100%;background:rgba(9,14,24,.6);color:#eaf0fa;border:1px solid rgba(255,255,255,.09);border-radius:8px;padding:7px 9px;font-size:12px;outline:none}.dsec textarea{resize:vertical;min-height:62px;line-height:1.7}.dsec input:focus,.dsec textarea:focus{border-color:rgba(122,167,255,.55)}
+  .switchrow{display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.027);border:1px solid rgba(255,255,255,.06)}
+  .switchrow .txt{flex:1}.switchrow b{display:block;font-size:12px;color:#e9effb}.switchrow small{display:block;font-size:10px;color:var(--dim);line-height:1.6}
+  .sw{position:relative;flex:none;width:39px;height:22px;border-radius:99px;background:rgba(255,255,255,.13);border:none;cursor:pointer;transition:.18s}.sw::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#a8b1c2;transition:.18s}.sw.on{background:rgba(76,215,165,.55)}.sw.on::after{left:20px;background:#f0fff9}
+  .badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+  .descbox{font-size:12px;line-height:1.85;color:#c2cfe2;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);border-radius:9px;padding:9px 11px;white-space:pre-wrap}
+  .sch{font-family:Consolas,monospace;font-size:10px;color:#a5b9d8;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);border-radius:9px;overflow:auto}
+  .sch table{width:100%;border-collapse:collapse;min-width:0}.sch th,.sch td{padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.045);text-align:left;vertical-align:top;white-space:normal;word-break:break-word}.sch th{color:var(--dim);font:500 9.5px "Segoe UI",sans-serif;background:rgba(255,255,255,.025)}.sch tr:last-child td{border-bottom:none}.sch .fn{color:#bfd6ff;font-weight:600;white-space:nowrap}.sch .ft{color:#d9c594;white-space:nowrap}.sch .req{color:#ff9c91;font-size:9px}.sch .empty{padding:12px;color:var(--dim);font:10.5px "Segoe UI",sans-serif}
+  .dnotes{margin:0;padding-left:17px;color:#c4b3a0;font-size:11px;line-height:1.85}.dnotes li::marker{color:var(--gold)}
+  .dfoot{display:flex;align-items:center;gap:8px;padding:12px 19px;border-top:1px solid rgba(255,255,255,.065);background:rgba(14,22,36,.95)}
+  .dfoot .spacer{flex:1}.btn{border-radius:8px;padding:6px 14px;font-size:11.5px;cursor:pointer;border:1px solid rgba(122,167,255,.3);background:rgba(122,167,255,.09);color:#c0d3fb}.btn:hover{background:rgba(122,167,255,.17)}.btn.primary{background:linear-gradient(135deg,#6b98f0,#527fe0);border-color:transparent;color:#fff}.btn.primary:hover{filter:brightness(1.08)}.btn.ghost{border-color:rgba(255,255,255,.09);background:transparent;color:var(--muted)}.btn.ghost:hover{color:#fff}.btn:disabled{opacity:.5}
+  .toast{position:fixed;right:20px;bottom:20px;z-index:80;background:#182438;border:1px solid rgba(122,167,255,.3);border-radius:10px;padding:10px 15px;color:#dce9ff;font-size:12px;box-shadow:0 10px 35px rgba(0,0,0,.35);opacity:0;transform:translateY(8px);pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:none}
+  @media(max-width:1150px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:800px){.stage{grid-template-columns:1fr}.arrow{padding-left:20px}.cards,.intents{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="pagehead">
+  <div><h1>Tool 配置看板</h1><p>统一注册商城助手的工具、内置流程节点与领域技能。按真实运行顺序排列为系统流程图；点击任意节点可查看字段定义（JSON Schema）、应用场景并配置注册信息。</p></div>
+  <div class="spacer"></div><button class="refresh" id="refresh">刷新注册表</button>
+</header>
+<main>
+  <section class="stats" id="stats"></section>
+  <div class="pilotbar" id="pilotbar"></div>
+  <section class="flow" id="flow"></section>
+  <section class="runs"><div class="runshead">ReAct 最近运行 <small id="runsSummary"></small></div><div id="runsBody"></div></section>
+</main>
+<div class="mask" id="mask"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="dhead"><div class="ti" id="dIcon">⚙</div><div><h2 id="dTitle"></h2><code id="dKey"></code></div><button class="close" id="dClose">✕</button></div>
+  <div class="dbody" id="dBody"></div>
+  <div class="dfoot"><button class="btn ghost" id="dReset">恢复默认</button><span class="spacer"></span><button class="btn primary" id="dSave">保存配置</button></div>
+</aside>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  'use strict';
+  const TYPE_CN={string:'字符串',integer:'整数',number:'数字',boolean:'布尔',array:'数组',object:'对象'};
+  const KIND_CN={react:'ReAct 工具',skill:'领域技能',pipeline:'内置节点'};
+  let DATA=null,INTENTS=null,CURRENT=null,EDIT={};
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400);}
+  function schemaRows(schema){
+    if(!schema||!schema.properties||!Object.keys(schema.properties).length)return '<div class="empty">（无输入字段）</div>';
+    const req=new Set(schema.required||[]);
+    let h='<table><thead><tr><th>字段</th><th>类型</th><th>必填</th><th>说明 / 约束</th></tr></thead><tbody>';
+    for(const [name,p] of Object.entries(schema.properties)){
+      let extra=esc(p.description||'');
+      if(p.enum)extra+=(extra?'<br>':'')+'可选值：'+p.enum.map(esc).join(' / ');
+      if(p.minimum!==undefined||p.maximum!==undefined)extra+=(extra?'<br>':'')+'范围：'+(p.minimum!==undefined?p.minimum:'')+' ~ '+(p.maximum!==undefined?p.maximum:'');
+      if(p.default!==undefined)extra+=(extra?'<br>':'')+'默认：'+esc(JSON.stringify(p.default));
+      if(p.items&&p.items.type)extra+=(extra?'<br>':'')+'元素类型：'+esc(TYPE_CN[p.items.type]||p.items.type);
+      h+='<tr><td class="fn">'+esc(name)+'</td><td class="ft">'+esc(TYPE_CN[p.type]||p.type||'—')+'</td><td>'+(req.has(name)?'<span class="req">必填</span>':'可选')+'</td><td>'+extra+'</td></tr>';
+    }
+    return h+'</tbody></table>';
+  }
+  function renderStats(){
+    const s=DATA.stats||{},rs=DATA.react_stats||{};
+    const items=[
+      ['已注册 Tool 总数',s.total||0,'blue','流程节点 + 技能 + ReAct 只读工具'],
+      ['ReAct 可调用工具',s.react_enabled+' / '+s.react,'gold','受下方注册开关实时控制'],
+      ['领域技能声明',s.skills||0,'green','确定性领域执行阶段'],
+      ['内置流程节点',s.pipeline||0,'blue','输入 → 理解 → 输出 → 落库 → 质检'],
+      ['ReAct 最近运行',rs.finished+' 完成 / '+rs.total+' 次','gold','回退 '+(rs.fallback||0)+' 次 · 澄清 '+(rs.clarify||0)+' 次'],
+      ['ReAct 累计 Token',Number(rs.tokens||0).toLocaleString('zh-CN'),'warn','规划 LLM token；最终编排另计']
+    ];
+    $('stats').innerHTML=items.map(([k,v,c,sub])=>'<div class="stat '+c+'"><div class="k">'+esc(k)+'</div><div class="v">'+esc(v)+'</div><div class="s">'+esc(sub)+'</div></div>').join('');
+    $('pilotbar').innerHTML='<span class="dot '+(DATA.react_enabled?'':'off')+'"></span><b>ReAct 试点'+(DATA.react_enabled?'已启用':'已关闭')+'</b><span>仅复杂多意图 / 多约束 / 模糊语义的找店、找餐厅进入；最多 '+esc(DATA.react_max_tools)+' 次工具调用，失败自动回退原流水线</span><span class="spacer"></span><span>环境开关 <code>WX_REACT_ENABLED=1</code></span>';
+  }
+  function toolCard(t){
+    const kind=t.kind||'pipeline';
+    const badges='<span class="tag '+kind+'">'+esc(KIND_CN[kind]||kind)+'</span>'+(kind==='react'?'<span class="tag '+(t.enabled?'on':'off')+'">'+(t.enabled?'已启用':'已停用')+'</span>':'')+(t.overridden?'<span class="tag ov">已自定义</span>':'');
+    return '<div class="tool kind-'+kind+(t.enabled?'':' disabled')+'" data-key="'+esc(t.key)+'" title="点击查看字段定义并配置"><div class="ti">'+esc(t.icon||'⚙')+'</div><div class="tbody"><div class="tname">'+esc(t.name)+'</div><div class="tdesc">'+esc(t.description)+'</div><div class="tfoot">'+badges+'</div></div></div>';
+  }
+  function renderIntents(){
+    if(!INTENTS)return '<div class="lib"><div class="libhead"><b>意图路由库</b><span>加载中…</span></div></div>';
+    const by={};(INTENTS.samples||[]).forEach(s=>{(by[s.intent_id]=by[s.intent_id]||[]).push(s.text);});
+    const rows=(INTENTS.rows||[]).map(i=>{
+      const ex=(by[i.id]||[]).slice(0,2).join(' / ')||'（暂无例句）';
+      return '<div class="intent" title="'+esc((by[i.id]||[]).join('｜'))+'"><code>'+esc(i.code)+'</code><div class="ib"><div><span class="in">'+esc(i.name)+'</span><span class="ir">链路 '+esc(i.route||'—')+' · '+esc(i.samples)+' 条例句</span></div><div class="ie">'+esc(ex)+'</div></div></div>';
+    }).join('');
+    return '<div class="lib"><div class="libhead"><b>☷ 意图路由库</b><span>原「意图与日志 → 意图库」已整合到这里 · 编码 / 名称 / 链路 / 向量兜底例句</span><span class="badge">'+(INTENTS.rows||[]).length+' 个意图</span></div><div class="intents">'+rows+'</div></div>';
+  }
+  function render(){
+    if(!DATA)return;renderStats();
+    const tools=DATA.tools||[],stages=DATA.stages||[];
+    let h='';
+    stages.forEach((st,idx)=>{
+      const ts=tools.filter(t=>t.stage===st.key);
+      h+='<div class="stage '+(st.highlight?'hl':'')+'">';
+      h+='<div class="rail"><span class="no">'+String(st.order).padStart(2,'0')+'</span><div><div class="short">'+esc(st.short||'')+'</div><h3>'+esc(st.title)+'</h3><p>'+esc(st.desc)+'</p></div></div>';
+      h+='<div class="stagebody"><div class="cards">'+ts.map(toolCard).join('')+'</div>'+(st.key==='understand'?renderIntents():'')+'</div></div>';
+      if(idx<stages.length-1)h+='<div class="arrow">↓</div>';
+    });
+    $('flow').innerHTML=h;
+    document.querySelectorAll('.tool').forEach(el=>{el.onclick=()=>openDrawer(el.dataset.key);});
+    renderRuns();
+  }
+  function renderRuns(){
+    const runs=DATA.react_runs||[],rs=DATA.react_stats||{};
+    $('runsSummary').textContent='共 '+(rs.total||0)+' 次 · 完成 '+(rs.finished||0)+' · 澄清 '+(rs.clarify||0)+' · 回退 '+(rs.fallback||0);
+    if(!runs.length){$('runsBody').innerHTML='<div class="empty">尚无 ReAct 运行记录。命中复杂多意图/多约束/模糊找店查询后会出现在这里。</div>';return;}
+    $('runsBody').innerHTML='<table><thead><tr><th>时间</th><th>用户问题</th><th>状态</th><th>规划步数</th><th>工具调用</th><th>LLM 调用</th><th>Token（入/出）</th><th>耗时</th><th>最终结果预览</th></tr></thead><tbody>'+runs.map(r=>{
+      const ts=String(r.created_at||'').slice(0,19).replace('T',' ');
+      return '<tr><td class="mono">'+esc(ts)+'</td><td class="q">'+esc(r.question)+'</td><td><span class="pill '+esc(r.status)+'">'+esc(r.status==='finished'?'完成':r.status==='fallback'?'已回退':r.status)+'</span></td><td>'+esc(r.steps)+'</td><td>'+esc(r.tool_calls)+'</td><td>'+esc(r.llm_calls)+'</td><td class="mono">'+esc(r.input_tokens)+' / '+esc(r.output_tokens)+'</td><td class="mono">'+esc(Math.round(r.latency_ms))+'ms</td><td class="ans">'+esc(r.answer_preview||'—')+'</td></tr>';
+    }).join('')+'</tbody></table>';
+  }
+  function findTool(key){return (DATA.tools||[]).find(t=>t.key===key);}
+  function openDrawer(key){
+    const t=findTool(key);if(!t)return;CURRENT=t;
+    EDIT={display_name:t.name||'',description:t.description||'',scenario:t.scenario||'',enabled:t.enabled!==false};
+    $('dIcon').textContent=t.icon||'⚙';$('dTitle').textContent=t.name||t.key;$('dKey').textContent=t.key;
+    const cfg=t.configurable?'切换立即影响 ReAct 规划器的可用工具白名单；停用后不会再被调用。':'内置节点 / 确定性技能：可维护展示名称、描述、场景与登记状态；主流程的固定顺序与安全边界不受此开关影响。';
+    let h='<div class="dsec"><div class="badges"><span class="tag '+(t.kind||'pipeline')+'">'+esc(KIND_CN[t.kind]||t.kind)+'</span><span class="tag">'+esc(t.stage)+'</span><span class="tag">'+esc(t.runtime||'')+'</span>'+(t.overridden?'<span class="tag ov">已自定义</span>':'')+'</div></div>';
+    h+='<div class="dsec"><div class="switchrow"><div class="txt"><b>注册状态：'+(EDIT.enabled?'已启用':'已停用')+'</b><small>'+esc(cfg)+'</small></div><button class="sw '+(EDIT.enabled?'on':'')+'" id="dSw" aria-label="切换启用"></button></div></div>';
+    h+='<div class="dsec"><label>展示名称</label><input type="text" id="dName" value="'+esc(EDIT.display_name)+'"></div>';
+    h+='<div class="dsec"><label>描述（这个工具做什么 / 边界）</label><textarea id="dDesc">'+esc(EDIT.description)+'</textarea></div>';
+    h+='<div class="dsec"><label>应用场景（可用分号或换行分隔）</label><textarea id="dScenario">'+esc(EDIT.scenario)+'</textarea></div>';
+    h+='<div class="dsec"><label>输入字段定义 · input_schema（JSON Schema）</label><div class="sch">'+schemaRows(t.input_schema)+'</div></div>';
+    h+='<div class="dsec"><label>输出字段定义 · output_schema</label><div class="sch">'+schemaRows(t.output_schema)+'</div></div>';
+    if(t.notes&&t.notes.length)h+='<div class="dsec"><label>调用约束 / 注意事项</label><ul class="dnotes">'+t.notes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+    if(t.skill){const sk=t.skill;h+='<div class="dsec"><label>技能声明</label><div class="descbox">触发意图：'+esc((sk.intents||[]).join(' / ')||'—')+'\n数据依赖：'+esc((sk.data||[]).join('、')||'—')+'\n原子接口：'+esc((sk.tools||[]).join('、')||'—')+'\n输出：'+esc(sk.output||'—')+' · LLM：'+esc(sk.use_llm?'允许/需要':'不使用')+' · fallback：'+esc(sk.fallback||'—')+'</div></div>';}
+    $('dBody').innerHTML=h;
+    $('dSw').onclick=()=>{EDIT.enabled=!EDIT.enabled;$('dSw').classList.toggle('on',EDIT.enabled);$('dSw').previousElementSibling.querySelector('b').textContent='注册状态：'+(EDIT.enabled?'已启用':'已停用');};
+    $('dSave').style.display='';$('dReset').style.display=t.overridden?'':'none';
+    $('mask').classList.add('show');$('drawer').classList.add('show');$('drawer').setAttribute('aria-hidden','false');
+  }
+  function closeDrawer(){$('mask').classList.remove('show');$('drawer').classList.remove('show');$('drawer').setAttribute('aria-hidden','true');CURRENT=null;}
+  async function save(){
+    if(!CURRENT)return;
+    const body={display_name:$('dName').value.trim(),description:$('dDesc').value.trim(),scenario:$('dScenario').value.trim(),enabled:!!EDIT.enabled};
+    if(!body.display_name){toast('展示名称不能为空');return;}
+    const btn=$('dSave');btn.disabled=true;btn.textContent='保存中…';
+    try{const r=await fetch('/api/tools/'+encodeURIComponent(CURRENT.key),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw new Error(d.detail||('HTTP '+r.status));toast('配置已保存，下一次 ReAct 调用立即生效');closeDrawer();await load(false);}
+    catch(e){toast('保存失败：'+e.message);}
+    finally{btn.disabled=false;btn.textContent='保存配置';}
+  }
+  async function reset(){
+    if(!CURRENT)return;const btn=$('dReset');btn.disabled=true;
+    try{const r=await fetch('/api/tools/'+encodeURIComponent(CURRENT.key),{method:'DELETE'});if(!r.ok)throw new Error('HTTP '+r.status);toast('已恢复默认注册信息');closeDrawer();await load(false);}
+    catch(e){toast('恢复失败：'+e.message);}
+    finally{btn.disabled=false;}
+  }
+  async function load(showBtn){
+    const btn=$('refresh');if(showBtn){btn.disabled=true;btn.textContent='刷新中…';}
+    try{
+      const [r1,r2]=await Promise.all([fetch('/api/tools/overview',{cache:'no-store'}),fetch('/api/data/intents',{cache:'no-store'})]);
+      if(!r1.ok)throw new Error('overview HTTP '+r1.status);DATA=await r1.json();INTENTS=r2.ok?await r2.json():{rows:[],samples:[]};render();
+    }catch(e){$('flow').innerHTML='<div class="stat"><div class="k">加载失败</div><div class="v" style="font-size:14px;color:var(--bad)">'+esc(e.message)+'</div></div>';}
+    finally{if(showBtn){btn.disabled=false;btn.textContent='刷新注册表';}}
+  }
+  $('mask').onclick=closeDrawer;$('dClose').onclick=closeDrawer;$('dSave').onclick=save;$('dReset').onclick=reset;$('refresh').onclick=()=>load(true);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer();});
+  load(true);
+})();
+</script>
+</body>
+</html>

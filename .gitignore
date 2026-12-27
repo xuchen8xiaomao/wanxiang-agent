@@ -1,0 +1,41 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# ===== 密钥 / 环境变量（绝对不上传）=====
+.env
+.env.local
+*.env.local
+
+# ===== 运行时产物 =====
+data/vec_cache.db
+logs/
+*.log
+_check.js
+
+# ===== 备份 / 历史（数据库 dump、迁移备份，含模拟会员数据）=====
+backup/
+app_backup/
+
+# ===== 商业文档（工作说明书，含敏感信息）=====
+*.docx
+
+# ===== 店铺图片（体积大，demo 数据不引用，如需展示再放开）=====
+店铺图片/
+店铺信息-大众点评/
+
+# ===== 原始导入数据（北京楼层原始数据与图片、导入表，非脱敏演示数据）=====
+data/beijing/
+
+# ===== 本机专用脚本（含绝对路径与本机 prod 配置）=====
+tools/run_demo_server.ps1
+
+# ===== IDE / 系统 =====
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>项目文档 · 北京时尚购物中心</title>
+<style>
+  :root{--bg:#0f1115;--panel:#171a21;--panel2:#1e222b;--line:#2a2f3a;--text:#e6e8ee;
+        --muted:#8b93a7;--accent:#4f8cff;--ok:#38d39f;}
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font:14px/1.75 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+  main{max-width:1080px;margin:0 auto;padding:24px 32px 40px}
+  .doc h1{font-size:22px;margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  .doc h2{font-size:17px;margin:26px 0 10px;color:#dfe4ee}
+  .doc h3{font-size:15px;margin:20px 0 8px;color:#cfd6e3}
+  .doc p{margin:8px 0;color:#c9d0dd}
+  .doc ul,.doc ol{margin:8px 0 8px 22px;color:#c9d0dd}
+  .doc li{margin:3px 0}
+  .doc code{background:#232a36;padding:1px 6px;border-radius:4px;font-size:12.5px;
+            font-family:Consolas,monospace;color:#9fc3ff}
+  .doc pre{background:#141922;border:1px solid var(--line);border-radius:8px;padding:12px 14px;
+           overflow-x:auto;font-size:12.5px;line-height:1.6}
+  .doc pre code{background:none;padding:0;color:#c9d0dd}
+  .doc table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13px}
+  .doc th,.doc td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+  .doc th{background:var(--panel2);color:var(--muted);font-weight:500}
+  .doc blockquote{margin:10px 0;padding:8px 14px;border-left:3px solid var(--accent);
+                  background:#161c26;color:#b9c2d2}
+  .doc hr{border:none;border-top:1px solid var(--line);margin:20px 0}
+  .mermaid{background:#141922;border:1px solid var(--line);border-radius:8px;
+           padding:16px;margin:14px 0;text-align:center;overflow-x:auto}
+  .err{color:#ff6b6b;font-size:12px}
+</style>
+</head>
+<body>
+<main>
+  <div class="doc" id="doc"><p style="color:#8b93a7">加载中…</p></div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>
+mermaid.initialize({ startOnLoad: false, theme: 'dark',
+  themeVariables: { fontSize: '13px', lineColor: '#4f8cff',
+                    primaryColor: '#1e222b', primaryTextColor: '#e6e8ee',
+                    primaryBorderColor: '#2a2f3a' } });
+
+marked.setOptions({ breaks: true, gfm: true });
+
+const VALID_DOCS = ['architecture', 'er', 'dictionary', 'readme'];
+
+async function loadDoc(name) {
+  if (!VALID_DOCS.includes(name)) name = 'architecture';
+  const box = document.getElementById('doc');
+  box.innerHTML = '<p style="color:#8b93a7">加载中…</p>';
+  try {
+    const r = await fetch('/api/docs/' + name);
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const md = await r.text();
+    // 先把 ```mermaid 块抠出来，避免被 marked 当普通代码块
+    const blocks = [];
+    const replaced = md.replace(/```mermaid\r?\n([\s\S]*?)```/g, (_, code) => {
+      blocks.push(code);
+      return `\n\n@@MERMAID_${blocks.length - 1}@@\n\n`;
+    });
+    box.innerHTML = marked.parse(replaced);
+    // 再把占位符替换成真正的图
+    for (let i = 0; i < blocks.length; i++) {
+      const holder = [...box.querySelectorAll('p')].find(p => p.textContent.trim() === `@@MERMAID_${i}@@`);
+      const div = document.createElement('div');
+      div.className = 'mermaid';
+      div.textContent = blocks[i];
+      if (holder) holder.replaceWith(div);
+      else box.appendChild(div);
+    }
+    try { await mermaid.run({ nodes: box.querySelectorAll('.mermaid') }); }
+    catch (e) {
+      box.querySelectorAll('.mermaid').forEach(d => {
+        d.innerHTML = '<div class="err">图渲染失败，下面是原始定义：</div><pre></pre>';
+        d.querySelector('pre').textContent = d.textContent;
+      });
+    }
+  } catch (e) {
+    box.innerHTML = `<p class="err">加载失败：${e.message}</p>`;
+  }
+}
+
+// 文档切换统一由管理后台左侧栏完成，本页只负责展示正文
+function current() {
+  const q = new URLSearchParams(location.search).get('doc');
+  return q || location.hash.replace('#', '') || 'architecture';
+}
+window.addEventListener('hashchange', () => loadDoc(current()));
+loadDoc(current());
+</script>
+</body>
+</html>

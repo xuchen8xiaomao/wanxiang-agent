@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>数据浏览 · 北京时尚购物中心</title>
+<style>
+  :root {
+    --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --line:#2a2f3a;
+    --text:#e6e8ee; --muted:#8b93a7; --accent:#4f8cff;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; height:100vh; display:flex; flex-direction:column; background:var(--bg);
+    color:var(--text); font:13px/1.55 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;
+  }
+  header {
+    padding:10px 16px; border-bottom:1px solid var(--line); background:var(--panel);
+    display:flex; align-items:center; gap:12px;
+  }
+  header h1 { font-size:14px; margin:0; font-weight:600; }
+  header a { color:var(--accent); text-decoration:none; font-size:12px; }
+  .badge { font-size:12px; color:var(--muted); border:1px solid var(--line); padding:2px 8px; border-radius:999px; }
+  main { flex:1; display:grid; grid-template-columns:230px 1fr; min-height:0; }
+  nav { border-right:1px solid var(--line); background:var(--panel); overflow-y:auto; }
+  nav .item { padding:9px 14px; cursor:pointer; border-bottom:1px solid rgba(255,255,255,.04); }
+  nav .item:hover { background:var(--panel2); }
+  nav .item.active { background:var(--panel2); border-left:3px solid var(--accent); }
+  nav .item .t { font-size:13px; }
+  nav .item .m { font-size:11px; color:var(--muted); }
+  section { display:flex; flex-direction:column; min-height:0; }
+  .toolbar {
+    padding:8px 14px; border-bottom:1px solid var(--line); display:flex; gap:10px;
+    align-items:center; background:var(--panel); flex-wrap:wrap;
+  }
+  .toolbar input {
+    padding:6px 10px; border-radius:7px; border:1px solid var(--line);
+    background:var(--panel2); color:var(--text); outline:none; width:220px;
+  }
+  .toolbar button {
+    padding:6px 12px; border-radius:7px; border:1px solid var(--line);
+    background:var(--panel2); color:var(--text); cursor:pointer;
+  }
+  .toolbar button:disabled { opacity:.4; cursor:not-allowed; }
+  .info { color:var(--muted); font-size:12px; }
+  .wrap { flex:1; overflow:auto; }
+  table { border-collapse:collapse; width:100%; font-size:12px; }
+  th, td { border-bottom:1px solid var(--line); padding:6px 10px; text-align:left; vertical-align:top; }
+  th {
+    position:sticky; top:0; background:var(--panel2); z-index:1; white-space:nowrap;
+    font-weight:600;
+  }
+  th .type { display:block; font-weight:400; color:var(--muted); font-size:10px; }
+  td { max-width:340px; word-break:break-all; }
+  tr:hover td { background:rgba(79,140,255,.06); }
+  .empty { padding:40px; text-align:center; color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>数据浏览</h1>
+  <span class="badge" id="mode">连接中…</span>
+  <span class="badge">只读</span>
+</header>
+<main>
+  <nav id="tables"></nav>
+  <section>
+    <div class="toolbar">
+      <span class="info" id="info">选择左侧的表</span>
+      <input id="q" type="text" placeholder="在当前页结果里过滤…" />
+      <button id="prev" disabled>上一页</button>
+      <button id="next" disabled>下一页</button>
+    </div>
+    <div class="wrap" id="wrap"><div class="empty">← 点左边任意一张表</div></div>
+  </section>
+</main>
+<script>
+let current = null, offset = 0, limit = 50, total = 0, cache = null;
+
+fetch('/api/admin/tables').then(r => r.json()).then(d => {
+  document.getElementById('mode').textContent =
+    d.mode === 'prod' ? '已连接 PostgreSQL' : 'demo 模式（无数据库）';
+  if (!d.tables.length) {
+    document.getElementById('tables').innerHTML =
+      '<div class="item"><div class="t">没有可浏览的表</div>' +
+      '<div class="m">当前是 demo 模式，请用 WX_MODE=prod 启动</div></div>';
+    return;
+  }
+  const nav = document.getElementById('tables');
+  d.tables.forEach(t => {
+    const div = document.createElement('div');
+    div.className = 'item';
+    div.innerHTML = `<div class="t">${t.name}</div><div class="m">${t.label} · ${t.rows} 行</div>`;
+    div.onclick = () => {
+      document.querySelectorAll('nav .item').forEach(x => x.classList.remove('active'));
+      div.classList.add('active');
+      load(t.name, 0);
+    };
+    nav.appendChild(div);
+  });
+});
+
+function render(data) {
+  const wrap = document.getElementById('wrap');
+  cache = data;
+  if (!data.rows.length) { wrap.innerHTML = '<div class="empty">这张表没有数据</div>'; return; }
+  const cols = data.columns.length ? data.columns
+    : Object.keys(data.rows[0]).map(n => ({ name: n, type: '' }));
+  let html = '<table><thead><tr>';
+  cols.forEach(c => html += `<th>${c.name}<span class="type">${c.type}</span></th>`);
+  html += '</tr></thead><tbody>';
+  data.rows.forEach(r => {
+    html += '<tr>';
+    cols.forEach(c => {
+      const v = r[c.name] === undefined ? '' : r[c.name];
+      html += `<td>${String(v).replace(/[<>&]/g, s => ({'<':'&lt;','>':'&gt;','&':'&amp;'}[s]))}</td>`;
+    });
+    html += '</tr>';
+  });
+  html += '</tbody></table>';
+  wrap.innerHTML = html;
+}
+
+async function load(name, off) {
+  current = name; offset = off;
+  const res = await fetch(`/api/admin/table/${name}?limit=${limit}&offset=${off}`);
+  if (!res.ok) {
+    const e = await res.json().catch(() => ({ detail: res.statusText }));
+    document.getElementById('wrap').innerHTML = `<div class="empty">${e.detail || '加载失败'}</div>`;
+    return;
+  }
+  const data = await res.json();
+  total = data.total;
+  document.getElementById('info').textContent =
+    `${data.name} · ${data.label} · 共 ${data.total} 行 · 显示 ${off + 1}-${off + data.rows.length}`;
+  document.getElementById('prev').disabled = off <= 0;
+  document.getElementById('next').disabled = off + limit >= data.total;
+  document.getElementById('q').value = '';
+  render(data);
+}
+
+document.getElementById('prev').onclick = () => load(current, Math.max(0, offset - limit));
+document.getElementById('next').onclick = () => load(current, offset + limit);
+document.getElementById('q').oninput = e => {
+  const kw = e.target.value.trim().toLowerCase();
+  if (!cache) return;
+  if (!kw) { render(cache); return; }
+  const filtered = cache.rows.filter(r =>
+    Object.values(r).some(v => String(v).toLowerCase().includes(kw)));
+  render({ ...cache, rows: filtered });
+};
+</script>
+</body>
+</html>

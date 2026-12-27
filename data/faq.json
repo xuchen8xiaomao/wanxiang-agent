@@ -1,0 +1,104 @@
+[
+  {
+    "intent": "parking_rule",
+    "question": "跨天停车怎么计费",
+    "answer": "跨天按自然日累计计费，每天封顶 60 元。超过 24 小时连续停放会按日重新起算封顶。",
+    "status": "online"
+  },
+  {
+    "intent": "parking_rule",
+    "question": "停车发票怎么开",
+    "answer": "在出口缴费屏或在北京时尚购物中心 App 的停车订单里申请电子发票，3 个工作日内开出。",
+    "status": "online"
+  },
+  {
+    "intent": "parking_rule",
+    "question": "临牌车能不能停",
+    "answer": "可以，临牌车走人工通道缴费，无法使用无感支付和车牌识别。",
+    "status": "online"
+  },
+  {
+    "intent": "parking_rule",
+    "question": "会员停车有减免吗",
+    "answer": "金卡及以上会员每月享 8 小时免费停车，银卡 4 小时，超出部分按标准计费。",
+    "status": "online"
+  },
+  {
+    "intent": "parking_rule",
+    "question": "停车包月怎么办理",
+    "answer": "包月分为 300 元/月和 500 元/月两档，需到一层服务台办理，绑定固定车牌。",
+    "status": "online"
+  },
+  {
+    "intent": "parking_rule",
+    "question": "车场满位了怎么办",
+    "answer": "满位时入口会显示提示，可前往商场西侧 200 米的地面临时停车场。",
+    "status": "online"
+  },
+  {
+    "intent": "mall_info",
+    "question": "商场营业时间",
+    "answer": "商场 10:00-22:00，餐饮 10:00-22:30，超市 9:00-22:00。",
+    "status": "online"
+  },
+  {
+    "intent": "mall_info",
+    "question": "服务台在哪里",
+    "answer": "一层 1 号厅主服务台，提供问询、寄存、轮椅婴儿车租借、失物招领。",
+    "status": "online"
+  },
+  {
+    "intent": "mall_info",
+    "question": "有充电宝吗",
+    "answer": "一层服务台、二层电梯厅、三层中庭都设有共享充电宝柜机。",
+    "status": "online"
+  },
+  {
+    "intent": "mall_info",
+    "question": "有 wifi 吗",
+    "answer": "商场提供免费 wifi，连接「YXWX-Free」，需手机号验证。",
+    "status": "online"
+  },
+  {
+    "intent": "mall_info",
+    "question": "能带宠物吗",
+    "answer": "商场允许小型犬进入公共区域，需使用宠物推车或抱好，餐饮区内不可入内。",
+    "status": "online"
+  },
+  {
+    "intent": "mall_info",
+    "question": "商场有几个门",
+    "answer": "共四个出入口：东门（近停车场）、西门（近地铁）、南门、北门。",
+    "status": "online"
+  },
+  {
+    "intent": "member_info",
+    "question": "会员等级怎么升",
+    "answer": "累计消费满 2000 元升银卡，满 8000 元升金卡，满 30000 元升白金卡。",
+    "status": "online"
+  },
+  {
+    "intent": "member_info",
+    "question": "积分怎么获得",
+    "answer": "消费每满 1 元累计 1 点时尚星，餐饮双倍积分，活动期间以活动规则为准。",
+    "status": "online"
+  },
+  {
+    "intent": "member_info",
+    "question": "积分会过期吗",
+    "answer": "积分有效期为获得之日起 24 个月，过期前 30 天会通过 App 提醒。",
+    "status": "online"
+  },
+  {
+    "intent": "member_info",
+    "question": "会员卡可以借给别人用吗",
+    "answer": "会员权益仅限本人使用，积分和停车减免不可转让。",
+    "status": "online"
+  },
+  {
+    "intent": "member_info",
+    "question": "怎么修改会员资料",
+    "answer": "在北京时尚购物中心 App「我的-资料设置」里修改，手机号和实名信息需到服务台办理。",
+    "status": "online"
+  }
+]

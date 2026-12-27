@@ -1,0 +1,35 @@
+# 版本控制
+.git
+.gitignore
+
+# 密钥 / 环境变量
+.env
+.env.local
+*.env.local
+
+# 运行时产物
+data/vec_cache.db
+logs/
+*.log
+__pycache__/
+*.py[cod]
+
+# 备份 / 历史
+backup/
+app_backup/
+
+# 商业文档与原始导入数据
+*.docx
+data/beijing/
+
+# 店铺图片（体积大、版权）
+店铺图片/
+店铺信息-大众点评/
+
+# 本机专用脚本
+tools/run_demo_server.ps1
+
+# 测试与开发（镜像里不需要）
+tests/
+.idea/
+.vscode/

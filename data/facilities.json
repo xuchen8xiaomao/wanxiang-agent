@@ -1,0 +1,100 @@
+[
+  {
+    "code": "L1-母婴室",
+    "name": "母婴室",
+    "text": "一层 1 号厅靠近服务台，有尿布台、温奶器、哺乳隔间。",
+    "floor": 1,
+    "status": "online"
+  },
+  {
+    "code": "L2-母婴室",
+    "name": "母婴室",
+    "text": "二层 2 号厅靠近电梯厅，有尿布台和哺乳隔间。",
+    "floor": 2,
+    "status": "online"
+  },
+  {
+    "code": "L3-母婴室",
+    "name": "母婴室",
+    "text": "三层中庭西侧，靠近女卫生间。",
+    "floor": 3,
+    "status": "online"
+  },
+  {
+    "code": "L1-寄存",
+    "name": "行李寄存",
+    "text": "一层服务台提供人工寄存，营业时间内免费，凭小票取件。",
+    "floor": 1,
+    "status": "online"
+  },
+  {
+    "code": "L1-服务台",
+    "name": "服务台",
+    "text": "一层 1 号厅主服务台，提供问询、寄存、轮椅婴儿车租借、失物招领。",
+    "floor": 1,
+    "status": "online"
+  },
+  {
+    "code": "L2-充电宝",
+    "name": "共享充电宝",
+    "text": "二层电梯厅有怪兽充电柜机，支持微信支付宝。",
+    "floor": 2,
+    "status": "online"
+  },
+  {
+    "code": "L3-充电宝",
+    "name": "共享充电宝",
+    "text": "三层中庭有街电柜机。",
+    "floor": 3,
+    "status": "online"
+  },
+  {
+    "code": "B1-停车",
+    "name": "停车场",
+    "text": "停车场在 B1-B3，入口在商场东侧，每小时 6 元，会员可享 2 小时减免。",
+    "floor": -1,
+    "status": "online"
+  },
+  {
+    "code": "B1-电梯",
+    "name": "地下车库电梯",
+    "text": "B1-B3 每层都有直达商场的客梯，靠近 C 区。",
+    "floor": -1,
+    "status": "online"
+  },
+  {
+    "code": "L1-无障碍",
+    "name": "无障碍通道",
+    "text": "一层西门有坡道和无障碍电梯，可直达各楼层。",
+    "floor": 1,
+    "status": "online"
+  },
+  {
+    "code": "L4-卫生间",
+    "name": "卫生间",
+    "text": "四层餐饮区东西两侧各有一处，含无障碍隔间。",
+    "floor": 4,
+    "status": "online"
+  },
+  {
+    "code": "L5-儿童洗手间",
+    "name": "儿童洗手间",
+    "text": "五层儿童区有矮台盆和小马桶，方便小朋友使用。",
+    "floor": 5,
+    "status": "online"
+  },
+  {
+    "code": "L6-影城",
+    "name": "影院入口",
+    "text": "六层东侧，取票机在扶梯口，提前 20 分钟入场。",
+    "floor": 6,
+    "status": "online"
+  },
+  {
+    "code": "L2-宠物车",
+    "name": "宠物推车租借",
+    "text": "二层服务台可租借宠物推车，押金 200 元。",
+    "floor": 2,
+    "status": "online"
+  }
+]

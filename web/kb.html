@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
+<title>知识库总览 · 北京时尚购物中心后台</title>
+<style>
+  :root{--bg:#0f1115;--panel:#171a21;--panel2:#1e222b;--line:#2a2f3a;--text:#e6e8ee;
+        --muted:#8b93a7;--accent:#4f8cff;--ok:#38d39f;--warn:#f5a524;--bad:#ff6b6b;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:13px/1.6 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+  header{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:10}
+  header h1{font-size:15px;margin:0}
+  header a{color:var(--accent);text-decoration:none;font-size:12px}
+  .spacer{margin-left:auto}
+  main{padding:18px;max-width:1400px;margin:0 auto}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .card .k{font-size:11px;color:var(--muted);margin-bottom:4px}
+  .card .v{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+  .card .s{font-size:11px;color:var(--muted);margin-top:2px}
+
+  h2{font-size:13px;color:var(--muted);font-weight:500;margin:22px 0 10px}
+  table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);font-size:12px}
+  th{color:var(--muted);font-weight:500;background:var(--panel2)}
+  tr:last-child td{border-bottom:none}
+  td.num{font-variant-numeric:tabular-nums}
+  .pill{display:inline-block;padding:1px 8px;border-radius:999px;border:1px solid var(--line);font-size:11px}
+  .pill.online{color:var(--ok);border-color:var(--ok)}
+  .pill.pending{color:var(--warn);border-color:var(--warn)}
+  .pill.offline{color:var(--bad);border-color:var(--bad)}
+
+  .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+  .check{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center}
+  .check .n{font-variant-numeric:tabular-nums;font-weight:600}
+  .check.bad .n{color:var(--warn)}
+
+  .toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  select,input{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:6px 10px;font-size:12px;outline:none}
+  button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:6px 12px;font-size:12px;cursor:pointer}
+  button:hover{border-color:var(--accent)}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .bar{display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--panel2);min-width:110px}
+  .bar i{display:block;height:100%}
+  .toast{position:fixed;right:18px;bottom:18px;background:#1f2530;border:1px solid var(--line);padding:10px 14px;border-radius:8px;font-size:12px;opacity:0;transition:.25s}
+  .toast.show{opacity:1}
+  .muted{color:var(--muted)}
+  .row-actions button{padding:2px 8px;font-size:11px}
+</style>
+</head>
+<body>
+<header>
+  <h1>知识库总览</h1>
+  <span class="muted" id="mode">加载中…</span>
+</header>
+
+<main>
+  <div class="cards" id="cards"></div>
+
+  <h2>知识库构成（按类型 × 状态）</h2>
+  <table>
+    <thead><tr><th>类型</th><th>总条数</th><th>已上线</th><th>待上线</th><th>已下线</th><th>覆盖店铺</th><th>上线占比</th><th>最近更新</th></tr></thead>
+    <tbody id="kindRows"></tbody>
+  </table>
+
+  <h2>数据质量体检</h2>
+  <div class="checks" id="checks"></div>
+
+  <h2>内容检索与管理</h2>
+  <div class="toolbar">
+    <select id="fKind">
+      <option value="">全部类型</option>
+    </select>
+    <select id="fStatus">
+      <option value="">全部状态</option>
+      <option value="online">已上线</option>
+      <option value="pending">待上线</option>
+      <option value="offline">已下线</option>
+    </select>
+    <input id="fQ" placeholder="搜标题 / 正文 / 店铺名" style="min-width:240px" />
+    <button class="primary" id="btnSearch">查询</button>
+    <button id="btnReindex">重建向量索引</button>
+    <span class="muted" id="hint"></span>
+  </div>
+  <table>
+    <thead><tr><th>ID</th><th>类型</th><th>店铺</th><th>标题</th><th>内容预览</th><th>状态</th><th>操作</th></tr></thead>
+    <tbody id="blockRows"></tbody>
+  </table>
+  <div class="toolbar" style="margin-top:10px">
+    <button id="prev">上一页</button>
+    <span class="muted" id="pageInfo"></span>
+    <button id="next">下一页</button>
+  </div>
+
+  <h2>最近修改</h2>
+  <table>
+    <thead><tr><th>时间</th><th>表</th><th>对象</th><th>动作</th><th>字段</th><th>新值</th><th>操作人</th></tr></thead>
+    <tbody id="auditRows"></tbody>
+  </table>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const COLOR = {online:'#38d39f', pending:'#f5a524', offline:'#ff6b6b'};
+const S_LABEL = {online:'已上线', pending:'待上线', offline:'已下线'};
+let page = 1, size = 20, total = 0;
+
+function toast(m){const t=document.getElementById('toast');t.textContent=m;
+  t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+const fmt = n => (typeof n === 'string' ? n
+  : (n == null ? '—' : Number(n).toLocaleString('zh-CN')));
+
+async function loadOverview(){
+  const d = await (await fetch('/api/kb/overview')).json();
+  document.getElementById('mode').textContent = '已连接 PostgreSQL';
+
+  const s = d.stats;
+  document.getElementById('cards').innerHTML = [
+    ['店铺', s.stores, `营业 ${fmt(s.open_stores)} 家`],
+    ['内容块', s.blocks, '所有运营内容'],
+    ['向量索引', s.chunks, s.chunks === s.blocks ? '与内容一致' : '⚠ 与内容不一致'],
+    ['品牌会员权益', s.brand_rows, `${fmt(s.brands)} 个品牌`],
+    ['会员', s.members, '模拟账号'],
+    ['会话 / 消息', `${fmt(s.convs)} / ${fmt(s.msgs)}`, '对话记录'],
+  ].map(([k,v,sub]) => `<div class="card"><div class="k">${k}</div>
+      <div class="v">${fmt(v)}</div><div class="s">${sub}</div></div>`).join('');
+
+  // 类型表
+  const sel = document.getElementById('fKind');
+  sel.innerHTML = '<option value="">全部类型</option>' +
+    d.by_kind.map(k => `<option value="${k.kind}">${d.kind_label[k.kind]||k.kind}</option>`).join('');
+
+  document.getElementById('kindRows').innerHTML = d.by_kind.map(k => {
+    const pct = k.total ? Math.round(k.online / k.total * 100) : 0;
+    return `<tr style="cursor:pointer" onclick="drill('${k.kind}')" title="点击查看该类内容">
+      <td><b>${d.kind_label[k.kind]||k.kind}</b> <span class="muted">${k.kind}</span></td>
+      <td class="num">${fmt(k.total)}</td>
+      <td class="num" style="color:var(--ok)">${fmt(k.online)}</td>
+      <td class="num" style="color:var(--warn)">${fmt(k.pending)}</td>
+      <td class="num" style="color:var(--bad)">${fmt(k.offline)}</td>
+      <td class="num">${k.stores?fmt(k.stores):'—'}</td>
+      <td><div class="bar"><i style="width:${pct}%;background:var(--ok)"></i>
+        <i style="width:${100-pct}%;background:var(--line)"></i></div>
+        <span class="muted">${pct}%</span></td>
+      <td class="muted">${(k.updated||'').slice(0,16).replace('T',' ')}</td>
+    </tr>`;
+  }).join('');
+
+  // 质量体检
+  const q = d.store_quality;
+  const items = [
+    ['缺店铺图片', q.no_image],
+    ['缺评分', q.no_rating],
+    ['无人均价格', q.no_price],
+    ['缺 ERP 商铺号', q.no_shop_no],
+    ['缺店铺分类', q.no_category],
+    ['营业中但无介绍', q.no_profile],
+    ['向量待重建', d.stale_chunks],
+  ];
+  document.getElementById('checks').innerHTML = items.map(([k,v]) => {
+    const bad = v > 0;
+    return `<div class="check ${bad?'bad':''}"><span>${k}</span>
+      <span class="n" style="color:${bad?'var(--warn)':'var(--ok)'}">${fmt(v)}</span></div>`;
+  }).join('');
+
+  // 审计
+  document.getElementById('auditRows').innerHTML = (d.recent_audit||[]).map(a => `
+    <tr><td class="muted">${(a.created_at||'').slice(0,16).replace('T',' ')}</td>
+      <td>${a.entity||''}</td><td>${a.entity_id||''}</td>
+      <td>${a.action||''}</td><td>${a.field||''}</td>
+      <td class="muted">${String(a.new_value??'').slice(0,40)}</td>
+      <td>${a.operator||''}</td></tr>`).join('')
+    || '<tr><td colspan="7" class="muted">暂无记录</td></tr>';
+}
+
+async function loadBlocks(){
+  const kind = document.getElementById('fKind').value;
+  const status = document.getElementById('fStatus').value;
+  const q = document.getElementById('fQ').value.trim();
+  const url = `/api/kb/blocks?kind=${encodeURIComponent(kind)}&status=${encodeURIComponent(status)}`
+            + `&q=${encodeURIComponent(q)}&page=${page}&size=${size}`;
+  const d = await (await fetch(url)).json();
+  total = d.total;
+  document.getElementById('hint').textContent = `共 ${fmt(total)} 条`;
+  document.getElementById('pageInfo').textContent =
+    `第 ${page} 页 / 共 ${Math.max(1, Math.ceil(total/size))} 页`;
+
+  const rows = d.rows.map(r => `<tr>
+    <td class="muted">${r.id}</td>
+    <td>${d.kind_label[r.kind]||r.kind}</td>
+    <td>${r.store_name ? `${r.store_name}<br><span class="muted">${r.store_code||''}</span>` : '<span class="muted">—</span>'}</td>
+    <td>${escapeHtml(r.title)}</td>
+    <td class="muted">${escapeHtml(r.preview)}</td>
+    <td><span class="pill ${r.status}">${S_LABEL[r.status]||r.status}</span></td>
+    <td class="row-actions">
+      <button onclick="setStatus(${r.id},'online')">上线</button>
+      <button onclick="setStatus(${r.id},'pending')">待上线</button>
+      <button onclick="setStatus(${r.id},'offline')">下线</button>
+    </td></tr>`).join('');
+  document.getElementById('blockRows').innerHTML = rows || '<tr><td colspan="7" class="muted">没有匹配的内容</td></tr>';
+}
+
+function escapeHtml(s){return String(s??'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+async function setStatus(id, status){
+  const r = await fetch('/api/kb/blocks/'+id, {method:'PATCH',
+    headers:{'Content-Type':'application/json'}, body: JSON.stringify({status})});
+  if(!r.ok){ const e = await r.json(); toast('失败：'+(e.detail||'')); return; }
+  toast('状态已改为 ' + S_LABEL[status]);
+  loadBlocks(); loadOverview();
+}
+
+document.getElementById('btnSearch').onclick = () => { page = 1; loadBlocks(); };
+
+// 点类型行 → 下钻到该类内容（二级面板）
+function drill(kind){
+  document.getElementById('fKind').value = kind;
+  document.getElementById('fStatus').value = '';
+  document.getElementById('fQ').value = '';
+  page = 1;
+  loadBlocks();
+  document.querySelectorAll('h2')[2]?.scrollIntoView({behavior:'smooth', block:'start'});
+}
+document.getElementById('fQ').addEventListener('keydown', e => { if(e.key==='Enter'){ page=1; loadBlocks(); } });
+document.getElementById('fKind').onchange = () => { page=1; loadBlocks(); };
+document.getElementById('fStatus').onchange = () => { page=1; loadBlocks(); };
+document.getElementById('prev').onclick = () => { if(page>1){ page--; loadBlocks(); } };
+document.getElementById('next').onclick = () => {
+  if(page * size < total){ page++; loadBlocks(); }
+};
+document.getElementById('btnReindex').onclick = async () => {
+  toast('正在重建向量索引（可能需要几分钟）…');
+  const d = await (await fetch('/api/kb/reindex', {method:'POST'})).json();
+  toast(`重建完成：${d.rebuilt} 条`);
+  loadOverview();
+};
+
+loadOverview(); loadBlocks();
+</script>
+</body>
+</html>

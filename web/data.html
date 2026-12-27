@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate" />
+<title>修改日志 · 北京时尚购物中心后台</title>
+<style>
+  :root{--bg:#0c1018;--panel:#121a29;--panel2:#182337;--line:#283750;--text:#eef2fa;--muted:#93a2ba;--dim:#6f7f98;--accent:#7aa7ff;--gold:#f0c987;--ok:#4cd7a5;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:13px/1.65 "Segoe UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+  .pagehead{display:flex;align-items:flex-start;gap:16px;padding:20px 26px 14px;background:linear-gradient(180deg,#121a2a 0%,rgba(18,26,42,0) 100%)}
+  .pagehead h1{margin:0;font-size:19px;font-weight:650;letter-spacing:.6px}
+  .pagehead p{margin:5px 0 0;color:var(--muted);font-size:12px}
+  .pagehead .spacer{flex:1}
+  .refresh{flex:none;border:1px solid rgba(122,167,255,.35);background:rgba(122,167,255,.08);color:#b8ceff;border-radius:9px;padding:7px 14px;font-size:12px;cursor:pointer}
+  .refresh:hover{background:rgba(122,167,255,.16)}
+  main{padding:0 26px 32px;max-width:1540px;margin:0 auto}
+  .tip{display:flex;align-items:center;gap:8px;margin-bottom:12px;padding:9px 13px;border:1px solid rgba(122,167,255,.14);border-radius:10px;background:rgba(122,167,255,.045);color:#aebfe0;font-size:11.5px}
+  .tip b{color:#cfe0ff;font-weight:600}
+  .tablewrap{background:rgba(18,26,41,.9);border:1px solid rgba(255,255,255,.065);border-radius:14px;overflow:auto}
+  table{width:100%;border-collapse:collapse;min-width:1050px}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid rgba(255,255,255,.055);font-size:12px;vertical-align:top}
+  th{background:rgba(24,35,55,.85);color:var(--muted);font-weight:500;white-space:nowrap;font-size:11px;letter-spacing:.3px}
+  tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:rgba(255,255,255,.022)}
+  td.muted{color:var(--dim)}
+  .mono{font-family:Consolas,"Cascadia Mono",monospace;font-size:11.5px}
+  .time{white-space:nowrap;color:#aebbd1;font-size:11px}
+  .entity{display:inline-flex;align-items:center;gap:5px;border-radius:6px;padding:1px 7px;border:1px solid rgba(122,167,255,.22);background:rgba(122,167,255,.06);color:#b7ceff;font-size:11px}
+  .action{border-radius:999px;padding:1px 8px;font-size:10.5px;border:1px solid rgba(240,201,135,.25);color:#f0d6a4;background:rgba(240,201,135,.07);white-space:nowrap}
+  .field{color:#d7c7a8;font-family:Consolas,monospace;font-size:11px}
+  .old,.new{max-width:250px;word-break:break-word;white-space:pre-wrap;line-height:1.65}
+  .old{color:#b8a5a5}.new{color:#a9d9c4}
+  .op{color:#b7c3d9;white-space:nowrap}
+  .empty{padding:52px 20px;text-align:center;color:var(--dim)}
+  .empty b{display:block;color:#a9b7cd;font-size:13px;font-weight:500;margin-bottom:4px}
+  ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:99px}
+</style>
+</head>
+<body>
+<header class="pagehead">
+  <div>
+    <h1>修改日志</h1>
+    <p>记录所有后台修改：谁、在什么时候、对哪条数据做了什么变更（旧值 → 新值）。</p>
+  </div>
+  <div class="spacer"></div>
+  <button class="refresh" id="refresh">刷新日志</button>
+</header>
+<main>
+  <div class="tip"><b>原「会员」「品牌会员权益」看板已移除</b>：会员信息请在「会员 / 用户画像知识库」维护，品牌会员权益请在对应知识库维护；原「意图库」已整合进「Tool 配置看板 · 意图路由库」。</div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>时间</th><th>对象</th><th>对象 ID</th><th>动作</th><th>字段</th><th>旧值</th><th>新值</th><th>操作人</th></tr></thead>
+      <tbody id="auditRows"><tr><td colspan="8" class="empty">加载中…</td></tr></tbody>
+    </table>
+  </div>
+</main>
+<script>
+(function(){
+  'use strict';
+  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const fmt=v=>String(v||'').slice(0,19).replace('T',' ');
+  async function load(){
+    const btn=document.getElementById('refresh');btn.disabled=true;btn.textContent='刷新中…';
+    try{
+      const r=await fetch('/api/data/audit?limit=300',{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);
+      const d=await r.json();const rows=d.rows||[];
+      document.getElementById('auditRows').innerHTML=rows.length?rows.map(a=>{
+        const oldV=String(a.old_value==null?'':a.old_value);const newV=String(a.new_value==null?'':a.new_value);
+        return '<tr><td class="time mono">'+esc(fmt(a.created_at))+'</td><td><span class="entity">'+esc(a.entity||'—')+'</span></td>'+
+          '<td class="mono">'+esc(a.entity_id||'—')+'</td><td><span class="action">'+esc(a.action||'—')+'</span></td>'+
+          '<td class="field">'+esc(a.field||'—')+'</td><td class="old mono">'+esc(oldV||'—')+'</td><td class="new mono">'+esc(newV||'—')+'</td><td class="op">'+esc(a.operator||'—')+'</td></tr>';
+      }).join(''):'<tr><td colspan="8" class="empty"><b>暂无修改记录</b>后台知识库或配置发生修改后会记录在这里。</td></tr>';
+    }catch(e){document.getElementById('auditRows').innerHTML='<tr><td colspan="8" class="empty">加载失败：'+esc(e.message)+'</td></tr>';}
+    finally{btn.disabled=false;btn.textContent='刷新日志';}
+  }
+  document.getElementById('refresh').onclick=load;load();
+})();
+</script>
+</body>
+</html>

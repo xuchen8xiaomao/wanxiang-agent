@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>访问口令 · 商场智能体</title>
+<style>
+  :root { --bg:#0f1115; --panel:#171a21; --line:#2a2f3a; --text:#e6e8ee;
+          --muted:#8b93a7; --accent:#4f8cff; --bad:#ff6b6b; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         background:var(--bg); color:var(--text);
+         font:14px/1.6 "Segoe UI","Microsoft YaHei",system-ui,sans-serif; }
+  .card { width:340px; background:var(--panel); border:1px solid var(--line);
+          border-radius:14px; padding:30px 28px; }
+  .brand { font-size:17px; font-weight:600; margin:0 0 4px; }
+  .sub { color:var(--muted); font-size:12px; margin:0 0 22px; }
+  label { display:block; color:var(--muted); font-size:12px; margin-bottom:6px; }
+  input { width:100%; background:var(--bg); color:var(--text);
+          border:1px solid var(--line); border-radius:8px; padding:9px 11px;
+          font-size:14px; margin-bottom:14px; }
+  button { width:100%; background:var(--accent); color:#fff; border:none;
+           border-radius:8px; padding:10px; font-size:14px; cursor:pointer; }
+  button:disabled { opacity:.6; cursor:default; }
+  .err { color:var(--bad); font-size:12px; min-height:18px; margin-top:10px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <p class="brand">商场智能体</p>
+    <p class="sub">请输入访问口令继续</p>
+    <label for="pwd">访问口令</label>
+    <input id="pwd" type="password" placeholder="请输入访问口令" autocomplete="current-password" />
+    <button id="go">进入</button>
+    <div class="err" id="err"></div>
+  </div>
+
+<script>
+const params = new URLSearchParams(location.search);
+const next = params.get('next') || '/';
+const go = document.getElementById('go');
+const pwd = document.getElementById('pwd');
+const err = document.getElementById('err');
+
+async function submit() {
+  go.disabled = true;
+  err.textContent = '';
+  try {
+    const r = await fetch('/api/admin/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token: pwd.value }),
+    });
+    const d = await r.json();
+    if (d.ok) { location.href = next; }
+    else { err.textContent = d.message || '口令错误'; }
+  } catch (e) {
+    err.textContent = '请求失败：' + e.message;
+  } finally {
+    go.disabled = false;
+  }
+}
+
+go.addEventListener('click', submit);
+pwd.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
+pwd.focus();
+</script>
+</body>
+</html>

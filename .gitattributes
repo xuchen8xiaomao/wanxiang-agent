@@ -1,0 +1,27 @@
+# 统一换行符，避免 Windows 下每次 git add 刷 LF/CRLF 警告
+* text=auto
+
+# 文本文件统一 LF（GitHub 上显示一致）
+*.py text eol=lf
+*.md text eol=lf
+*.sql text eol=lf
+*.html text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+*.json text eol=lf
+*.txt text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
+# PowerShell 脚本保持 CRLF（Windows 执行需要）
+*.ps1 text eol=crlf
+
+# 二进制
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.db binary
+*.dump binary
+*.docx binary
+*.xlsx binary

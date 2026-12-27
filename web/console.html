@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
+<title>北京时尚购物中心 · 管理后台</title>
+<style>
+  :root{--bg:#0c1018;--panel:#111827;--panel2:#182235;--panel3:#202d45;--line:#26344d;
+        --text:#eef2fa;--muted:#93a0b8;--dim:#6f7d96;--accent:#7aa7ff;--gold:#f0c987;--ok:#4cd7a5;}
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;display:flex;background:var(--bg);color:var(--text);
+       font:13px/1.6 "Segoe UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  aside{width:232px;flex:0 0 232px;background:linear-gradient(180deg,#121a2a 0%,#0f1522 100%);
+        border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+  .brand{display:flex;align-items:center;gap:10px;padding:15px 16px 13px;border-bottom:1px solid rgba(255,255,255,.055)}
+  .brand .logo{width:34px;height:34px;border-radius:10px;flex:none;display:grid;place-items:center;
+        background:linear-gradient(135deg,#f6d9a2,#d99a4e);color:#2a1b08;font-weight:800;font-size:17px;
+        box-shadow:0 5px 16px rgba(226,169,93,.2)}
+  .brand b{display:block;font-size:14px;letter-spacing:.8px}
+  .brand span{display:block;font-size:10.5px;color:var(--muted);margin-top:1px;letter-spacing:.3px}
+  nav{flex:1;overflow-y:auto;padding:12px 8px 12px}
+  .nav-row{display:flex;align-items:center;gap:1px;margin-bottom:5px;border-radius:10px}
+  .nav-row:hover{background:rgba(255,255,255,.035)}
+  .item{display:flex;align-items:center;gap:8px;color:#c3cee2;text-decoration:none;font-size:13px;cursor:pointer;transition:background .12s,color .12s,border-color .12s}
+  .item.top{flex:1;min-width:0;padding:10px 10px 10px 12px;border-left:2px solid transparent;border-radius:9px;font-size:13px;letter-spacing:.1px}
+  .item.top .nic{flex:none;width:23px;height:23px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:700;color:#a9c3ff;background:rgba(122,167,255,.09);border:1px solid rgba(122,167,255,.12)}
+  .item.top .tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .item.top:hover{color:#fff}
+  .item.top.active,.nav-row.group-active > .item.top{background:linear-gradient(90deg,rgba(122,167,255,.15),rgba(122,167,255,.025));color:#fff;border-left-color:var(--accent)}
+  .item.top.active .nic,.nav-row.group-active > .item.top .nic{background:rgba(122,167,255,.18);color:#d4e2ff;border-color:rgba(122,167,255,.25)}
+  .item.top[data-src="/cchat?embed=1"] .nic{color:#f0d6a4;background:rgba(240,201,135,.1);border-color:rgba(240,201,135,.16)}
+  .item.top[data-src="/cchat?embed=1"].active .nic{background:rgba(240,201,135,.2);color:#fff3d8;border-color:rgba(240,201,135,.3)}
+  .arrow-btn{flex:none;width:31px;height:33px;border:none;border-radius:8px;background:transparent;color:#66758d;font-size:12px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:transform .16s,color .15s,background .15s}
+  .arrow-btn:hover{color:#dce7f7;background:rgba(255,255,255,.055)}
+  .arrow-btn.open{transform:rotate(180deg);color:#b8ceff}
+  .item.top .cnt{flex:none;font-size:10px;color:#73829b;font-weight:400;margin-left:2px}
+  .sub{display:none;margin:1px 0 7px 19px;padding:3px 0 3px 10px;border-left:1px solid rgba(122,167,255,.17)}
+  .sub.show{display:block}
+  .sub .item{padding:7px 9px 7px 10px;font-size:12px;color:#93a2ba;border-radius:7px;border-left:1px solid transparent;margin:1px 0}
+  .sub .item:hover{color:#e9effa;background:rgba(255,255,255,.04)}
+  .sub .item.active{color:#fff;background:rgba(122,167,255,.115);border-left-color:rgba(122,167,255,.75)}
+  .sub .item .cnt{margin-left:auto;font-size:10px;color:#64728b;font-variant-numeric:tabular-nums}
+  .foot{padding:11px 16px;border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:9px;background:rgba(0,0,0,.12)}
+  .foot .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(76,215,165,.12);flex:none}
+  .foot small{display:block;font-size:10px;color:var(--dim);line-height:1.4}
+  .foot b{display:block;font-size:12px;font-weight:600;color:#dce7f7;line-height:1.5}
+  main{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
+  .topbar{height:44px;flex:none;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid var(--line);background:#111827;font-size:12px;color:var(--muted)}
+  .topbar .crumb{display:flex;align-items:center;gap:8px;color:#e7edf9;font-size:13px;font-weight:600;letter-spacing:.3px}
+  .topbar .crumb::before{content:"";width:4px;height:14px;border-radius:2px;background:linear-gradient(180deg,var(--gold),#d99a4e)}
+  .topbar .spacer{margin-left:auto}
+  .sysid{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#a9b6cb;border:1px solid rgba(255,255,255,.075);background:rgba(255,255,255,.025);padding:3px 10px;border-radius:999px;white-space:nowrap}
+  .sysid i{width:6px;height:6px;border-radius:50%;background:var(--ok);display:inline-block}
+  iframe{flex:1;border:none;width:100%;background:var(--bg);min-height:0}
+  ::-webkit-scrollbar{width:7px}
+  ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.09);border-radius:99px}
+  @media (max-width:900px){aside{width:196px;flex-basis:196px}.brand{padding-left:12px;padding-right:12px}.item.top{font-size:12px}}
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand">
+    <span class="logo">时</span>
+    <div><b>北京时尚购物中心</b><span>管理后台 · POC 演示环境</span></div>
+  </div>
+  <nav id="nav">
+    <!-- 仅 6 个一级入口；带子目录的分组在每次刷新时全部默认折叠 -->
+    <a class="item top" data-src="/cchat?embed=1" data-title="C 端对话 · 测试面板" href="#/cchat"><span class="nic">聊</span><span class="tt">C 端对话</span></a>
+
+    <div class="nav-row" data-group="kb">
+      <a class="item top" data-src="/kb" data-title="知识库 · 上线总览" href="#/kb"><span class="nic">库</span><span class="tt">知识库</span><span class="cnt" id="kbCount"></span></a>
+      <button class="arrow-btn" data-target="kbSub" title="展开/收起知识库目录" aria-expanded="false">▾</button>
+    </div>
+    <div class="sub" id="kbSub"></div>
+
+    <a class="item top" data-src="/profiles" data-title="用户画像" href="#/profiles"><span class="nic">像</span><span class="tt">用户画像</span></a>
+
+    <a class="item top" data-src="/ops" data-title="运营看板" href="#/ops"><span class="nic">运</span><span class="tt">运营看板</span></a>
+
+    <div class="nav-row" data-group="testing">
+      <a class="item top" data-src="/tools" data-title="测试调试 · Tool 配置" href="#/tools"><span class="nic">试</span><span class="tt">测试调试</span></a>
+      <button class="arrow-btn" data-target="testSub" title="展开/收起测试调试目录" aria-expanded="false">▾</button>
+    </div>
+    <div class="sub" id="testSub">
+      <a class="item" data-src="/tools" data-title="Tool 配置看板" href="#/tools">Tool 配置</a>
+      <a class="item" data-src="/prompts" data-title="Prompt 配置" href="#/prompts">Prompt 配置</a>
+      <a class="item" data-src="/testpanel" data-title="测试面板 · 测试集与指标" href="#/testpanel">测试面板</a>
+    </div>
+
+    <div class="nav-row" data-group="docs">
+      <a class="item top" data-src="/docs?doc=architecture" data-title="项目文档 · 架构总览" href="#/docs/architecture"><span class="nic">文</span><span class="tt">项目文档</span></a>
+      <button class="arrow-btn" data-target="docSub" title="展开/收起项目文档目录" aria-expanded="false">▾</button>
+    </div>
+    <div class="sub" id="docSub">
+      <a class="item" data-src="/docs?doc=architecture" data-title="项目文档 · 架构总览" href="#/docs/architecture">架构总览</a>
+      <a class="item" data-src="/datamodel" data-title="项目文档 · 数据模型与字典" href="#/datamodel">数据模型与字典 <span class="cnt">ER + 字段</span></a>
+      <a class="item" data-src="/docs?doc=readme" data-title="项目文档 · 使用说明" href="#/docs/readme">使用说明</a>
+    </div>
+  </nav>
+  <div class="foot"><span class="dot"></span><div><small>系统身份</small><b id="sideIdentity">本机管理员</b></div></div>
+</aside>
+<main>
+  <div class="topbar"><span class="crumb" id="crumb">C 端对话</span><span class="spacer"></span><span class="sysid"><i></i><span id="topIdentity">本机管理员 · 全部功能可用</span></span></div>
+  <iframe id="frame" src="/cchat?embed=1" title="功能面板"></iframe>
+</main>
+<script>
+(function(){
+  'use strict';
+  const frame=document.getElementById('frame'),crumb=document.getElementById('crumb');
+  const isRoot=location.pathname==='/';
+  const BUILD='20261224-3';
+  function items(){return [...document.querySelectorAll('.item[data-src]')];}
+  function versioned(src){if(src.startsWith('/cchat'))return src+'&_v='+BUILD;return src+(src.includes('?')?'&':'?')+'_v='+BUILD;}
+  function paintActive(src){
+    items().forEach(a=>a.classList.toggle('active',a.dataset.src===src));
+    document.querySelectorAll('.nav-row').forEach(row=>{
+      const sub=document.getElementById(row.querySelector('.arrow-btn').dataset.target);
+      const childOn=!!(sub&&[...sub.querySelectorAll('.item')].some(a=>a.dataset.src===src));
+      const top=row.querySelector('.item.top');
+      row.classList.toggle('group-active',childOn&&top.dataset.src!==src);
+    });
+  }
+  function go(src,title){
+    const loadSrc=versioned(src);
+    if(frame.dataset.loadedFor!==src||frame.getAttribute('src')!==loadSrc){frame.src=loadSrc;frame.dataset.loadedFor=src;}
+    crumb.textContent=title||src;
+    paintActive(src);
+    // 注意：这里故意不自动展开分组。刷新/切换后二级目录始终默认折叠，仅点击右侧三角才展开。
+    document.title=(title?title+' · ':'')+'北京时尚购物中心管理后台';
+  }
+  function findItemByHash(h){return items().find(a=>a.getAttribute('href')==='#'+h)||null;}
+  function syncFromHash(){
+    let h=location.hash.replace(/^#/,'');
+    if(!h){if(isRoot){go('/cchat?embed=1','C 端对话 · 测试面板');return;}h='/kb';}
+    const el=findItemByHash(h);
+    if(el)go(el.dataset.src,el.dataset.title);else go('/kb','知识库 · 上线总览');
+  }
+  function bindItems(){
+    items().forEach(a=>{
+      if(a.dataset.bound)return;a.dataset.bound='1';
+      a.addEventListener('click',e=>{
+        e.preventDefault();e.stopPropagation();
+        history.replaceState(null,'',a.getAttribute('href'));
+        go(a.dataset.src,a.dataset.title);
+      });
+    });
+  }
+  // 独立的小三角按钮：只负责展开/收起对应二级目录，不改变当前页面
+  document.querySelectorAll('.arrow-btn').forEach(btn=>{
+    btn.addEventListener('click',e=>{
+      e.preventDefault();e.stopPropagation();
+      const sub=document.getElementById(btn.dataset.target);if(!sub)return;
+      const willShow=!sub.classList.contains('show');
+      sub.classList.toggle('show',willShow);
+      btn.classList.toggle('open',willShow);
+      btn.setAttribute('aria-expanded',willShow?'true':'false');
+    });
+  });
+  async function loadKbNav(){
+    try{
+      const r=await fetch('/api/kb2/list',{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);
+      const d=await r.json(),kbs=d.kbs||[];
+      document.getElementById('kbCount').textContent=kbs.length+' 个';
+      const sub=document.getElementById('kbSub');sub.innerHTML='';
+      kbs.forEach(k=>{
+        const a=document.createElement('a');a.className='item';a.dataset.src='/kb2?kb='+encodeURIComponent(k.key);a.dataset.title=k.name;a.href='#/kb2/'+encodeURIComponent(k.key);
+        a.appendChild(document.createTextNode(k.name));const cnt=document.createElement('span');cnt.className='cnt';cnt.textContent=k.count;a.appendChild(cnt);sub.appendChild(a);
+      });
+      const tagA=document.createElement('a');tagA.className='item';tagA.dataset.src='/experience-tags';tagA.dataset.title='知识库 · 门店体验标签';tagA.href='#/experience-tags';tagA.appendChild(document.createTextNode('门店体验标签（餐饮）'));const tagCnt=document.createElement('span');tagCnt.className='cnt';tagCnt.textContent='审核';tagA.appendChild(tagCnt);sub.appendChild(tagA);
+      bindItems();
+      if(location.hash.startsWith('#/kb2/'))syncFromHash();
+    }catch(e){/* 其余入口不受影响 */}
+  }
+  async function loadIdentity(){
+    try{const d=await(await fetch('/api/auth/me')).json(),ident=d.identity||{},name=ident.display_name||'本机管理员';document.getElementById('sideIdentity').textContent=name;document.getElementById('topIdentity').textContent=name+' · 全部功能可用';}catch(e){}
+  }
+  // 关键：不在初始化时展开任何 .sub；浏览器刷新后始终只显示 6 个一级目录
+  bindItems();syncFromHash();loadKbNav();loadIdentity();
+  window.addEventListener('hashchange',syncFromHash);
+})();
+</script>
+</body>
+</html>

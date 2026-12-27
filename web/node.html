@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>节点测试 · 意图识别</title>
+<style>
+  :root{--bg:#0f1115;--panel:#171a21;--panel2:#1e222b;--line:#2a2f3a;--text:#e6e8ee;
+        --muted:#8b93a7;--accent:#4f8cff;--ok:#38d39f;--warn:#f5a524;--bad:#ff6b6b;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:13px/1.6 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+  header{display:flex;align-items:center;gap:12px;padding:11px 18px;border-bottom:1px solid var(--line);background:var(--panel)}
+  header h1{font-size:15px;margin:0}
+  header .spacer{margin-left:auto}
+  header a{color:var(--accent);text-decoration:none;font-size:12px}
+  main{padding:18px;max-width:1400px;margin:0 auto}
+
+  .upload{border:1px dashed #39424f;border-radius:12px;padding:22px;text-align:center;background:var(--panel)}
+  .upload.drag{border-color:var(--accent);background:#141c28}
+  .upload p{margin:6px 0;color:var(--muted);font-size:12px}
+  .upload .pick{display:inline-block;margin-top:6px;padding:7px 16px;border-radius:8px;
+    background:var(--accent);color:#fff;cursor:pointer;font-size:13px}
+  input[type=file]{display:none}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .card .k{font-size:11px;color:var(--muted)}
+  .card .v{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+  .card .s{font-size:11px;color:var(--muted)}
+
+  h2{font-size:13px;color:var(--muted);font-weight:500;margin:22px 0 10px}
+  table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);
+        border-radius:10px;overflow:hidden}
+  th,td{padding:8px 11px;text-align:left;border-bottom:1px solid var(--line);font-size:12px;vertical-align:top}
+  th{background:var(--panel2);color:var(--muted);font-weight:500}
+  tr:last-child td{border-bottom:none}
+  .tag{display:inline-block;padding:0 7px;border-radius:999px;border:1px solid var(--line);
+       font-size:11px;margin:1px 3px 1px 0}
+  .tag.ok{color:var(--ok);border-color:var(--ok)}
+  .tag.miss{color:var(--bad);border-color:var(--bad)}
+  .tag.extra{color:var(--warn);border-color:var(--warn)}
+  .mono{font-family:Consolas,monospace;font-size:11px}
+  .muted{color:var(--muted)}
+  .bar{height:8px;border-radius:4px;background:var(--panel2);overflow:hidden;margin-top:4px}
+  .bar i{display:block;height:100%;background:var(--ok)}
+  .loading{display:none;align-items:center;gap:8px;color:var(--muted);margin-top:14px}
+  .loading.on{display:flex}
+  .spin{width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--accent);
+        border-radius:50%;animation:sp .8s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>节点测试 · 意图识别</h1>
+  <span class="muted">上传测评集 → 跑意图模块 → 对比标准答案</span>
+</header>
+
+<main>
+  <div class="upload" id="drop">
+    <div style="font-size:14px">拖拽 Excel 到这里，或点下面的按钮</div>
+    <p>需要包含列：问题 / 主意图 / 涉及意图 / 是否复合（用标准模板即可）</p>
+    <label class="pick" for="file">选择文件</label>
+    <input type="file" id="file" accept=".xlsx,.xls" />
+  </div>
+
+  <div class="loading" id="loading"><div class="spin"></div><span id="loadTxt">正在跑意图识别…</span></div>
+
+  <h2 style="margin-top:26px">大模型节点（生成层）</h2>
+  <div style="background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px">
+    <textarea id="llmQs" rows="5" style="width:100%;background:var(--panel2);color:var(--text);
+      border:1px solid var(--line);border-radius:8px;padding:10px;font:13px/1.6 inherit"
+      placeholder="每行一个问题，例如：
+想吃自助餐
+停车怎么收费
+今天几号"></textarea>
+    <div style="display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap">
+      <select id="llmMode" style="background:var(--panel2);color:var(--text);border:1px solid var(--line);
+        border-radius:8px;padding:6px 10px">
+        <option value="context">带检索资料（context）</option>
+        <option value="direct">不给资料（direct）</option>
+      </select>
+      <button id="llmRun" style="background:var(--accent);color:#fff;border:none;border-radius:8px;
+        padding:7px 16px;cursor:pointer">运行</button>
+      <span class="muted" id="llmHint">最多 50 条</span>
+    </div>
+  </div>
+
+  <div id="llmResult" style="display:none">
+    <div class="cards" id="llmCards"></div>
+    <table>
+      <thead><tr><th style="width:22%">问题</th><th style="width:9%">意图</th>
+        <th style="width:7%">资料</th><th>回答</th><th style="width:7%">字数</th>
+        <th style="width:7%">首token</th><th style="width:7%">耗时</th></tr></thead>
+      <tbody id="llmRows"></tbody>
+    </table>
+  </div>
+
+  <div id="result" style="display:none">
+    <div class="cards" id="cards"></div>
+
+    <h2>Badcase（<span id="badCount">0</span> 条，最多展示 60）</h2>
+    <table>
+      <thead><tr><th style="width:40%">问题</th><th>期望</th><th>预测</th>
+        <th style="width:60px">复合</th><th style="width:70px">置信度</th></tr></thead>
+      <tbody id="badRows"></tbody>
+    </table>
+
+    <h2>正确样例（前 20 条）</h2>
+    <table>
+      <thead><tr><th style="width:40%">问题</th><th>期望</th><th>预测</th><th style="width:70px">置信度</th></tr></thead>
+      <tbody id="okRows"></tbody>
+    </table>
+  </div>
+</main>
+
+<script>
+const drop = document.getElementById('drop');
+const fileInput = document.getElementById('file');
+const loading = document.getElementById('loading');
+let LABELS = {};
+
+function tags(list, cls) {
+  return (list || []).map(x => `<span class="tag ${cls}">${LABELS[x] || x}</span>`).join('');
+}
+
+['dragenter','dragover'].forEach(e => drop.addEventListener(e, ev => {
+  ev.preventDefault(); drop.classList.add('drag');
+}));
+['dragleave','drop'].forEach(e => drop.addEventListener(e, ev => {
+  ev.preventDefault(); drop.classList.remove('drag');
+}));
+drop.addEventListener('drop', ev => {
+  const f = ev.dataTransfer.files[0];
+  if (f) upload(f);
+});
+fileInput.addEventListener('change', () => {
+  if (fileInput.files[0]) upload(fileInput.files[0]);
+});
+
+async function upload(file) {
+  loading.classList.add('on');
+  document.getElementById('loadTxt').textContent =
+    `正在跑意图识别：${file.name}（${Math.round(file.size/1024)} KB）…`;
+  document.getElementById('result').style.display = 'none';
+
+  const fd = new FormData();
+  fd.append('file', file);
+  const t0 = performance.now();
+  try {
+    const r = await fetch('/api/node/intent', { method: 'POST', body: fd });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.detail || ('HTTP ' + r.status));
+    render(d, Math.round(performance.now() - t0));
+  } catch (e) {
+    alert('运行失败：' + e.message);
+  } finally {
+    loading.classList.remove('on');
+  }
+}
+
+function render(d, ms) {
+  LABELS = d.intent_labels || {};
+  document.getElementById('result').style.display = '';
+  document.getElementById('cards').innerHTML = [
+    ['总条数', d.total, ''],
+    ['总准确率', (d.accuracy * 100).toFixed(1) + '%', `${d.correct}/${d.total} 条全对`],
+    ['单意图准确率', (d.single.accuracy * 100).toFixed(1) + '%', `${d.single.correct}/${d.single.total}`],
+    ['复合意图覆盖', (d.multi.accuracy * 100).toFixed(1) + '%', `${d.multi.correct}/${d.multi.total}`],
+    ['Badcase', d.badcase_total, '条'],
+    ['耗时', ms + ' ms', ''],
+  ].map(([k, v, s]) => `<div class="card"><div class="k">${k}</div>
+      <div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
+
+  document.getElementById('badCount').textContent = d.badcase_total;
+  document.getElementById('badRows').innerHTML = d.badcases.map(b => {
+    const exp = new Set(b.expected || []);
+    // 预测标签按"对错"上色：命中期望=绿，多判=黄
+    const predHtml = (b.predicted || []).map(p =>
+      `<span class="tag ${exp.has(p.intent) ? 'ok' : 'extra'}">${LABELS[p.intent] || p.intent}</span>`
+    ).join('');
+    const missHtml = (b.missed || []).map(x =>
+      `<span class="tag miss">漏 ${LABELS[x] || x}</span>`).join('');
+    const top = b.predicted && b.predicted.length ? b.predicted[0] : { score: 0, source: '' };
+    return `<tr>
+      <td>${esc(b.q)}</td>
+      <td>${tags(b.expected, 'ok')}</td>
+      <td>${predHtml}${missHtml}</td>
+      <td>${b.multi ? '是' : '否'}</td>
+      <td class="mono">${top.score}<br><span class="muted">${srcLabel(top.source)}</span></td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="5" class="muted" style="padding:16px">没有 badcase 🎉</td></tr>';
+
+  document.getElementById('okRows').innerHTML = d.samples.filter(s => s.correct).map(s => {
+    const top = s.predicted && s.predicted.length ? s.predicted[0] : { score: 0, source: '' };
+    return `<tr>
+      <td>${esc(s.q)}</td>
+      <td>${tags(s.expected)}</td>
+      <td>${tags(s.predicted.map(p => p.intent))}</td>
+      <td class="mono">${top.score}<br><span class="muted">${srcLabel(top.source)}</span></td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="4" class="muted" style="padding:16px">—</td></tr>';
+}
+
+// 置信度来源：规则命中直接记 1.0，语义是余弦相似度，low 是低于阈值时的最高分
+function srcLabel(src) {
+  return ({ rule: '规则', semantic: '语义', low: '低分兜底' })[src] || src || '';
+}
+
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// ---------------------------------------------------------------- 大模型节点
+const llmRun = document.getElementById('llmRun');
+llmRun.addEventListener('click', async () => {
+  const qs = document.getElementById('llmQs').value.split('\n').map(s => s.trim()).filter(Boolean);
+  if (!qs.length) { alert('先输入至少一个问题'); return; }
+  llmRun.disabled = true;
+  llmRun.textContent = '运行中…';
+  try {
+    const r = await fetch('/api/node/llm', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ questions: qs.slice(0, 50), mode: document.getElementById('llmMode').value }),
+    });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.detail || ('HTTP ' + r.status));
+    renderLlm(d);
+  } catch (e) {
+    alert('运行失败：' + e.message);
+  } finally {
+    llmRun.disabled = false;
+    llmRun.textContent = '运行';
+  }
+});
+
+function renderLlm(d) {
+  document.getElementById('llmResult').style.display = '';
+  document.getElementById('llmCards').innerHTML = [
+    ['条数', d.total, d.mode === 'context' ? '带检索资料' : '不给资料'],
+    ['平均首token', d.avg_ttft_ms + ' ms', '首个文本片段返回'],
+    ['平均耗时', d.avg_ms + ' ms', 'P95 ' + d.p95_ms + ' ms'],
+    ['降级', d.degraded, '条（空回答或异常）'],
+    ['输出拦截', d.guarded, '条（手机号/车牌/承诺）'],
+    ['平均字数', d.avg_chars, '字'],
+  ].map(([k, v, s]) => `<div class="card"><div class="k">${k}</div>
+      <div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
+
+  document.getElementById('llmRows').innerHTML = d.rows.map(r => `<tr>
+    <td>${esc(r.question)}</td>
+    <td class="mono">${esc(r.intent)}</td>
+    <td class="mono">${r.context_chunks}</td>
+    <td>${esc(r.answer) || '<span class="muted">（空）</span>'}
+        ${r.degraded ? '<span class="tag miss">降级 ' + esc(r.error) + '</span>' : ''}
+        ${r.guard ? '<span class="tag extra">拦截:' + esc(r.guard) + '</span>' : ''}</td>
+    <td class="mono">${r.chars}</td>
+    <td class="mono">${r.ttft_ms ?? '—'}</td>
+    <td class="mono">${r.ms}</td>
+  </tr>`).join('');
+}
+</script>
+</body>
+</html>

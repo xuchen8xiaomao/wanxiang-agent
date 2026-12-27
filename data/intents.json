@@ -1,0 +1,54 @@
+[
+  {
+    "code": "find_dining",
+    "route": "B",
+    "name_cn": "找餐厅",
+    "slots": []
+  },
+  {
+    "code": "find_store",
+    "route": "B",
+    "name_cn": "找店铺",
+    "slots": []
+  },
+  {
+    "code": "find_facility",
+    "route": "B",
+    "name_cn": "找设施",
+    "slots": []
+  },
+  {
+    "code": "parking_fee",
+    "route": "A",
+    "name_cn": "停车缴费查询",
+    "slots": [
+      "plate"
+    ]
+  },
+  {
+    "code": "payment_pay",
+    "route": "A",
+    "name_cn": "缴费",
+    "slots": [
+      "plate"
+    ]
+  },
+  {
+    "code": "parking_rule",
+    "route": "C",
+    "name_cn": "停车规则",
+    "slots": []
+  },
+  {
+    "code": "mall_info",
+    "route": "C",
+    "name_cn": "商场信息",
+    "slots": []
+  },
+  {
+    "code": "member_info",
+    "route": "C",
+    "name_cn": "会员规则",
+    "slots": []
+  }
+]
