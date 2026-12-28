@@ -16,10 +16,12 @@ class DiningAdvice:
     """一次请求内餐饮重排的局部结果，不跨请求共享。"""
     prefs: dict = field(default_factory=dict)
     ranked: dict[str, dict] = field(default_factory=dict)
+    generic: bool = False   # 本轮是否为“无具体口味/场景约束”的开放正餐推荐
 
     def clear(self) -> None:
         self.prefs = {}
         self.ranked = {}
+        self.generic = False
 
     @property
     def active(self) -> bool:

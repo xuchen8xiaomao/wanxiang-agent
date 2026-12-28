@@ -164,11 +164,69 @@ def infer_attribution(reason: str, issues: list | None = None, source: str = "ju
     return "自动质检：回复质量未达标"
 
 
+def _ensure_schema() -> None:
+    """badcase 归因所需的列/表（trace_repo 负责幂等建表与加列）。"""
+    try:
+        from app.data import trace_repo
+        trace_repo.ensure_schema()
+    except Exception:
+        pass
+
+
+def _attach_conversation(cur, c: dict, limit: int = 12) -> None:
+    """取该 badcase 助手消息之前的最近若干条消息（时间正序），供复盘上下文。"""
+    try:
+        cur.execute(
+            """SELECT id, role, content, feedback, route, intent_code, created_at FROM message
+                WHERE conversation_id=%s AND id<=%s
+                ORDER BY id DESC LIMIT %s""",
+            [c.get("conversation_id"), c.get("assistant_message_id"), int(limit)],
+        )
+        msgs = list(reversed(cur.fetchall()))
+        c["conversation"] = [
+            {"message_id": int(m[0]), "role": m[1], "content": m[2] or "",
+             "feedback": int(m[3] or 0), "route": m[4] or "",
+             "intent_code": m[5] or "", "created_at": _iso(m[6])}
+            for m in msgs
+        ]
+    except Exception:
+        c["conversation"] = []
+
+
+def _attach_review_log(cur, c: dict) -> None:
+    """用户点踩建的 badcase 可能没有 judge 字段（质检先通过后不会建 badcase）。
+    这里按消息 id 直接查 reply_review_log 最新一条，展示时合并，不复制存第二份。"""
+    c["review_log"] = None
+    if c.get("judge_passed") is not None:
+        return
+    try:
+        cur.execute(
+            """SELECT id, passed, score, reason, issues, suggestion, model, created_at
+                 FROM reply_review_log WHERE assistant_message_id=%s
+                ORDER BY id DESC LIMIT 1""",
+            [int(c.get("assistant_message_id") or 0)],
+        )
+        r = cur.fetchone()
+        if r:
+            c["review_log"] = {
+                "id": int(r[0]), "passed": bool(r[1]), "score": int(r[2] or 0),
+                "reason": r[3] or "", "issues": r[4] or [], "suggestion": r[5] or "",
+                "model": r[6] or "", "created_at": _iso(r[7]),
+            }
+    except Exception:
+        pass
+
+
 def _row_to_case(row, cols) -> dict:
     d = dict(zip(cols, row))
     d["created_at"] = _iso(d.get("created_at"))
     d["updated_at"] = _iso(d.get("updated_at"))
+    d["diagnosed_at"] = _iso(d.get("diagnosed_at"))
+    d["debug_exported_at"] = _iso(d.get("debug_exported_at"))
+    d["last_rerun_at"] = _iso(d.get("last_rerun_at"))
     d["judge_issues"] = d.get("judge_issues") or []
+    if not isinstance(d.get("diagnosis"), dict):
+        d["diagnosis"] = None
     sources = []
     if d.get("from_user"):
         sources.append("user")
@@ -181,9 +239,51 @@ def _row_to_case(row, cols) -> dict:
     return d
 
 
+def get_case(case_id: int) -> dict | None:
+    """按编号取单条 badcase（含对话上下文与已有诊断）。"""
+    if settings.mode != "prod":
+        return None
+    _ensure_schema()
+    try:
+        with psycopg.connect(settings.pg_dsn, autocommit=True) as conn:
+            with conn.cursor() as cur:
+                cur.execute("SELECT * FROM badcase WHERE project_code=%s AND id=%s",
+                            [settings.project_code, int(case_id)])
+                row = cur.fetchone()
+                if not row:
+                    return None
+                cols = [d.name for d in cur.description]
+                case = _row_to_case(row, cols)
+                _attach_conversation(cur, case)
+                _attach_review_log(cur, case)
+                return case
+    except Exception:
+        return None
+
+
+def save_diagnosis(case_id: int, diagnosis: dict, attribution: str | None = None) -> bool:
+    """保存日志归因诊断结果；attribution 非空时同步更新归因字段。"""
+    if settings.mode != "prod":
+        return False
+    _ensure_schema()
+    try:
+        with psycopg.connect(settings.pg_dsn, autocommit=True) as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """UPDATE badcase SET diagnosis=%s, diagnosed_at=now(), updated_at=now(),
+                              attribution=COALESCE(NULLIF(%s,''), attribution)
+                        WHERE id=%s AND project_code=%s""",
+                    [Jsonb(diagnosis or {}), str(attribution or "")[:240], int(case_id), settings.project_code],
+                )
+                return cur.rowcount > 0
+    except Exception:
+        return False
+
+
 def list_cases(status: str = "", source: str = "", limit: int = 200) -> list[dict]:
     if settings.mode != "prod":
         return []
+    _ensure_schema()
     sql = "SELECT * FROM badcase WHERE project_code=%s"
     params: list = [settings.project_code]
     if status:
@@ -202,18 +302,8 @@ def list_cases(status: str = "", source: str = "", limit: int = 200) -> list[dic
             cases = [_row_to_case(r, cols) for r in cur.fetchall()]
             # 对话记录：取该 badcase 助手消息之前的最近若干条，按时间正序展示，便于复盘上下文
             for c in cases:
-                try:
-                    cur.execute(
-                        """SELECT id, role, content, feedback FROM message
-                            WHERE conversation_id=%s AND id<=%s
-                            ORDER BY id DESC LIMIT 12""",
-                        [c.get("conversation_id"), c.get("assistant_message_id")],
-                    )
-                    msgs = list(reversed(cur.fetchall()))
-                    c["conversation"] = [{"message_id": int(m[0]), "role": m[1], "content": m[2] or "",
-                                           "feedback": int(m[3] or 0)} for m in msgs]
-                except Exception:
-                    c["conversation"] = []
+                _attach_conversation(cur, c)
+                _attach_review_log(cur, c)
             return cases
 
 

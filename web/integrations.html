@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate" />
+<title>系统对接配置 · 北京时尚购物中心后台</title>
+<style>
+  :root{--bg:#0c1018;--panel:#121a29;--panel2:#182337;--line:#283750;--text:#eef2fa;--muted:#93a2ba;--dim:#6f7f98;--accent:#7aa7ff;--gold:#f0c987;--gold2:#d99a4e;--ok:#4cd7a5;--warn:#ffb454;--bad:#ff7b7b;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:13px/1.65 "Segoe UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.11);border-radius:99px}
+  button{font:inherit;cursor:pointer}
+  .pagehead{display:flex;align-items:flex-start;gap:16px;padding:20px 26px 14px;background:linear-gradient(180deg,#121a2a 0%,rgba(18,26,42,0) 100%)}
+  .pagehead h1{margin:0;font-size:19px;font-weight:650;letter-spacing:.6px}
+  .pagehead p{margin:5px 0 0;color:var(--muted);font-size:12px;line-height:1.8;max-width:980px}
+  .pagehead .spacer{flex:1}
+  .refresh{flex:none;border:1px solid rgba(122,167,255,.35);background:rgba(122,167,255,.08);color:#b8ceff;border-radius:9px;padding:7px 14px;font-size:12px}
+  .refresh:hover{background:rgba(122,167,255,.16)}.refresh:disabled{opacity:.55}
+  main{padding:0 26px 36px;max-width:1560px;margin:0 auto}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+  .stat{background:linear-gradient(135deg,rgba(24,35,55,.9),rgba(18,26,41,.9));border:1px solid rgba(255,255,255,.06);border-radius:13px;padding:11px 14px}
+  .stat .k{font-size:10.5px;color:var(--dim)}.stat .v{font-size:22px;font-weight:700;line-height:1.45;font-variant-numeric:tabular-nums;color:#a9c3ff}
+  .stat .s{font-size:10px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stat.gold .v{color:var(--gold)}.stat.green .v{color:var(--ok)}
+  .note{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:12px;border:1px solid rgba(240,201,135,.19);background:linear-gradient(135deg,rgba(240,201,135,.075),rgba(23,33,53,.55));margin-bottom:14px;font-size:11.5px;color:#d8c8a8}
+  .note b{color:var(--gold);font-weight:600}.note code{font-family:Consolas,monospace;background:rgba(8,12,20,.4);border:1px solid rgba(255,255,255,.07);border-radius:5px;padding:1px 6px;color:#d8e5fb;font-size:10.5px}
+  .sysgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .syscard{background:rgba(18,26,41,.9);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:15px 16px;display:flex;flex-direction:column;gap:10px}
+  .syscard:hover{border-color:rgba(122,167,255,.25)}
+  .shead{display:flex;align-items:flex-start;gap:11px}
+  .sicon{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-weight:700;font-size:16px;background:rgba(122,167,255,.12);color:#b8ccff;border:1px solid rgba(122,167,255,.18)}
+  .shead .txt{flex:1;min-width:0}
+  .sname{font-size:14px;font-weight:650;color:#eef3fc;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .sdesc{font-size:11.5px;color:var(--muted);line-height:1.75;margin-top:3px}
+  .pill{font-size:10px;border-radius:999px;padding:1px 9px;border:1px solid rgba(255,255,255,.12);color:var(--muted);white-space:nowrap;line-height:1.8}
+  .pill.virtual{color:var(--ok);border-color:rgba(76,215,165,.3);background:rgba(76,215,165,.06)}
+  .pill.real{color:#a9c3ff;border-color:rgba(122,167,255,.3);background:rgba(122,167,255,.07)}
+  .pill.off{color:#ff9f94;border-color:rgba(255,123,123,.3);background:rgba(255,123,123,.07)}
+  .health{display:flex;align-items:center;gap:8px;padding:8px 11px;border-radius:9px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.055);font-size:11px;color:#c8d4e7}
+  .health .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(76,215,165,.12);flex:none}
+  .health.bad .dot{background:var(--bad);box-shadow:0 0 0 3px rgba(255,123,123,.12)}
+  .health .sample{margin-left:auto;color:var(--dim);font-size:10.5px;text-align:right}
+  .kvrow{display:grid;grid-template-columns:78px minmax(0,1fr);gap:8px;align-items:flex-start;font-size:11px}
+  .kvrow .k{color:var(--dim);padding-top:2px}
+  .kvrow .v{min-width:0;display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+  .chip{font-size:10px;border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:1px 7px;color:#c3d0e4;background:rgba(255,255,255,.02)}
+  .chip.skill{color:#84e3c4;border-color:rgba(76,215,165,.2);background:rgba(76,215,165,.045)}
+  .chip.code{font-family:Consolas,monospace;font-size:10px;color:#b8ceff;border-color:rgba(122,167,255,.18)}
+  .chip.mcp{color:#f1d9a9;border-color:rgba(240,201,135,.22);background:rgba(240,201,135,.05);font-family:Consolas,monospace;font-size:10px}
+  .smod{font-family:Consolas,monospace;font-size:10.5px;color:#9fb4d3}
+  .footnote{margin-top:14px;color:var(--dim);font-size:11px;line-height:1.8}
+  .empty{padding:40px;text-align:center;color:var(--dim)}
+  @media(max-width:1050px){.sysgrid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="pagehead">
+  <div>
+    <h1>系统对接配置</h1>
+    <p>外部系统（导航 / 会员 / 停车 / 缴费）的虚拟接入状态、接口与实时健康自检。</p>
+  </div>
+  <div class="spacer"></div>
+  <button class="refresh" id="refresh">重新检测</button>
+</header>
+<main>
+  <section class="stats" id="stats"></section>
+  <section class="sysgrid" id="grid"><div class="empty">加载中…</div></section>
+  <div class="footnote">所有系统均为确定性模拟实现；替换 <code>app/services/</code> 对应模块即可接入真实服务。REST 前缀 <code>/api/external</code> · MCP Server：<code>python -m app.mcp.server</code>。</div>
+</main>
+<script>
+(function(){
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const STATUS={virtual:['虚拟接入','virtual'],real:['真实接入','real'],off:['未接入','off']};
+  let SYS=[];
+  function render(){
+    let restCount=0,mcpCount=0;
+    SYS.forEach(s=>{restCount+=(s.rest||[]).length;mcpCount+=(s.mcp||[]).length;});
+    $('stats').innerHTML=[
+      ['已登记系统',SYS.length,'','外部服务注册表 app/services/integration.py'],
+      ['虚拟接入',SYS.filter(s=>s.status==='virtual').length,'green','状态为 virtual 的模拟系统'],
+      ['REST 接口',restCount,'gold','前缀 /api/external'],
+      ['MCP 工具',mcpCount,'gold','python -m app.mcp.server']
+    ].map(([k,v,c,sub])=>'<div class="stat '+c+'"><div class="k">'+esc(k)+'</div><div class="v">'+esc(v)+'</div><div class="s">'+esc(sub)+'</div></div>').join('');
+    if(!SYS.length){$('grid').innerHTML='<div class="empty">暂无已登记的外部系统</div>';return;}
+    $('grid').innerHTML=SYS.map(s=>{
+      const st=STATUS[s.status]||['—','']; const h=s.health||{};
+      const skills=(s.skills||[]).map(x=>'<span class="chip skill">'+esc(x)+'</span>').join('')||'<span class="muted">—</span>';
+      const rest=(s.rest||[]).map(x=>'<span class="chip code">'+esc(x)+'</span>').join('')||'<span style="color:var(--dim);font-size:10.5px">—（进程内 / MCP 调用）</span>';
+      const mcp=(s.mcp||[]).map(x=>'<span class="chip mcp">'+esc(x)+'</span>').join('')||'<span style="color:var(--dim);font-size:10.5px">—</span>';
+      return '<article class="syscard">'
+        +'<div class="shead"><div class="sicon">'+esc(s.icon||'外')+'</div><div class="txt">'
+          +'<div class="sname">'+esc(s.name)+'<span class="pill '+st[1]+'">'+esc(st[0])+'</span></div>'
+          +'<div class="sdesc">'+esc(s.desc||'')+'</div></div></div>'
+        +'<div class="health '+(h.ok?'':'bad')+'"><span class="dot"></span><b>'+(h.ok?'自检通过 · 在线':'自检异常')+'</b><span class="sample">'+esc(h.sample||'')+'</span></div>'
+        +'<div class="kvrow"><span class="k">模拟模块</span><span class="v"><span class="smod">'+esc(s.module||'—')+'</span></span></div>'
+        +'<div class="kvrow"><span class="k">关联技能</span><span class="v">'+skills+'</span></div>'
+        +'<div class="kvrow"><span class="k">REST 接口</span><span class="v">'+rest+'</span></div>'
+        +'<div class="kvrow"><span class="k">MCP 工具</span><span class="v">'+mcp+'</span></div>'
+        +'</article>';
+    }).join('');
+  }
+  async function load(showBtn){
+    const btn=$('refresh'); if(showBtn){btn.disabled=true;btn.textContent='检测中…';}
+    try{
+      const r=await fetch('/api/external/systems',{cache:'no-store'});
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      const d=await r.json(); SYS=d.systems||[]; render();
+    }catch(e){$('grid').innerHTML='<div class="empty">加载失败：'+esc(e.message)+'</div>';}
+    finally{if(showBtn){btn.disabled=false;btn.textContent='重新检测';}}
+  }
+  $('refresh').onclick=()=>load(true);
+  load(false);
+})();
+</script>
+</body>
+</html>

@@ -36,6 +36,10 @@ _AMENITY = {
 }
 _SOFT_CAT_DESSERT = {"甜品", "冰淇淋", "茶饮果汁", "咖啡", "茶馆", "面包蛋糕", "酸奶鲜奶", "饮品", "零食", "糖果巧克力"}
 _SOFT_CAT_QUICK = {"小吃快餐", "面馆", "美食城", "快餐简餐", "韩式小吃", "咖啡", "茶饮果汁"}
+# 开放问“吃点东西/有什么推荐”时的正餐优先：茶饮、咖啡、甜品、零食、干果等不能占据正餐推荐主位。
+# 用户明确说想喝奶茶/想吃甜品/下午茶时走 taste 偏好路径，不受此过滤限制（如“想吃点甜的”）。
+_NON_MEAL_CATS = {"甜品", "冰淇淋", "茶饮果汁", "咖啡", "茶馆", "面包蛋糕", "酸奶鲜奶", "饮品", "零食",
+                  "糖果巧克力", "栗子/干果"}
 
 
 def extract_prefs(text: str) -> dict:
@@ -200,8 +204,33 @@ def _score(doc: dict, prefs: dict) -> tuple[float, list[str], list[str]]:
     return score, matched, unknown
 
 
+def _generic_score(doc: dict) -> tuple[float, list[str]]:
+    """开放餐饮推荐（没指定菜系/口味）的正餐优先排序：口碑评分为主、热门微加权，不用语义向量碰运气。"""
+    rating = float(doc.get("rating") or 0)
+    matched: list[str] = []
+    if rating >= 4.5:
+        matched.append(f"口碑评分较高（{rating:g}分）")
+    elif rating > 0:
+        matched.append(f"评分{rating:g}分，综合品类推荐")
+    else:
+        matched.append("综合品类推荐")
+    score = rating * 2.0
+    if doc.get("is_hot"):
+        score += 0.4
+        matched.append("热门门店")
+    # 有明确人均的成熟门店略优先于资料缺价门店，但不按“越便宜越好”排序
+    if int(doc.get("avg_price") or 0) > 0:
+        score += 0.1
+    return score, matched
+
+
 def rerank_dining(ctx, intent: str, query: str, slots: dict, fused: list) -> tuple[list, list[str]]:
-    """返回重排后的 [(Chunk, score)] 与说明。仅当有体验/软预算约束时启用。"""
+    """返回重排后的 [(Chunk, score)] 与说明。
+
+    - 有口味/温度/场景/预算体验约束：走原有证据打分重排；
+    - 没有任何细条件、只是开放问“吃点东西/有什么推荐”的泛餐饮请求：走正餐优先的通用口碑排序，
+      避免原始向量/RRF 把茶饮、冰淇淋、零食推到正餐前面；这不会凭空假设用户口味。
+    """
     if intent != "find_dining":
         return fused, []
     # 只读写本次请求的 TurnContext.dining；没有请求级上下文时不写任何共享状态
@@ -215,26 +244,35 @@ def rerank_dining(ctx, intent: str, query: str, slots: dict, fused: list) -> tup
         if k in slots and slots[k] not in (None, "", [], False):
             prefs[k] = slots[k]
     soft_keys = ("taste", "temperature", "scene", "price_sensitive", "dietary", "party", "amenities")
-    if not any(k in prefs for k in soft_keys):
+    has_soft = any(k in prefs for k in soft_keys)
+    floor = slots.get("floor")
+    cat = slots.get("category") or ""
+    maxp = slots.get("max_price")
+    generic_open = (not has_soft) and (not cat or cat in _GENERIC_CATS)
+    if not has_soft and not generic_open:
         return fused, []
     docs = _load_docs(ctx)
     if not docs:
         return fused, []
-    floor = slots.get("floor")
-    cat = slots.get("category") or ""
-    maxp = slots.get("max_price")
     kept = []
     for d in docs:
         if floor is not None and d["chunk"].floor != floor:
             continue
-        if cat and cat not in _GENERIC_CATS and not any(cat in x for x in (d["store_category"], d["name"], d["text"][:160])):
+        if has_soft and cat and cat not in _GENERIC_CATS and not any(cat in x for x in (d["store_category"], d["name"], d["text"][:160])):
             continue
         if maxp is not None and not (0 < int(d["avg_price"] or 0) <= int(maxp)):
             continue
-        sc, matched, unknown = _score(d, prefs)
-        # 强负匹配（例如明确要热乎正餐却是冰淇淋，或要清淡却是麻辣火锅）不进入推荐
-        if any(re.search(r"不符|不是清淡正餐|偏冷食|不是甜品", u) for u in unknown):
-            continue
+        if generic_open:
+            # 没点名甜品/饮品/零食时，这些只能做配角，不能占“正餐推荐”前位
+            if d.get("store_category") in _NON_MEAL_CATS:
+                continue
+            sc, matched = _generic_score(d)
+            unknown = []
+        else:
+            sc, matched, unknown = _score(d, prefs)
+            # 强负匹配（例如明确要热乎正餐却是冰淇淋，或要清淡却是麻辣火锅）不进入推荐
+            if any(re.search(r"不符|不是清淡正餐|偏冷食|不是甜品", u) for u in unknown):
+                continue
         d["_score"], d["_matched"], d["_unknown"] = sc, matched, unknown
         kept.append(d)
     kept.sort(key=lambda d: (-d["_score"], -(d["rating"] or 0), d["avg_price"] or 9999))
@@ -252,5 +290,8 @@ def rerank_dining(ctx, intent: str, query: str, slots: dict, fused: list) -> tup
         d["_reason"] = "；".join(d["_matched"][:3]) or "综合品类/预算/评分"
     # 把本轮评分放到请求级 advice，供 store.handle 与生成提示使用；请求结束随 TurnContext 丢弃
     advice.prefs = dict(prefs)
+    advice.generic = bool(generic_open)
     advice.ranked = {d["code"]: {"score": d["_score"], "matched": d["_matched"], "unknown": d["_unknown"], "reason": d["_reason"]} for d in top}
+    if generic_open:
+        return out, [f"餐饮推荐排序：开放推荐→正餐优先，按口碑评分/热门综合 → 前{min(5, len(top))}家（已过滤茶饮/甜品/零食等非正餐）"]
     return out, ["餐饮体验重排：" + "，".join(summary) + f" → 匹配前{min(5,len(top))}家（评分依据门店原文，缺证据项不声称满足）"]

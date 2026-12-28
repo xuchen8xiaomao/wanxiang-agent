@@ -5,6 +5,7 @@
 """
 from __future__ import annotations
 
+import re
 from typing import Callable
 
 from app.core.intent import Decision, Prediction
@@ -13,6 +14,11 @@ from app.services.query_preprocess import is_noise_clause, split_clauses
 
 def _pred_with_source(p: Prediction, source: str) -> Prediction:
     return Prediction(p.intent, p.route, p.score, source)
+
+
+_VAGUE_ACTION_CLAUSE = re.compile(
+    r"^(?:请问|帮我|帮忙|你能|可以)?(?:算|看|查|问|了解|咨询)(?:一下|下)?(?:我这边|我的|我|这个|那个|这个吧)?[。.!！?？]*$"
+)
 
 
 def apply_clause_policy(decision: Decision, original: str, recognize_clause: Callable[[str], Decision]) -> dict:
@@ -25,7 +31,9 @@ def apply_clause_policy(decision: Decision, original: str, recognize_clause: Cal
         return out
 
     # 1) 首句高置信 → 纠正整句被更具体/靠后的第二句吸引而排错的主意图
-    if not is_noise_clause(clauses[0]):
+    # 例外：首句只是「帮我算一下我这边」这类没有业务对象的空泛动作子句，
+    # 不能凭语义相似度把它硬判成 parking_fee 抢占整句主意图。
+    if not is_noise_clause(clauses[0]) and not _VAGUE_ACTION_CLAUSE.match(clauses[0].strip()):
         fd = recognize_clause(clauses[0]); fp = fd.primary
         first_strong = fp.source == "rule" or (fp.source == "semantic" and fp.score >= 0.75)
         if first_strong and fp.intent != "mall_info" and fp.intent != decision.primary.intent:

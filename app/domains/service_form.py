@@ -14,6 +14,8 @@
 
 from __future__ import annotations
 
+import re
+
 from ..data import service_repo
 from .base import DomainRequest, DomainResult, Skill, register
 
@@ -62,8 +64,16 @@ FORM_SPECS = {
         {"name": "tax_no", "label": "税号", "type": "text", "placeholder": "企业抬头必填", "required": False},
         {"name": "email", "label": "接收邮箱", "type": "text", "placeholder": "电子发票发送地址", "required": True},
     ],
+    # 停车发票：需要关联车辆/停车订单，与消费发票字段不同
+    "service_invoice_parking": [
+        {"name": "plate", "label": "车牌号", "type": "text", "placeholder": "如 辽A12345", "required": True},
+        {"name": "order_no", "label": "停车订单号", "type": "text", "placeholder": "停车缴费记录/订单号，可在缴费成功页查看", "required": False},
+        {"name": "title", "label": "发票抬头", "type": "text", "placeholder": "公司或个人", "required": True},
+        {"name": "tax_no", "label": "税号", "type": "text", "placeholder": "企业抬头必填", "required": False},
+        {"name": "email", "label": "接收邮箱", "type": "text", "placeholder": "电子发票发送地址", "required": True},
+    ],
     "activity_coupon": [
-        {"name": "phone", "label": "手机号", "type": "text", "placeholder": "用于接收券码", "required": True},
+        {"name": "phone", "label": "手机号", "type": "text", "placeholder": "填写接收券码的手机号", "required": True},
     ],
     "after_sale_return": [
         {"name": "order_no", "label": "订单号", "type": "text", "placeholder": "小票或 App 订单号", "required": True},
@@ -81,8 +91,9 @@ SERVICE_OF = {
 }
 
 INTRO = {
-    "coupon": "领券需要留一个手机号，券码会发到你手机上。",
+    "coupon": "可以领停车券的：请在下方表单填写接收券码的手机号并点提交，券码会发到您的手机上；停车券适用于本商场 B1–B3 停车场，离场前在停车缴费页面或出口收费处出示券码核销，具体有效期以券面说明为准。提交后我会告诉您领取结果。",
     "invoice": "开票需要填写发票抬头、税号（企业抬头）和接收邮箱，提交后进入开票申请流程，不会假装已开票成功。",
+    "invoice_parking": "可以办停车发票的。您在停车缴费完成后，可从停车缴费成功页的「申请开票」入口在线申请，也可以带缴费凭证到一层服务台办理。需要填写车牌号、停车订单号（缴费记录）、发票抬头、税号（企业抬头）和接收邮箱；提交后进入开票申请流程，不是立即出票。请在下方补充信息，我帮您提交。",
     "reserve": "预约需要填写到店时间、人数和联系电话，提交后由门店确认。",
     "return": "退换需要订单号，填好我帮你提交给对应楼层，2 个工作日内回复。",
     "navigate": "",
@@ -138,12 +149,22 @@ def handle(ctx, req: DomainRequest, fused: list, fill, action=None,
                             f"{name} 可以在线{label}，填好下面几项我帮您提交。")
 
     # ③ 不需要门店的服务：开票 / 领券 / 退换，直接给表单
+    if service == "invoice":
+        _q = str(req.original or req.query or "")
+        if re.search(r"停车", _q):
+            # 停车发票需要关联车辆与停车缴费订单，不能只给通用开票表单
+            return _form_result(req, req.intent, "", INTRO["invoice_parking"],
+                                fields=FORM_SPECS["service_invoice_parking"])
+        return _form_result(req, req.intent, "", INTRO["invoice"])
+    if service == "coupon":
+        return _form_result(req, req.intent, "", INTRO["coupon"])
     return _form_result(req, req.intent, "", INTRO[service])
 
 
 
-def _form_result(req: DomainRequest, intent: str, store_name: str, reply: str) -> DomainResult:
-    fields = FORM_SPECS.get(intent, [])
+def _form_result(req: DomainRequest, intent: str, store_name: str, reply: str,
+                 fields: list | None = None) -> DomainResult:
+    fields = fields if fields is not None else FORM_SPECS.get(intent, [])
     return DomainResult(
         status="ok",
         reply=reply,

@@ -86,9 +86,11 @@
       <button class="arrow-btn" data-target="testSub" title="展开/收起测试调试目录" aria-expanded="false">▾</button>
     </div>
     <div class="sub" id="testSub">
+      <a class="item" data-src="/integrations" data-title="系统对接配置" href="#/integrations">系统对接配置</a>
       <a class="item" data-src="/tools" data-title="Tool 配置看板" href="#/tools">Tool 配置</a>
       <a class="item" data-src="/prompts" data-title="Prompt 配置" href="#/prompts">Prompt 配置</a>
       <a class="item" data-src="/testpanel" data-title="测试面板 · 测试集与指标" href="#/testpanel">测试面板</a>
+      <a class="item" data-src="/badcases" data-title="Badcase 复盘" href="#/badcases">Badcase 复盘</a>
     </div>
 
     <div class="nav-row" data-group="docs">
@@ -112,7 +114,7 @@
   'use strict';
   const frame=document.getElementById('frame'),crumb=document.getElementById('crumb');
   const isRoot=location.pathname==='/';
-  const BUILD='20261224-3';
+  const BUILD='20261227-3';
   function items(){return [...document.querySelectorAll('.item[data-src]')];}
   function versioned(src){if(src.startsWith('/cchat'))return src+'&_v='+BUILD;return src+(src.includes('?')?'&':'?')+'_v='+BUILD;}
   function paintActive(src){

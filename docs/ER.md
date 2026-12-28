@@ -72,3 +72,19 @@ erDiagram
 3. **派生表**：`kb_chunk` 由 `content_block` 生成，改内容后必须 `reindex`。
 4. **分析与配置表**：`badcase / reply_review_log / react_run / test_* / tool_config / prompt_config` 记录运行、质检、测试与运营配置，不参与回答事实生成。
 5. **多项目隔离**：业务与配置表基本都有 `project_code`，按它过滤。
+
+---
+
+## 2026-12-27 增量（运行时幂等迁移，`app/data/trace_repo.py`）
+
+| 表 / 列 | 说明 |
+|---|---|
+| `turn_trace_log` | 每轮回复的执行轨迹：`id` 主键、`project_code`、`conversation_id`、`assistant_message_id`（唯一）、`question`、`route`、`intent_code`、`trace jsonb`、`flow jsonb`、`state_before jsonb`、`state_after jsonb`、`done jsonb`、`created_at`。供 Badcase 日志归因与排查使用 |
+| `badcase.diagnosis` (jsonb) | 日志归因结果：根因 `root_cause`、`findings`、四点式 `why_badcase / chain_analysis / technical_bug / solution`、`evidence`、`llm`、`attribution` 等 |
+| `badcase.diagnosed_at` (timestamptz) | 最近一次日志归因时间；默认 NULL 表示未分析 |
+| `badcase.debug_exported_at` (timestamptz) | 最近一次被「一键 Debug」导出文档/纳入回归的时间 |
+| `badcase.last_rerun_run_id` / `last_rerun_at` | 最近一次 Badcase 回归测试的 `test_run.id` 与时间 |
+| `test_case.suite='badcase'` | Badcase 回归用例：由 `meta.badcase_id / meta.turns / meta.rubric` 驱动，`test_run.mode='badcase'`，结果写 `test_case_result`（`case_code=BCxxx` 关联） |
+| `reply_review_log` | 质检仅保存一份；badcase 面板按 `assistant_message_id` 直接读取最新记录，不复制 judge 字段进 badcase |
+
+> 说明：本表为运行时增量，不改旧表既有字段语义；`kb_chunk`、`content_block` 等原有表结构未变。`content_block #4640`（停车场车位数）文案已按统一事实口径更正为「B1-B3 三层」，并执行增量 reindex。

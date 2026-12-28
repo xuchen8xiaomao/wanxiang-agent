@@ -74,12 +74,18 @@ def run(ctx, message, slots, vec, decision, say, action, fill, build_cards,
         if not spec or not spec.executable or not spec.available or not spec.secondary_dispatchable:
             continue
         q2 = _clause_for(p.intent)
-        sub_slots = dict(slots)
+        # 次意图只使用自己子句的约束；主需求的楼层/品类/预算/口味等不能污染另一件事。
+        # 例：主意图找影院时 slots.category=影院，次意图 find_dining 必须回到餐饮检索而不是用影院过滤。
+        sub_slots = {}
         try:
-            sub_slots.update({k: v for k, v in extract_slots(q2).items() if k not in ("floor", "category", "shop_category")})
-            sub_slots.pop("max_price", None)  # 预算属于主需求，不能误约束另一件事
+            sub_slots.update(extract_slots(q2))
         except Exception:
-            sub_slots = dict(slots)
+            pass
+        if p.intent == "find_dining" and sub_slots.get("category") not in ("火锅", "川菜", "日料", "粤菜", "西餐", "烧烤", "面食", "轻食", "饮品", "小吃快餐", "餐饮", "美食", "餐厅"):
+            sub_slots["category"] = "餐饮"
+        elif p.intent == "find_store" and sub_slots.get("category") in ("餐饮", "美食", "餐厅"):
+            sub_slots.pop("category", None)
+        # 只有次意图子句自身携带的预算/场景约束才生效，不复用主需求的 max_price/amenities
         sub_vec = ctx.embedder.encode([q2])[0]
         req = DomainRequest(
             intent=p.intent, query=q2, original=message,

@@ -11,7 +11,7 @@ from app.core import intent as intent_engine
 from app.services.output_planner import _extract_json, _clip
 
 INTENT_DEFS: list[tuple[str, str, str]] = [
-    ("find_store", "找店铺/购物", "想买某类商品、找某类门店、挑礼物、改衣/维修等门店推荐；如买花、买小家电、买衣服、给朋友挑礼物。"),
+    ("find_store", "找店铺/门店与娱乐去处", "想买某类商品、找某类门店、挑礼物、改衣/维修等门店推荐；也包括找电影院/影城/看电影等休闲娱乐门店；如买花、买小家电、买衣服、给朋友挑礼物、吃完饭有电影看吗（找影院）。"),
     ("find_dining", "找餐厅/吃饭", "吃什么、餐厅/火锅/咖啡/甜品/轻食等用餐选择；如找家能慢慢聊的、适合小聚的地方。"),
     ("find_facility", "找设施/场所服务", "找卫生间/母婴室/寄存/充电宝/服务台/座位休息、东西丢失或小孩走失等场所设施与服务；如想找地方坐一下、手机快没电了。"),
     ("parking_rule", "停车规则", "停车收费政策、标准、封顶、免费时长、临牌/新能源/残疾人/军警优惠、充电、月卡、包月、能否停过夜、车位满怎么办、停车规则、发票在哪开/怎么开/开票流程等；不询问本人具体待了多久/该交多少。"),
@@ -37,7 +37,9 @@ SYSTEM = (
     "规则：\n"
     "1. 只允许下列意图 code，primary 必须出现在 intents 中，intents 最多3个且去重；只列用户真正表达的需求，不要加泛泛相关的近邻。\n"
     "2. 多意图判断：用户明确问了多件事时全部保留，primary 取最主要/最先明确请求的那件；顺带/顺便/另外的事项作次意图。"
-    "例如“想买花，另外停一整天划算吗”→ primary=find_store，intents=[find_store,parking_rule]。\n"
+    "例如“想买花，另外停一整天划算吗”→ primary=find_store，intents=[find_store,parking_rule]。"
+    "重要反例：“吃完饭有电影看吗”中的“吃完饭”只是说明时间背景、表示已经吃过饭，不是让助手推荐餐厅，因此 primary=find_store，intents=[find_store]，绝不能加 find_dining；"
+    "只有用户明确表达要点餐/找餐厅（如“想吃火锅”“帮我找家餐厅”）时才保留 find_dining。同理“洗完澡想喝咖啡”的“洗完澡”是背景，不是找设施需求。\n"
     "3. 区分易混意图：\n"
     "   - parking_rule 是通用停车收费政策/优惠/规则；parking_fee 是询问本人车辆当前时长/费用/缴费。"
     "“我待了挺久了/我马上要走/帮我算一下我这边”是 parking_fee；“停一整天划算吗/能停过夜吗/节假日价格一样吗/有残疾人优惠吗”是 parking_rule。\n"

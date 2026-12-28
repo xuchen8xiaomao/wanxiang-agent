@@ -27,8 +27,12 @@ SYSTEM = (
     "2. 相关性与噪声：是否夹带与问题无关的信息、重复啰嗦、自相矛盾。\n"
     "3. 准确性：只评价回复是否基于其给出的资料、逻辑是否自洽、是否有帮助；不需要你联网核实外部事实，"
     "也不要求你重新回答。\n"
-    "4. 简短但准确、模板式 FAQ 回答只要完整切题也算通过；不要仅因没有调用大模型或语气朴素而判不通过。\n"
+    "4. 简短但准确、模板式 FAQ 回答只要完整切题也算通过；不要仅因没有调用大模型或语气朴素而判不通过；"
+    "但语气明显生硬、机械、缺少温度（如冷冰冰罗列、只说「没查到」不给出路）时，可在 issues/suggestion 里给出更亲切的话术方向。"
+    "开头针对用户情绪/场景的一句自然共情、问候或结尾的简短关心属于有温度的切题表达，只要不喧宾夺主、不编造事实、不重复啰嗦，不算无关噪声，不要因此扣分；也不要奖励浮夸讨好或过度冗长。\n"
     "5. 用户点踩的回复不一定都不通过，请独立判断。\n"
+    "6. 如果提供了前文对话：先理解上文主题和用户本轮是在追问/修改什么，再评审本次回复是否承接了上文意图、有没有答偏。"
+    "典型反例：上文在推荐餐厅，用户只说「今天没和老公来、带娃来的」这类补充条件，回复却转去讲母婴室/设施或说查不到餐厅，即使字面看起来相关，也属于没有解决用户问题，应判不通过。\n"
     "只输出合法 JSON，不要 Markdown/代码块/额外解释：\n"
     '{"passed": true/false, "score": 0-100 的整数, '
     '"reason": "一句话结论", "issues": ["具体问题点，每条一句话，最多4条"], '
@@ -62,12 +66,14 @@ def _clip(s, n):
 
 async def judge_reply(llm, *, question: str, answer: str, route: str = "",
                       intent_code: str = "", cards: list[str] | None = None,
-                      rubric: str = "") -> dict:
+                      rubric: str = "", history: str = "") -> dict:
     """调用 LLM 质检一条回复。返回 {passed,score,reason,issues,suggestion,usage}。
+    history：当前轮之前最近 1-2 轮的对话文本（用于识别多轮主题漂移，避免只看最后一句误判通过）。
     rubric 仅用于离线端到端测评：提供期望涉及的意图名称作为评分参考，不传给生产对话。"""
     card_txt = "、".join(str(x) for x in (cards or [])[:12])
     prompt = (
-        f"【用户问题】\n{question}\n\n"
+        (f"【前文对话（仅供理解上下文；评审对象是下面这一次的回复）】\n{_clip(history, 1800)}\n\n" if history else "")
+        + f"【用户本轮的话】\n{question}\n\n"
         f"【系统识别的主链路/意图（仅供参考，可能识别错）】\nroute={route or '-'} intent={intent_code or '-'}\n\n"
         f"【助手最终回复】\n{_clip(answer, 4500)}\n\n"
         f"【界面同时展示的卡片/结果名称（属于回复的一部分）】\n{card_txt or '（无）'}\n\n"
@@ -77,7 +83,7 @@ async def judge_reply(llm, *, question: str, answer: str, route: str = "",
     text = ""
     with capture_llm() as calls:
         try:
-            async for delta in llm.astream(prompt=prompt, seed="", system=prompt_store.get_prompt("quality.judge", SYSTEM) or SYSTEM, max_tokens=1100):
+            async for delta in llm.astream(prompt=prompt, seed="", system=prompt_store.get_prompt("quality.judge", SYSTEM) or SYSTEM, max_tokens=2600):
                 text += delta
         except Exception:
             text = ""
@@ -109,11 +115,12 @@ async def judge_reply(llm, *, question: str, answer: str, route: str = "",
 
 async def auto_review(llm, *, conversation_id: str, message_id: int, question: str,
                       answer: str, route: str = "", intent_code: str = "",
-                      cards: list[str] | None = None) -> dict | None:
+                      cards: list[str] | None = None, history: str = "") -> dict | None:
     """后台任务：LLM 质检并写入 badcase。任何异常都不影响主流程。"""
     try:
         result = await judge_reply(llm, question=question, answer=answer,
-                                   route=route, intent_code=intent_code, cards=cards)
+                                   route=route, intent_code=intent_code, cards=cards,
+                                   history=history)
         if not result.get("ok"):
             return result
         usage = result.get("usage") or {}

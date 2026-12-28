@@ -17,7 +17,7 @@ def _defs() -> list[dict]:
          "description": "决定下一步调用哪个只读工具、如何根据 Observation 继续，以及何时 finish/clarify；约束模型不得编造资料缺失的商品/设施属性。"},
         {"key": "generation.system", "order": 2, "name": "主回答生成 · System Prompt", "stage": "② 主回答生成", "module": "生成层 / B·C 普通问答或推荐", "default": SYSTEM_PROMPT,
          "when": "主回答阶段：在意图/槽位/检索完成之后、任何回复编排之前。仅当实际执行的子技能允许 LLM（如推荐类 recommend、B/C 知识生成）时加载；多意图或 ReAct 中只生成主意图草稿，普通确定性模板、FAQ 直答不走这里。",
-         "description": "主回答的人设、依据资料回答、格式与安全规则；多意图时会在此 System 后追加“只负责主意图”的分工指令。"},
+         "description": "主回答的人设与口吻：先根据用户原话、场景、情绪自然接住，再给结论/推荐；兼顾事实边界、多轮一致、隐私与纯文本。多意图时会在此 System 后追加“只负责主意图”的分工指令。"},
         {"key": "output.composer", "order": 3, "name": "回复编排器 · System Prompt", "stage": "③ 回复编排", "module": "输出层 compose_reply · 编排 LLM", "default": output_planner.BLOCK_SYSTEM,
          "when": "输出编排阶段：在主回答草稿/ReAct 最终草稿已经产生之后、发送正文与卡片 blocks 之前。用于把自然语言段落与门店卡片组交错组织成一条完整回复；单意图无卡片的简单回复不会调用。",
          "description": "选择最相关的门店卡片（每组≤3张、总计≤6张）、撰写引出段与收尾段，校验卡片归属并输出有序 blocks。"},

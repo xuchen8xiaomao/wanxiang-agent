@@ -1,22 +1,60 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prompt 配置 · 北京时尚购物中心后台</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-store"><title>Prompt 配置 · 北京时尚购物中心后台</title>
 <style>
 :root{--bg:#0c1018;--panel:#121a29;--line:#283750;--text:#eef2fa;--muted:#93a2ba;--dim:#6f7f98;--accent:#7aa7ff;--gold:#f0c987;--ok:#4cd7a5}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:13px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}
-.pagehead{display:flex;align-items:flex-start;gap:16px;padding:20px 26px 14px;background:linear-gradient(180deg,#121a2a,transparent)}.pagehead h1{margin:0;font-size:19px}.pagehead p{margin:5px 0 0;color:var(--muted);font-size:12px}.pagehead .spacer{flex:1}
-button{font:inherit;cursor:pointer}.btn{border:1px solid rgba(122,167,255,.3);background:rgba(122,167,255,.09);color:#c0d3fb;border-radius:8px;padding:6px 14px;font-size:11.5px}.btn:hover{background:rgba(122,167,255,.17)}.btn.primary{background:linear-gradient(135deg,#6b98f0,#527fe0);border-color:transparent;color:#fff}.btn.ghost{background:transparent;border-color:rgba(255,255,255,.1);color:var(--muted)}.btn:disabled{opacity:.5}
-main{padding:0 26px 34px;max-width:1400px;margin:0 auto}.tip{padding:10px 14px;border-radius:11px;border:1px solid rgba(240,201,135,.2);background:rgba(240,201,135,.055);color:#d8c8a8;font-size:11.5px;margin-bottom:14px;line-height:1.8}.tip b{color:var(--gold)}
-.prompt{background:rgba(18,26,41,.9);border:1px solid rgba(255,255,255,.065);border-radius:14px;margin-bottom:12px;overflow:hidden}.phead{display:flex;align-items:center;gap:9px;padding:12px 15px;border-bottom:1px solid rgba(255,255,255,.055);flex-wrap:wrap}.phead b{font-size:13px;font-weight:600}.phead code{font:10px Consolas,monospace;color:var(--dim)}.phead .mod{font-size:10px;color:#9fbcf3;border:1px solid rgba(122,167,255,.2);background:rgba(122,167,255,.06);border-radius:999px;padding:0 7px}.phead .ov{font-size:10px;color:var(--gold);border:1px solid rgba(240,201,135,.25);border-radius:999px;padding:0 7px}.phead .spacer{flex:1}
-.pbody{padding:11px 15px 13px}.desc{font-size:11.5px;color:var(--muted);margin-bottom:8px}.when{margin:0 0 9px;padding:8px 10px;border-radius:8px;border:1px solid rgba(240,201,135,.17);background:rgba(240,201,135,.045);color:#ddcfb5;font-size:11.5px;line-height:1.8}.when b{color:var(--gold);font-weight:600;margin-right:5px}.mod{color:#9fbcf3;border:1px solid rgba(122,167,255,.2);background:rgba(122,167,255,.06);border-radius:999px;padding:0 7px;font-size:10px}.stepno{font-weight:700;color:var(--gold);background:rgba(240,201,135,.1);border:1px solid rgba(240,201,135,.2);border-radius:7px;padding:0 6px;font-size:10.5px}.pbody textarea{width:100%;min-height:170px;background:rgba(8,12,20,.52);color:#dbe6f8;border:1px solid rgba(255,255,255,.08);border-radius:9px;padding:10px 12px;font:11.5px/1.8 Consolas,"Microsoft YaHei",monospace;resize:vertical;outline:none}.pbody textarea:focus{border-color:rgba(122,167,255,.55)}.pfoot{display:flex;align-items:center;gap:8px;margin-top:8px}.pfoot small{color:var(--dim);font-size:10.5px}.pfoot .spacer{flex:1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:13px/1.65 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
+button{font:inherit;cursor:pointer}
+.pagehead{display:flex;align-items:flex-start;gap:16px;padding:20px 26px 14px;background:linear-gradient(180deg,#121a2a,transparent)}
+.pagehead h1{margin:0;font-size:19px;font-weight:650;letter-spacing:.6px}
+.pagehead p{margin:5px 0 0;color:var(--muted);font-size:12px;line-height:1.75}
+.pagehead .spacer{flex:1}
+.btn{border:1px solid rgba(122,167,255,.3);background:rgba(122,167,255,.09);color:#c0d3fb;border-radius:8px;padding:6px 14px;font-size:11.5px}
+.btn:hover{background:rgba(122,167,255,.17)}.btn.primary{background:linear-gradient(135deg,#6b98f0,#527fe0);border-color:transparent;color:#fff}.btn.ghost{background:transparent;border-color:rgba(255,255,255,.1);color:var(--muted)}.btn:disabled{opacity:.45;cursor:default}
+main{padding:0 26px 36px;max-width:1560px;margin:0 auto}
+.prompt{background:rgba(18,26,41,.9);border:1px solid rgba(255,255,255,.065);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.prompt[open]{border-color:rgba(122,167,255,.22)}
+.phead{display:flex;align-items:center;gap:9px;padding:12px 15px;cursor:pointer;list-style:none;flex-wrap:wrap}
+.phead::-webkit-details-marker{display:none}
+.phead b{font-size:13px;font-weight:600;color:#edf3fc}
+.phead code{font:10px Consolas,monospace;color:var(--dim)}
+.phead .mod{font-size:10px;color:#9fbcf3;border:1px solid rgba(122,167,255,.2);background:rgba(122,167,255,.06);border-radius:999px;padding:0 7px}
+.phead .ov{font-size:10px;color:var(--gold);border:1px solid rgba(240,201,135,.25);border-radius:999px;padding:0 7px}
+.phead .spacer{flex:1}
+.phead .cnt{font-size:10.5px;color:var(--dim)}
+.phead .arrow{color:var(--dim);font-size:11px;transition:transform .15s}
+.prompt[open] .phead .arrow{transform:rotate(180deg)}
+.pbody{padding:2px 15px 14px;border-top:1px solid rgba(255,255,255,.055)}
+.pdesc{font-size:11.5px;color:var(--muted);margin:10px 0 7px;line-height:1.8}
+.when{margin:0 0 9px;padding:8px 10px;border-radius:8px;border:1px solid rgba(240,201,135,.15);background:rgba(240,201,135,.04);color:#d9ccb3;font-size:11px;line-height:1.75}
+.when b{color:var(--gold);font-weight:600;margin-right:5px}
+.stepno{font-weight:700;color:var(--gold);background:rgba(240,201,135,.1);border:1px solid rgba(240,201,135,.2);border-radius:7px;padding:0 6px;font-size:10.5px}
+.pbody textarea{width:100%;min-height:190px;background:rgba(8,12,20,.5);color:#dbe6f8;border:1px solid rgba(255,255,255,.08);border-radius:9px;padding:10px 12px;font:11.5px/1.8 Consolas,"Microsoft YaHei",monospace;resize:vertical;outline:none}
+.pbody textarea:focus{border-color:rgba(122,167,255,.55)}
+.pfoot{display:flex;align-items:center;gap:8px;margin-top:8px}.pfoot small{color:var(--dim);font-size:10.5px}.pfoot .spacer{flex:1}
 .toast{position:fixed;right:20px;bottom:20px;background:#182438;border:1px solid rgba(122,167,255,.3);border-radius:10px;padding:10px 15px;color:#dce9ff;font-size:12px;opacity:0;transition:.2s}.toast.show{opacity:1}
+@media(max-width:800px){.pagehead{padding:16px}.phead .mod{display:none}}
 </style></head><body>
-<header class="pagehead"><div><h1>Prompt 配置</h1><p>集中管理运行时使用的 System Prompt。保存后下一次对应 LLM 调用立即生效；「恢复默认」清除覆盖，回退代码内置版本。</p></div><div class="spacer"></div><button class="btn" id="refresh">刷新配置</button></header>
-<main><div class="tip"><b>按真实执行顺序排列：</b>① ReAct Planner（复杂/模糊找店先规划工具）→ ② 主回答生成 → ③ 回复编排（正文 + 卡片交错）→ ④ 长对话滚动摘要（仅超过窗口）→ ⑤ 后台自动质检（回复完成后异步）。每个 Prompt 下方注明在哪一环节、什么条件下使用。修改仅影响对应阶段；工具白名单、业务事实、金额与权限仍由代码控制。</div><div id="list">加载中…</div></main><div class="toast" id="toast"></div>
+<header class="pagehead"><div><h1>Prompt 配置</h1><p>集中管理 5 个运行时 System Prompt；点击展开编辑，保存后下一次对应 LLM 调用生效。</p></div><div class="spacer"></div><button class="btn" id="refresh">刷新配置</button></header>
+<main><div id="list">加载中…</div></main><div class="toast" id="toast"></div>
 <script>
-(function(){'use strict';let DATA=[];const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
-async function load(){const r=await fetch('/api/prompts',{cache:'no-store'});const d=await r.json();DATA=d.items||[];document.getElementById('list').innerHTML=DATA.map((p,i)=>'<section class="prompt"><div class="phead"><span class="stepno">'+String(p.order).padStart(2,'0')+'</span><b>'+esc(p.name)+'</b><code>'+esc(p.key)+'</code><span class="mod">'+esc(p.module)+'</span>'+(p.overridden?'<span class="ov">已自定义</span>':'<span class="mod">默认</span>')+'<span class="spacer"></span></div><div class="pbody"><div class="when"><b>使用环节 · '+esc(p.stage)+'</b>'+esc(p.when||'')+'</div><div class="desc">'+esc(p.description)+'</div><textarea id="ta-'+i+'" spellcheck="false">'+esc(p.effective)+'</textarea><div class="pfoot"><small>字符数：<span id="len-'+i+'">'+p.length+'</span> · 保存会记录版本到 prompt_override_log</small><span class="spacer"></span><button class="btn ghost" data-reset="'+esc(p.key)+'" '+(p.overridden?'':'disabled')+'>恢复默认</button><button class="btn primary" data-save="'+i+'">保存 Prompt</button></div></div></section>').join('');
-DATA.forEach((p,i)=>{document.getElementById('ta-'+i).oninput=()=>{document.getElementById('len-'+i).textContent=document.getElementById('ta-'+i).value.length;};});
-document.querySelectorAll('[data-save]').forEach(b=>{b.onclick=async()=>{const i=+b.dataset.save,p=DATA[i];b.disabled=true;try{const r=await fetch('/api/prompts/'+encodeURIComponent(p.key),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({content:document.getElementById('ta-'+i).value})});if(!r.ok)throw new Error((await r.json()).detail||('HTTP '+r.status));toast('已保存，下一次 '+p.module+' 调用生效');await load();}catch(e){toast('保存失败：'+e.message);}finally{b.disabled=false;}};});
-document.querySelectorAll('[data-reset]').forEach(b=>{b.onclick=async()=>{if(!confirm('恢复该 Prompt 为代码内置默认值？'))return;try{const r=await fetch('/api/prompts/'+encodeURIComponent(b.dataset.reset),{method:'DELETE'});if(!r.ok)throw new Error('HTTP '+r.status);toast('已恢复默认 Prompt');await load();}catch(e){toast('恢复失败：'+e.message);}};});}
-document.getElementById('refresh').onclick=load;load();})();
+(function(){
+  'use strict';
+  let DATA=[];
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400);}
+  function render(openKey){
+    $('list').innerHTML=DATA.map((p,i)=>{
+      const n=String(p.order).padStart(2,'0');
+      return '<details class="prompt" data-key="'+esc(p.key)+'"'+(p.key===openKey?' open':'')+'><summary class="phead"><span class="stepno">'+n+'</span><b>'+esc(p.name)+'</b><code>'+esc(p.key)+'</code><span class="mod">'+esc(p.stage)+'</span>'+(p.overridden?'<span class="ov">已自定义</span>':'<span class="mod">默认</span>')+'<span class="spacer"></span><span class="cnt">'+p.length+' 字</span><span class="arrow">▾</span></summary>'+
+        '<div class="pbody"><div class="pdesc">'+esc(p.description||'')+'</div><div class="when"><b>使用环节</b>'+esc(p.when||'')+'</div><textarea spellcheck="false">'+esc(p.effective)+'</textarea><div class="pfoot"><small>保存会记录版本到 prompt_override_log</small><span class="spacer"></span><button class="btn ghost" data-reset="'+esc(p.key)+'"'+(p.overridden?'':' disabled')+'>恢复默认</button><button class="btn primary" data-save="'+i+'">保存 Prompt</button></div></div></details>';
+    }).join('');
+    document.querySelectorAll('[data-save]').forEach(b=>{b.onclick=async()=>{const i=+b.dataset.save,p=DATA[i],ta=b.closest('.pbody').querySelector('textarea');b.disabled=true;try{const r=await fetch('/api/prompts/'+encodeURIComponent(p.key),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({content:ta.value})});if(!r.ok)throw new Error((await r.json()).detail||('HTTP '+r.status));toast('已保存，下一次 '+p.module+' 调用生效');await load(p.key);}catch(e){toast('保存失败：'+e.message);b.disabled=false;}};});
+    document.querySelectorAll('[data-reset]').forEach(b=>{b.onclick=async()=>{if(!confirm('恢复该 Prompt 为代码内置默认值？'))return;try{const r=await fetch('/api/prompts/'+encodeURIComponent(b.dataset.reset),{method:'DELETE'});if(!r.ok)throw new Error('HTTP '+r.status);toast('已恢复默认 Prompt');await load(b.dataset.reset);}catch(e){toast('恢复失败：'+e.message);}};});
+  }
+  async function load(openKey){try{const r=await fetch('/api/prompts',{cache:'no-store'});const d=await r.json();DATA=d.items||[];render(openKey);}catch(e){$('list').innerHTML='<div class="prompt"><div class="pbody">加载失败：'+esc(e.message)+'</div></div>';}}
+  $('refresh').onclick=()=>load();
+  load();
+})();
 </script></body></html>

@@ -57,6 +57,28 @@ def split_clauses(text: str) -> list[str]:
     return out[:6]
 
 
+# “吃完饭/吃过饭了/用餐后/饭后”是说明时间背景的完成态，不是“请推荐吃饭地点”的业务需求。
+# 仅从意图判断文本中去掉，不改写原文/落库/回复；句子里另有真实餐饮请求时仍正常识别 find_dining。
+_TEMPORAL_MEAL = re.compile(
+    r"(?:等到?|等会儿?|一会儿)?"
+    r"(?:"
+    r"吃(?:完|过|饱|好)(?:了)?(?:这?顿饭|饭)?(?:了)?(?:以后|之后|后)?"
+    r"|吃(?:了)?饭(?:以后|之后|后|完|过后)"
+    r"|用餐(?:结束|完毕|完|以后|之后|后)"
+    r"|饭(?:后|罢)"
+    r")"
+)
+
+
+def strip_temporal_background(text: str) -> str:
+    """移除已完成的用餐时间背景，供意图判断/语义编码使用；不删除真正的点餐/找餐厅请求。"""
+    s = str(text or "")
+    cleaned = _TEMPORAL_MEAL.sub(" ", s)
+    cleaned = re.sub(r"[，,；;]{2,}", "，", cleaned)
+    cleaned = re.sub(r"^[，,；;\s]+|[，,；;\s]+$", "", cleaned)
+    return cleaned or s
+
+
 def compact_query(text: str) -> str:
     """给语义/关键词/ReAct 的紧凑检索串：去铺垫后以空格连接子句。"""
     return " ".join(split_clauses(text)) or strip_context(text)

@@ -73,6 +73,7 @@ RECOMMEND_HINT = re.compile(
     r"推荐|哪家|哪家好|有什么好吃|值得|必吃|榜单|不知道吃|"
     r"人均|预算|以内|以下|不超过|别超过|最多|不超过|"
     r"婴儿车|童车|儿童座椅|宝宝椅|包间|不辣|忌口|性价比|评分.{0,3}(?:以上|高)|"
+    r"带娃|亲子|孩子|小孩|儿童|适合.{0,4}(?:小孩|儿童|孩子|宝宝)|家庭聚餐|"
     r"清淡|不油|热乎|暖胃|一个人|一人食|慢慢聊|坐很久|坐得久|久坐|快一点|甜品|"
     r"预算不多|便宜点|实惠|适合.{0,4}(?:聊天|约会|聚餐|一个人)"
 )
@@ -83,6 +84,9 @@ def sub_intent(req: DomainRequest) -> str:
     """域内子意图：brand / category / recommend。"""
     q = req.query or ""
     if req.intent == "find_store":
+        # 影院是明确品类：直接用确定性的品类结果回答“有没有/在哪”，不让生成模型把口语错字当成未知地点
+        if (req.slots or {}).get("category") in ("影院", "电影院"):
+            return "category"
         # 问「在哪/几楼」才是找具体品牌；只说「想买件外套」是想让我挑
         return "brand" if LOCATE_HINT.search(q) else "recommend"
     if RECOMMEND_HINT.search(q) or any(k in (req.slots or {}) for k in ("taste", "temperature", "scene", "price_sensitive", "dietary")):
@@ -114,26 +118,40 @@ def handle(ctx, req: DomainRequest, fused: list, fill, build_cards) -> DomainRes
 
     _advice = getattr(ctx, "dining", None)
     _ranked = getattr(_advice, "ranked", None) or {}
-    # 体验型餐饮推荐只展示最匹配的前3家：前5里夹带弱匹配会稀释答案、降低可信度
-    cards = build_cards(ctx, fused, limit=3 if _ranked else 5)
+    _generic = bool(getattr(_advice, "generic", False))
+    # 有具体体验约束时只展示最匹配的前3家；开放正餐推荐可给5家口碑选择；普通非餐饮找店仍按原逻辑
+    cards = build_cards(ctx, fused, limit=(5 if _generic else 3) if _ranked else 5)
     if not cards:
         return DomainResult(status="no_result", reply="", trace=notes + ["找店域：卡片为空"])
 
-    context = "\n".join(c.snippet for c in cards)
-    # 体验型餐饮推荐：把按原文证据算出的匹配点/未知点交给生成模型，避免它忽略“清淡/热乎/一人食”等约束或编造设施
+    def attribution_line(c) -> str:
+        """给生成模型的每条证据都加上明确门店归属，禁止把A店菜品/活动挂到B店。"""
+        rating = f"{c.rating:g}分" if getattr(c, "rating", None) else "暂无评分"
+        price = f"人均{c.avg_price}元" if getattr(c, "avg_price", None) else "人均未标"
+        floor = f"{c.floor}楼" if getattr(c, "floor", None) is not None else "楼层未标"
+        snippet = " ".join(str(c.snippet or "").split())[:180]
+        return f"【门店：{c.name}｜{c.category or '未分类'}｜{floor}｜{price}｜{rating}】{('资料摘录：' + snippet) if snippet else ''}"
+
+    context = "\n".join(attribution_line(c) for c in cards)
+    # 餐饮推荐：把按原文证据/口碑算出的匹配点、未知点交给生成模型，并强制同店归属
     if _ranked:
         _lines = []
         for c in cards:
             info = _ranked.get(c.store_code) or {}
             if not info:
-                _lines.append(c.snippet)
+                _lines.append(attribution_line(c))
                 continue
-            bits = [f"{c.name}（{c.category or '餐饮'}，{c.floor}楼，人均{c.avg_price or '未标'}元，评分{c.rating or '暂无'}）",
-                    "匹配依据：" + ("；".join(info.get("matched") or []) or "品类/预算/评分综合匹配")]
+            rating = f"{c.rating:g}分" if getattr(c, "rating", None) else "暂无评分"
+            price = f"人均{c.avg_price}元" if getattr(c, "avg_price", None) else "人均未标"
+            floor = f"{c.floor}楼" if getattr(c, "floor", None) is not None else "楼层未标"
+            bits = [f"【门店：{c.name}｜{c.category or '餐饮'}｜{floor}｜{price}｜{rating}】",
+                    "推荐依据：" + ("；".join(info.get("matched") or []) or "品类/预算/评分综合匹配")]
+            if getattr(c, "snippet", ""):
+                bits.append("门店资料：" + " ".join(str(c.snippet).split())[:180])
             if info.get("unknown"):
                 bits.append("需注意/不可声称满足：" + "；".join(info["unknown"][:2]))
-            _lines.append("。".join(bits))
-        context = "\n".join(_lines)
+            _lines.append("；".join(bits))
+        context = "以下是本次筛选出的门店，每条资料只属于其标题中标明的门店；不要把一家店的菜品/活动归到另一家店。\n" + "\n".join(_lines)
 
     def brief(c) -> str:
         bits = [c.name]
@@ -149,6 +167,8 @@ def handle(ctx, req: DomainRequest, fused: list, fill, build_cards) -> DomainRes
 
     if sub == "brand":
         seed = f"找到了：{brief(cards[0])}。"
+    elif sub == "category" and cards and cards[0].category in ("电影院", "影院"):
+        seed = f"有的，{brief(cards[0])}。就在商场内，可以安排看电影；具体场次可向前台或影院确认。"
     else:
         seed = "为您找到 {} 家：\n".format(len(cards)) + "\n".join(
             f"· {brief(c)}" for c in cards[:5])

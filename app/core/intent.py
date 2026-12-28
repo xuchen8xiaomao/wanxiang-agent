@@ -57,17 +57,24 @@ RULES: list[tuple[str, str]] = [
     (r"支付|付款|买单|结账|扫码付|立即缴|马上缴|现在缴|现在付|帮我缴|我要缴|去缴|缴费", "payment_pay"),
     (r"母婴室|洗手间|卫生间|厕所|寄存|充电宝|轮椅|婴儿车|失物|服务台在哪|服务台怎么走|"
      r"无障碍|宠物车|尿布|网约车|打车|出租车|停车入口|停车场|车库", "find_facility"),
+    # 到店交通/路线：问「怎么去商场/怎么来最方便」是商场信息，不是找某个店铺（find_store）。
+    # 必须放在下面含「怎么去」的 find_store 规则之前，避免一级规则判成 find_store 后再靠 LLM 兜底摇摆。
+    (r"怎么去商场|怎么来商场|怎么到商场|去商场怎么|来商场怎么|到商场怎么|"
+     r"怎么去.{0,6}(?:最方便|最方面|方便|方便点)|怎么来.{0,6}(?:最方便|最方面|方便)|"
+     r"怎么去商场最|到商场最(?:方便|方面)|去商场.{0,4}(?:路线|交通|方便)|交通.{0,4}(?:去|到|来)商场", "mall_info"),
     # 购物/找商品：和餐饮同为 B 链路，但通常语气更具体（买衣服/羽绒服/逛街）。放在餐饮前，
     # 让“逛街买羽绒服，顺便吃饭”的主意图落在购物，吃饭作为并列第二意图由多意图编排合并。
     (r"逛街|购物|想买|买.{0,8}(羽绒服|外套|大衣|衣服|服装|鞋|靴|包|裙|裤|化妆品|护肤品|香水|口红|首饰|手表|手机|电脑|耳机|玩具|礼物|运动装备)|"
      r"羽绒服|羽绒|外套|大衣|风衣|羽绒背心|毛衣|卫衣|衬衫|连衣裙|半身裙|牛仔裤|运动鞋|球鞋|皮鞋|靴子|童装|连衣裙|"
-     r"化妆品|护肤品|面霜|精华|口红|香水|彩妆|面膜|首饰|黄金|珠宝|腕表|手表", "find_store"),
+     r"化妆品|护肤品|面霜|精华|口红|香水|彩妆|面膜|首饰|黄金|珠宝|腕表|手表|"
+     # 影院/休闲娱乐也是“找门店/找去处”，归入 B 链路的 find_store；不能只命中“吃”而漏掉电影
+     r"看电影|电影票|电影院|电影|影城|影院|IMAX|影厅|演出|KTV|唱歌|溜冰|滑冰|健身", "find_store"),
     # 只保留餐饮动作/品类；孩子、亲子、带娃是人群背景，不是找餐厅的证据（买童装、找母婴室也常出现）
     (r"吃|餐厅|火锅|饭店|饭馆|好吃|美食|聚餐|小聚|面馆|日料|"
      r"西餐|轻食|茶饮|咖啡|甜品|自助|烧烤|川菜|粤菜|烤肉|小吃", "find_dining"),
     (r"在哪|怎么走|怎么去|几楼|几层|哪层|位置|导航|哪个门|从哪|带我去", "find_store"),
     (r"营业时间|几点关|几点开|几点下班|wifi|停车吗|会员日|有几个门|能带宠物", "mall_info"),
-    (r"会员|积分|卡级|升级|保级|降级|权益|星卡|白金|金卡|银卡|黑金|亲情卡|"
+    (r"会员|积分|卡级|等级|级别|升级|升卡|保级|降级|权益|星卡|白金|金卡|银卡|黑金|亲情卡|累计消费|消费门槛|成长值|"
      r"抵扣|券包|优惠券|时尚星|生日礼|注销|补办|手机号换了", "member_info"),
 ]
 
@@ -157,10 +164,12 @@ def recognize(text: str, embedder, threshold: float = 0.66,
     返回 Decision：既有主意图（线上用），也有完整多标签列表（复合意图用）。
     阈值只决定主意图是否可信，不影响多标签列表。
     """
-    from app.services.query_preprocess import strip_context
+    from app.services.query_preprocess import strip_context, strip_temporal_background
     work_text = strip_context(text)
+    # “吃完饭有电影看吗”里的“吃完饭”只是时间背景，不是餐饮需求；规则与语义都用去除该背景后的业务文本
+    intent_text = strip_temporal_background(work_text)
     codes, mat = _load(embedder)
-    qv = embedder.encode([work_text])[0]
+    qv = embedder.encode([intent_text])[0]
 
     sims: dict[str, float] = {}
     if len(mat):
@@ -170,7 +179,7 @@ def recognize(text: str, embedder, threshold: float = 0.66,
 
     rule_hits: list[str] = []
     for pat, code in RULES:
-        if code not in rule_hits and re.search(pat, work_text):
+        if code not in rule_hits and re.search(pat, intent_text):
             rule_hits.append(code)
         if len(rule_hits) >= max_labels:
             break
@@ -184,6 +193,15 @@ def recognize(text: str, embedder, threshold: float = 0.66,
         if code in rule_hits or s < tau_accept:
             continue
         preds.append(Prediction(code, ROUTE_OF.get(code, "C"), round(s, 3), "semantic"))
+
+    # 去了完成态背景后已无任何真实餐饮词时，语义层可能仍受原句“饭吃”触发 find_dining；
+    # 该候选只是历史背景的残影，必须剔除，避免看似“多意图”并在面板/编排里误带餐饮需求。
+    if work_text != intent_text:
+        _dining_pat = next((pat for pat, code in RULES if code == "find_dining"), None)
+        if _dining_pat and not re.search(_dining_pat, intent_text):
+            _without = [p for p in preds if p.intent != "find_dining"]
+            if _without:
+                preds = _without
 
     if not preds:
         best = max(sims.items(), key=lambda kv: kv[1]) if sims else ("mall_info", 0.0)
@@ -235,7 +253,7 @@ def recognize(text: str, embedder, threshold: float = 0.66,
         r"^(?:这个|那个|它)?(?:怎么|咋)(?:退掉|取消|处理掉|弄掉)[。？?！!]*$",
         r"^(?:这个|那个)?(?:还)?(?:需要|要)(?:补|交|付|续)(?:多少|吗)[？?]?$",
     )
-    if not need and any(re.search(p, work_text) for p in _VAGUE):
+    if not need and any(re.search(p, work_text) for p in _VAGUE):  # 歧义看原句，不受时间背景清洗影响
         need = True
         why += "；原句缺少明确业务对象或指代不清 → 交 LLM 判断是否先澄清"
 

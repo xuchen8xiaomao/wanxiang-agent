@@ -41,8 +41,8 @@ def handle_pay(req: DomainRequest, say, action) -> DomainResult:
         return DomainResult(
             status="no_result",
             reply=say("need_plate",
-                      "缴费需要先确定车辆。请点击下方按钮绑定车牌，"
-                      "或登录会员账号自动带出已绑定车牌。"),
+                      "缴费前需要先确认一下您的车牌。点下方按钮绑定车牌，"
+                      "或者登录会员账号，我就能直接帮您带出来。"),
             actions=[action("bind_plate", "绑定车牌", req.intent)],
             trace=["缴费域：缺车牌 → 引导绑定/登录"],
         )
@@ -53,12 +53,12 @@ def handle_pay(req: DomainRequest, say, action) -> DomainResult:
         if reason == "invalid_plate":
             return DomainResult(
                 status="error",
-                reply="车牌格式不正确，请输入如 辽A12345（新能源为 辽A123456）。",
+                reply="车牌号好像格式不太对，麻烦您再核对一下，比如 辽A12345（新能源是 辽A123456）。",
                 trace=[f"缴费域：车牌非法（{result.get('plate_no')}）→ 提示重输"],
             )
         return DomainResult(
             status="error",
-            reply="缴费失败，请稍后再试，或到服务台人工缴费。",
+            reply="抱歉，这次缴费没能成功，您可以稍后再试，或者到服务台人工缴费。",
             actions=[action("contact", "联系服务台", req.intent)],
             trace=[f"缴费域：支付异常（{reason}）→ 兜底"],
         )
@@ -68,7 +68,7 @@ def handle_pay(req: DomainRequest, say, action) -> DomainResult:
     if result.get("already_paid") and float(result.get("payable") or 0) <= 0:
         return DomainResult(
             status="ok",
-            reply=f"您的车辆（{shown_plate}）当前无需缴费，可直接出场。",
+            reply=f"{shown_plate} 当前没有待缴费用，可以直接出场啦，祝您逛得开心。",
             trace=["缴费域：应付 0 元 → 无需缴费"],
             store_names=[f"停车 {shown_plate}"],
         )
@@ -86,8 +86,8 @@ def handle_pay(req: DomainRequest, say, action) -> DomainResult:
         ],
         "snippet": f"订单号 {result['order_no']}",
     }
-    reply = (f"已为 {shown_plate} 完成停车缴费 {result['payable']:.2f} 元"
-             f"（订单号 {result['order_no']}），支付已到账，可凭订单号出场。")
+    reply = (f"{shown_plate} 的停车费 {result['payable']:.2f} 元已经缴好啦"
+             f"（订单号 {result['order_no']}），支付已到账，凭订单号就能直接出场，祝您一路顺利。")
 
     return DomainResult(
         status="ok",

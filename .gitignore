@@ -14,6 +14,8 @@ deploy_notes.local.md
 *.local.md
 
 # ===== 运行时产物 =====
+# 「一键 Debug」导出的本地 Badcase 调试文档（含线上真实对话，勿提交到公开仓库）
+docs/badcase_debug/
 data/vec_cache.db
 logs/
 *.log

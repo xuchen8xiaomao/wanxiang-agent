@@ -21,8 +21,9 @@ class CapabilityCatalogTest(unittest.TestCase):
         self.assertEqual(len(intents), len(set(intents)))
         self.assertEqual(set(intents), set(ROUTE_OF))
         summary = REGISTRY.summary()
-        self.assertEqual(summary["total"], 14)
-        self.assertEqual(summary["executable"], 14)
+        # 12/26 已新增 parking_reserve（停车位预约）能力，目录以 ROUTE_OF 实际集合为准
+        self.assertEqual(summary["total"], 15)
+        self.assertEqual(summary["executable"], 15)
         self.assertEqual(summary["secondary_dispatchable"], 8)
         for s in REGISTRY.all():
             self.assertEqual(s.executable, s.executor is not None)
@@ -165,6 +166,23 @@ class DispatchUsesRegistryTest(unittest.TestCase):
                                    lambda *a, **k: "", lambda *a, **k: {}, lambda x, **k: x, None)
         self.assertEqual(seen, ["after_sale_return"])
         self.assertEqual(out[0][0], "after_sale_return"); self.assertIn("退货", out[0][1].reply)
+
+    def test_cinema_primary_slots_do_not_leak_into_secondary_dining(self):
+        decision = self._decision(Prediction("find_dining", "B", 0.9, "llm"))
+        decision.primary = Prediction("find_store", "B", 1.0, "rule")
+        decision.intents = [decision.primary, self.second]  # second=after_sale_return 占位，替换为 dining
+        decision.intents = [decision.primary, Prediction("find_dining", "B", 0.85, "llm")]
+        seen = {}
+        def fake_execute(ctx, req, env):
+            seen[req.intent] = req.slots
+            return DomainResult(status="ok", reply="testing")
+        with patch("app.core.intent.recognize", side_effect=RuntimeError("skip clause detect")):
+            with patch("app.capabilities.REGISTRY.execute", side_effect=fake_execute):
+                out = dispatch.run(self.ctx, "吃完饭有电影看吗", {"category": "影院"}, np.zeros(2), decision,
+                                   lambda *a, **k: "", lambda *a, **k: {}, lambda x, **k: x, None)
+        self.assertEqual([x[0] for x in out], ["find_dining"])
+        self.assertEqual(seen["find_dining"].get("category"), "餐饮")
+        self.assertNotIn("影院", seen["find_dining"].get("category", ""))
 
     def test_transaction_or_balance_not_auto_executed_as_secondary(self):
         # 即使上游误把支付/查余额当次意图候选，Registry 权限门禁也拒绝自动执行

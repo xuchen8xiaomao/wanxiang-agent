@@ -145,7 +145,8 @@ run.ps1         一键启动
 |---|---|
 | `python -m tools.eval` | 跑评测集（102 条），输出四项指标 |
 | `python -m tools.make_eval` | 重新生成评测集 |
-| `python -m tools.test_multi_turn` | 多轮上下文测试（12 轮，验证压缩） |
+| `python -m tools.test_multi_turn` | 旧版手工多轮上下文冒烟（12 轮，只打印不判分） |
+| `python -m tools.sync_multi_turn_v2` | 校验并同步 **mt-eval/2 多轮核心金标 60 段**到测试面板（测试面板「多轮对话」为同一套；表下附可复用的 LLM Skill/程序规则，`/api/testing/multi-turn/skill` 可取纯文本） |
 | `python -m tools.check_llm` | 检查 DeepSeek 连通性与首字延时 |
 | `python -m tools.check_data` / `show_data` | 数据完整性检查、抽样查看 |
 | `python -m tools.dbq "SQL"` | 快速执行 SQL |
@@ -170,6 +171,24 @@ run.ps1         一键启动
 5. **占位符**
    话术支持 `{mall_name}` `{phone}` `{stores}` `{parking_phone}`。
 
+6. **意图规则只有一份**
+   唯一来源是 `app/core/intent.py` 的 `RULES/ROUTE_OF`；`app/core/nlu.py` 只做兼容导出，不再维护第二份规则表。
+
+7. **Prompt 只写 5 条核心原则**
+   `generation.system` 保持结构化但不堆砌：先按用户原话/场景/情绪自然接住（共情克制、不重复问好），再给结论与替代；只依据资料、口语化纯文本、多轮沿用主题不臆测、并列需求都回应且前后一致、隐私边界。主回答同时拿到用户原话与检索改写串，别让压缩后的检索串把温度洗掉；不要每来一个 Badcase 就往 prompt 加规则，优先修数据/检索/路由或加回归用例。
+
+8. **质检结果只有一份**
+   `reply_review_log` 是全量质检审计；`badcase` 不复制 Judge 字段，面板按 `assistant_message_id` 直接读取最新质检结果（如质检通过后用户点踩会标出结论不一致）。Judge 质检带最近 1–2 轮对话，用于识别多轮主题漂移。
+
+9. **Badcase 质量闭环**
+   - Badcase **默认不自动分析**；点击「日志归因诊断」后由 `services/badcase_diagnosis.py` 读日志给出四点结论（为什么是 badcase / 日志链路分析 / 对应技术 bug / 解决方案）。
+   - 顶部「一键 Debug」：导出可下载 Markdown 到 `docs/badcase_debug/`，并将待处理 Badcase 对话纳入测试集 `badcase`（Badcase 回归，`case_code=BCxxx`）。
+   - 修复后点「Rerun」/ 测试面板「Badcase 回归」重跑：`test_runner._run_badcase_case` 在新会话按原对话 turns 重放并 Judge 评估。
+   - 每轮 trace/flow/state 前后快照存 `turn_trace_log`（按助手消息 id）；旧 Case 无 trace 时归因会明确说明。
+
+10. **看板信息要克制**
+   后台面板以“结论先行、细节折叠”为原则：Badcase 默认折叠摘要行、Prompt 配置默认折叠、测试集用紧凑标签、指标只保留核心项；同一行卡片数量/宽度/圆角/字号保持一致。
+
 ---
 
 ## 环境变量
@@ -183,6 +202,8 @@ run.ps1         一键启动
 | `WX_TEI_URL` | http://127.0.0.1:8080 | TEI 地址 |
 | `WX_LLM` | template | `template` / `deepseek` |
 | `WX_REL_TH` | 自动 | 相关性阈值：hash 用 0.18，真向量用 0.50 |
+| `WX_REACT_ENABLED` | 1 | ReAct 试点开关；0 关闭（回退确定性流水线） |
+| `WX_MCP_SERVERS` | 空 | 外部 MCP 服务列表（JSON 数组，每项含 `name/command`），如 `[{"name":"本地导航缴费","command":["python","-m","app.mcp.server"]}]` |
 | `OPENBLAS_NUM_THREADS` | — | 内存紧张时设 `1`，避免 numpy 分配失败 |
 
 ---
@@ -213,8 +234,11 @@ run.ps1         一键启动
 | 停车缴费 | 模拟实现（车牌哈希 → 确定性结果） |
 | 缴费/支付闭环 | 模拟（内存订单状态机：下单→支付→退款） |
 | 室内导航 | 模拟（确定性动线，无真实坐标） |
-| 外部服务接入方式 | REST（`/api/external/*`）+ MCP（`python -m app.mcp.server`） |
-| 会员登录 | 模拟，无鉴权 |
+| 外部服务接入方式 | REST（`/api/external/*`）+ MCP（`python -m app.mcp.server`）；看板 `/integrations` 展示虚拟接入与自检 |
+| Badcase 日志归因 / 一键 Debug / Rerun | 已实现：默认不分析、点击才诊断；文档导出到 `docs/badcase_debug/`；结果写入 `badcase.diagnosis` 与回归测试 `test_run(mode=badcase)` |
+| 执行轨迹 | `turn_trace_log` 每轮落库（旧数据可能没有）；`conversation.state` 为单份 JSON，无版本状态机（有意保持精简） |
+| 回归测试 | `test_case.suite='badcase'`（Badcase 回归）已纳入测试面板；另有 `functional/single_e2e/multi_turn/component/intent_eval` |
+| 会员登录 | 模拟，无鉴权；会员累计消费金额未入库，等级进度答复会如实说明并代算 |
 | 系统访问控制 | 本机回环自动「本机管理员」（`WX_LOCAL_ADMIN=1`），非本机请求 401 拒绝；接统一登录只改 `app/auth.py:resolve_identity` |
 | 品牌会员权益 / 店铺内容 | 模拟生成 |
 | 客服电话 | 占位号，需替换 |

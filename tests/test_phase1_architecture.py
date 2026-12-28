@@ -91,7 +91,7 @@ class ClausePolicyTest(unittest.TestCase):
         self.assertEqual(m.source, "clause"); self.assertEqual(len(whole.intents), 3)
 
     def test_first_clause_high_confidence_corrects_primary_but_keeps_old_as_secondary(self):
-        q = "帮我算一下我这边，顺便我的等级怎么才能往上走"
+        q = "帮我算一下停车费，顺便我的等级怎么才能往上走"
         clauses = split_clauses(q)
         whole = _decision(Prediction("member_info", "C", 0.81, "semantic"),
                           [Prediction("member_info", "C", 0.81, "semantic"), Prediction("mall_info", "C", 0.65, "semantic")])
@@ -102,6 +102,22 @@ class ClausePolicyTest(unittest.TestCase):
         self.assertTrue(info["changed_primary"]); self.assertEqual(info["old_primary"], "member_info")
         self.assertEqual(whole.primary.intent, "parking_fee")
         self.assertIn("member_info", [p.intent for p in whole.intents])
+
+    def test_vague_action_first_clause_does_not_hijack_primary(self):
+        # 「帮我算一下我这边」没有点明算什么，不能凭语义近邻 parking_fee 抢占主意图；
+        # 主意图应保留整句更可信的 member_info，交给会员个性化分支处理（BC021）。
+        q = "帮我算一下我这边，顺便我的等级怎么才能往上走"
+        clauses = split_clauses(q)
+        whole = _decision(Prediction("member_info", "C", 0.81, "semantic"),
+                          [Prediction("member_info", "C", 0.81, "semantic"), Prediction("mall_info", "C", 0.65, "semantic")])
+        def rec(c):
+            if c == clauses[0]: return _decision(Prediction("parking_fee", "A", 0.776, "semantic"), [Prediction("parking_fee", "A", 0.776, "semantic")])
+            return _decision(Prediction("member_info", "C", 0.808, "semantic"), [Prediction("member_info", "C", 0.808, "semantic")])
+        info = apply_clause_policy(whole, q, rec)
+        self.assertFalse(info["changed_primary"]); self.assertEqual(info["old_primary"], "")
+        self.assertEqual(whole.primary.intent, "member_info")
+        self.assertNotIn("parking_fee", [p.intent for p in whole.intents])
+        self.assertEqual(info["added"], ["member_info"])
 
     def test_escalated_or_single_clause_not_modified(self):
         p = Prediction("mall_info", "C", 0.6, "low"); d = _decision(p, [p], need=True)

@@ -14,12 +14,12 @@ def emergency_script(text: str, phone: str = "商场服务台") -> dict | None:
     s = text or ""
     if _LOST_PERSON.search(s):
         return {"code": "emergency_lost_person", "step": "紧急服务：人员走失",
-                "reply": (f"请先别着急，立即联系您所在楼层的服务台或现场工作人员（{phone}），说明走失者的姓名、年龄、衣着特征、最后出现的位置和时间。"
+                "reply": (f"请先别着急，立即联系您所在楼层的服务台或现场工作人员（服务台电话 {phone}，具体以现场公示为准），说明走失者的姓名、年龄、衣着特征、最后出现的位置和时间。"
                           "工作人员可协助广播寻人并查看公共区域监控；如怀疑走失或存在人身危险，请同时拨打110报警。"
                           "在等待期间，请留一人在最后出现地点附近等候，并留意出入口。")}
     if _MEDICAL.search(s):
         return {"code": "emergency_medical", "step": "紧急服务：医疗求助",
-                "reply": (f"请立即拨打120急救电话，并联系身边工作人员或服务台（{phone}）引导急救人员。"
+                "reply": (f"请立即拨打120急救电话，并联系身边工作人员或服务台（服务台电话 {phone}，具体以现场公示为准）引导急救人员。"
                           "不要随意搬动伤者；如出现呼吸困难、胸痛、意识不清或严重出血，请保持电话畅通并听从120调度指导。")}
     if _FIRE.search(s):
         return {"code": "emergency_fire_elevator", "step": "紧急服务：消防/电梯困人",
@@ -27,7 +27,7 @@ def emergency_script(text: str, phone: str = "商场服务台") -> dict | None:
                           "注意弯腰低姿、用湿毛巾捂住口鼻；如被困电梯请勿强行扒门，等待专业人员救援，并联系服务台协助。")}
     if _ROBBERY.search(s):
         return {"code": "emergency_safety", "step": "紧急服务：人身财产安全",
-                "reply": (f"请优先确保自身安全，尽快前往人多明亮的区域并联系现场工作人员（{phone}）。"
+                "reply": (f"请优先确保自身安全，尽快前往人多明亮的区域并联系现场工作人员（服务台电话 {phone}，具体以现场公示为准）。"
                           "如财物被盗、遭遇抢劫或骚扰，请及时拨打110，并尽量记住对方特征、时间和地点；在安全前提下保留相关凭据。")}
     return None
 

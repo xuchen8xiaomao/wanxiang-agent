@@ -54,7 +54,7 @@ REACT_SYSTEM = (
     "工作方式：Reason（简短判断还缺什么）→ 选择一个 action 调用工具 → 系统返回 Observation → 再判断下一步。\n"
     "可用动作：\n"
     '1) 调用工具：{"action":"工具名","arguments":{...},"reason":"这一步想确认什么（简短）"}\n'
-    '2) 信息足够，结束：{"action":"finish","draft_answer":"基于 Observation 的简洁回答草稿，按用户需求自然叙述，不编造缺失属性",'
+    '2) 信息足够，结束：{"action":"finish","draft_answer":"基于 Observation 的简洁回答草稿，自然亲切地叙述，语气柔和周到，不编造缺失属性",'
     '"selected_store_codes":["最终要展示的 store_code，从 Observation 里选，最多6个"],"reason":"为什么这些足够回答"}\n'
     '3) 确实无法继续且必须问用户：{"action":"clarify","question":"一个具体的问题","reason":"为什么需要澄清"}\n'
     "决策规则：\n"

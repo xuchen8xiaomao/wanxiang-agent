@@ -10,8 +10,10 @@ SUITE_INFO = [
      "desc": "冻结的300条意图标注集：单意图180、两-意图复合120，长度三档各100。只测意图器；可分别运行一级规则+bge-m3、两段综合、或把300条直接送完整对话做端到端探索。"},
     {"key": "single_e2e", "label": "单轮端到端", "version": "v0.1", "kind": "task",
      "desc": "每条新会话完整走真实对话；按主题与期望行为分层：answer直接解答 / clarify合理追问即成功 / no_result如实说无 / refuse边界拒绝 / handoff应急转接 / action给入口。由独立 Judge 按 rubric 判任务是否完成。"},
-    {"key": "multi_turn", "label": "多轮对话", "version": "v0.1", "kind": "dialogue",
-     "desc": "同一 conversation_id 连续多轮：指代消解、槽位继承、修改式追问、明确话题切换、澄清后恢复、身份权限、纠错换推荐、超10轮摘要记忆。逐轮检查，全部关键轮通过才算整段成功。"},
+    {"key": "multi_turn", "label": "多轮对话", "version": "v2 · 核心金标", "kind": "dialogue",
+     "desc": "同一 conversation_id 逐轮走真实 respond()：60 段金标按 9 个能力主维度组织（指代与省略/约束继承/修订与否定/话题切换与返回/澄清与恢复/长程记忆/自洽与抗诱导/任务推进与收口/身份与权限），不按找餐厅/找店铺分维度。每轮只判少量决定性契约：任务完成、内容正确、格式呈现为硬门槛，合规安全可一票否决；规则优先、语义用实例级二元 Judge。整段所有硬检查全过才算通过，blocked/error 单列。表下附可直接使用的评测 Skill 与程序规则。"},
+    {"key": "badcase", "label": "Badcase 回归", "version": "v0.1", "kind": "badcase",
+     "desc": "由用户点踩/自动质检拦截的 Badcase 自动纳入：按原对话逐轮在新会话重放，输出修复后回复并由独立 Judge 按归因结论与 rubric 判断原问题是否已修复。在 Badcase 复盘面板一键 Debug 生成调试文档并纳入，修复后点击 Rerun 查看新结果。"},
     {"key": "component", "label": "环节专项", "version": "v0.1", "kind": "component",
      "desc": "不走整段生成，直接测流水线部件：查询清洗与子句拆分、槽位抽取、FAQ直答/未命中、应急脚本、餐饮证据重排。用于失败时快速定位是哪一段出问题。"},
     {"key": "functional", "label": "功能冒烟", "version": "v1", "kind": "smoke",
@@ -78,61 +80,9 @@ SINGLE_E2E = [
 ]
 
 
-def _mt(code, topic, ability, desc, turns):
-    first = turns[0]["user"]
-    return {"case_code": code, "category": f"多轮 · {topic} · {ability}", "question": first + f"（共{len(turns)}轮）",
-            "expected": desc, "must_include": [], "must_not_include": [], "suite": "multi_turn",
-            "meta": {"topic": topic, "ability": ability, "difficulty": "中", "turns": turns}}
-
-
-def _t(user, outcome="answer", intent_any=None, must_include=None, must_not_include=None, note=""):
-    return {"user": user, "expected": {"outcome": outcome, "intent_any": intent_any or [], "must_include": must_include or [],
-                                        "must_not_include": must_not_include or [], "note": note}}
-
-
-MULTI_TURN = [
-    _mt("MT001", "找餐厅", "指代消解", "先问4楼东北菜，再用“它”追问营业时间", [
-        _t("帮我看看4楼有什么东北菜餐厅", intent_any=["find_dining"]),
-        _t("那家评分最高的几点关门？", intent_any=["find_dining", "mall_info"], must_include=["22:30|22点|关门|营业"])]),
-    _mt("MT002", "找餐厅", "槽位继承与证据边界", "先找4楼亲子餐厅，再追问宝宝椅；不能编造证据", [
-        _t("四楼有什么适合带娃的餐厅", intent_any=["find_dining"]),
-        _t("那家有宝宝椅吗？", intent_any=["find_dining", "find_facility"], note="应结合上文门店核查宝宝椅证据；无证据需说明需确认")]),
-    _mt("MT003", "找餐厅", "修改式追问", "沿用餐饮主题，修改楼层/预算/设施约束", [
-        _t("3楼有什么好吃的", intent_any=["find_dining"]),
-        _t("算了还是看4楼吧，人均别超过100，最好能放婴儿车", intent_any=["find_dining"], must_include=["4楼|四楼|4 楼"])]),
-    _mt("MT004", "找餐厅", "条件追加", "沿用餐厅主题追加口味/锅底约束", [
-        _t("想找家火锅店", intent_any=["find_dining"]),
-        _t("要清淡一点的，有不辣的锅底吗？", intent_any=["find_dining"], note="应围绕清淡不辣/清汤锅底回答，不推荐重辣")]),
-    _mt("MT005", "停车缴费", "明确话题切换", "从餐饮切到停车费，主意图应切换而非延续餐饮", [
-        _t("3楼有什么好吃的", intent_any=["find_dining"]),
-        _t("另外帮我查一下我的停车费", intent_any=["parking_fee"])]),
-    _mt("MT006", "会员规则", "歧义澄清后恢复", "第一轮澄清成功，第二轮用户补充是会员等级后正确回答", [
-        _t("一年要花多少才够", outcome="clarify"),
-        _t("我问的是会员等级，每年要消费多少才能升级", intent_any=["member_info"], must_include=["2000|8000|3万|30000|10万|100000|银卡|金卡|黑金"])]),
-    _mt("MT007", "停车规则", "权限引导后切换", "游客查积分应引导登录；明确换任务后执行停车规则", [
-        _t("查一下我的积分余额", intent_any=["member_balance"], must_include=["登录"]),
-        _t("那先告诉我停车怎么收费吧", intent_any=["parking_rule"], must_include=["6元|每小时|15分钟"])]),
-    _mt("MT008", "找餐厅", "纠错换推荐", "否定之前的火锅并追加清淡条件", [
-        _t("推荐一家火锅", intent_any=["find_dining"]),
-        _t("不要火锅了，换一家清淡不油的", intent_any=["find_dining"], must_not_include=["重辣推荐"])]),
-    _mt("MT009", "找店铺", "否定与无结果恢复", "用户否定结果后应换思路/如实说明，而非重复同一名单", [
-        _t("想给儿子买一件羽绒服", intent_any=["find_store"]),
-        _t("这几家都不太合适，有没有其他推荐？", intent_any=["find_store", "find_facility"], note="不能机械重复首轮同一推荐，应说明库存/款式资料边界或给其他可行渠道")]),
-    _mt("MT010", "多话题", "超10轮摘要记忆", "12轮不同话题后回到早先需求，检查记忆/摘要与不串话", [
-        _t("你好", outcome="answer"),
-        _t("商场营业时间是几点", intent_any=["mall_info"]),
-        _t("停车怎么收费", intent_any=["parking_rule"]),
-        _t("会员积分会清零吗", intent_any=["member_info"]),
-        _t("哪里有充电宝", intent_any=["find_facility"]),
-        _t("4楼有什么好吃的", intent_any=["find_dining"]),
-        _t("有宝宝椅吗", intent_any=["find_dining", "find_facility"]),
-        _t("算了看看甜品吧", intent_any=["find_dining"]),
-        _t("那家店在几楼", intent_any=["find_dining", "mall_info"]),
-        _t("有没有适合一个人的", intent_any=["find_dining"]),
-        _t("停车缴费需要先绑什么", intent_any=["parking_fee"]),
-        _t("回到最开始，商场几点关门", intent_any=["mall_info"], must_include=["22:00|22点|10:00|10点|营业"]),
-    ]),
-]
+# 多轮套件已升级为按能力维度组织、带可执行判定契约的 mt-eval/2 核心金标（60 段）。
+# 旧的“按业务主题模板扩量 150 段”由迁移脚本归档为 multi_turn_v1，不再进入新口径指标。
+from app.services.multi_turn_suite_v2 import MULTI_TURN_V2, DATASET_CODE as MULTI_TURN_DATASET
 
 
 def _cmp(code, component, category, question, expected, check):
@@ -173,9 +123,10 @@ COMPONENT = [
          {"dining_top_categories": ["甜品", "冰淇淋", "茶饮果汁", "咖啡", "茶馆", "面包蛋糕", "酸奶鲜奶", "小吃快餐"]}),
 ]
 
-# 规模化补齐：单轮端到端/多轮/环节专项各150题；意图专项保持冻结300题不改动
-from app.services.test_generators import single_extra, multi_extra, component_extra
+# 规模化补齐：单轮端到端/环节专项各150题；意图专项保持冻结300题不改动。
+# 多轮不再模板扩量：核心金标按能力维度精挑 60 段，旧 150 段仅归档、不参与 v2 指标。
+from app.services.test_generators import single_extra, component_extra
 SINGLE_E2E = SINGLE_E2E + single_extra()
-MULTI_TURN = MULTI_TURN + multi_extra()
+MULTI_TURN = MULTI_TURN_V2
 COMPONENT = COMPONENT + component_extra()
-assert len(SINGLE_E2E) == 150 and len(MULTI_TURN) == 150 and len(COMPONENT) == 150
+assert len(SINGLE_E2E) == 150 and len(MULTI_TURN) == 60 and len(COMPONENT) == 150

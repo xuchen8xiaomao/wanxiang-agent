@@ -28,7 +28,7 @@
   .refresh:disabled{opacity:.55;cursor:default}
   main{padding:0 26px 30px;max-width:1560px;margin:0 auto}
 
-  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
   .stat{background:linear-gradient(135deg,rgba(24,35,55,.9),rgba(18,26,41,.9));border:1px solid rgba(255,255,255,.06);
         border-radius:13px;padding:12px 15px;display:flex;align-items:center;gap:12px}
   .stat .icon{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;
@@ -128,7 +128,7 @@
 <header class="pagehead">
   <div>
     <h1>用户画像知识库</h1>
-    <p>每次会话结束后，后台会基于整段对话总结、提炼并增量更新该会员的长期画像；下一次进入对话时自动注入提示词，并驱动路线偏好与权益推荐。</p>
+    <p>会话结束后自动沉淀会员长期画像，下次对话时注入提示词。</p>
   </div>
   <div class="spacer"></div>
   <button class="refresh" id="refresh">刷新画像</button>
@@ -196,10 +196,9 @@
   function renderStats(stats){
     const prefs = (stats.top_preferences || []).map(p => p.tag + ' ' + p.count).join(' · ') || '暂无';
     document.getElementById('stats').innerHTML = [
-      ['像', '', stats.profiles + '<small>/ ' + stats.members + ' 位会员</small>', '已建画像用户', '基于历史会话沉淀的长期画像'],
-      ['更', 'green', stats.updates, '累计画像更新次数', '每次会话结束最多沉淀一次（幂等）'],
-      ['好', 'blue', stats.covered_preferences, '已覆盖偏好标签', prefs],
-      ['新', '', fmt(DATA.generated_at), '看板刷新时间', '点击刷新可获取最新会话沉淀结果']
+      ['像', '', stats.profiles + '<small>/ ' + stats.members + ' 位会员</small>', '已建画像用户', '基于历史会话沉淀'],
+      ['更', 'green', stats.updates, '累计画像更新次数', '每次会话结束最多沉淀一次'],
+      ['好', 'blue', stats.covered_preferences, '已覆盖偏好标签', prefs]
     ].map(([icon, cls, val, k, sub]) =>
       '<div class="stat ' + cls + '"><span class="icon">' + esc(icon) + '</span><div><div class="k">' + esc(k) +
       '</div><div class="v">' + val + '</div><div class="sub">' + esc(sub) + '</div></div></div>').join('');

@@ -134,3 +134,10 @@ def external_health():
         "mcp_server": "python -m app.mcp.server",
         "configured_mcp_servers": catalog.configured_servers(),
     }
+
+
+@router.get("/systems")
+def systems_list():
+    """系统对接配置：导航 / 会员 / 停车 / 缴费 的虚拟化构建与健康状态。"""
+    from app.services import integration
+    return {"ok": True, "systems": integration.list_systems()}

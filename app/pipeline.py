@@ -297,7 +297,7 @@ async def _respond_impl(ctx: TurnContext, message: str, conversation_id: str, ll
     # ---- 前置闸门 -------------------------------------------------------
     if re.search(COMPLAINT, message):
         mark("前置闸门", "投诉")
-        reply = say("complaint", "非常抱歉给您带来不好的体验。您可以直接联系商场服务台，我们会第一时间为您处理。")
+        reply = say("complaint", "非常抱歉让您遇到不愉快的体验。您可以直接联系商场服务台，我们会第一时间帮您处理。")
         yield _sse("trace", {"step": "前置闸门：投诉", "ms": trace[-1]["ms"]})
         yield _sse("delta", {"text": reply})
         yield _sse("done", {"route": "X", "intent": "complaint", "trace": trace,
@@ -308,7 +308,7 @@ async def _respond_impl(ctx: TurnContext, message: str, conversation_id: str, ll
 
     if re.search(GREETING, message):
         mark("前置闸门", "闲聊")
-        reply = say("greeting", "您好，我是北京时尚购物中心智能助手，可以帮您找店、查停车、问商场服务，试试问我「3楼有什么好吃的」。")
+        reply = say("greeting", "您好，很高兴陪您逛北京时尚购物中心。想找好吃的、好逛的店，或者要问停车、会员服务，都可以直接告诉我；要是还没想好，也可以说说今天想怎么逛，我帮您一起挑。")
         yield _sse("trace", {"step": "前置闸门：闲聊", "ms": trace[-1]["ms"]})
         yield _sse("delta", {"text": reply})
         yield _sse("done", {"route": "X", "intent": "greeting", "trace": trace,
@@ -332,6 +332,23 @@ async def _respond_impl(ctx: TurnContext, message: str, conversation_id: str, ll
                             "total_ms": trace[-1]["ms"], "source": "fixed_safety_script"})
         ctx.store.save_turn(conversation_id, original, _emerg["reply"], "X", _emerg["code"])
         touch_state(_emerg["code"])
+        return
+
+    # ---- 低约束口语的歧义澄清（如「我待了挺久了」）-------------------------
+    # 这类句子没有出现任何业务对象词，直接按向量/语义路由到停车费并追问车牌是过度执行；
+    # 先用确定性追问确认用户意图（查停车费？还是了解免费时长/计费规则？）。
+    if re.match(r"^\s*(?:我)?(?:已经)?(?:待|呆|停)了?(?:挺|很|好|好久|好长|一阵|一会|蛮)?(?:久|长时间)(?:了)?[，。.!！?？\s]*$", original or ""):
+        _clar = ("您是指停车停了挺久吗？想查停车费的话，麻烦告诉我车牌号（或登录会员账号），我帮您查；"
+                 "如果想了解免费时长、计费规则，我也可以直接跟您说。")
+        mark("歧义澄清", "低约束时长表达 → 先确认停车费/规则")
+        yield _flow("intent.clarify_guard", original, "无明确业务对象词 → clarify，不直接执行 parking_fee")
+        yield _sse("trace", {"step": "用户表达缺少业务对象（只提到“待了挺久”）→ 先澄清是查停车费还是了解规则",
+                             "ms": trace[-1]["ms"]})
+        yield _sse("delta", {"text": _clar})
+        yield _sse("done", {"route": "X", "intent": "clarify", "trace": trace,
+                            "total_ms": trace[-1]["ms"], "source": "ambiguity_guard"})
+        ctx.store.save_turn(conversation_id, original, _clar, "X", "clarify")
+        touch_state("clarify")
         return
 
     # 语义/检索只使用去铺垫后的紧凑业务串；槽位与安全仍看原始 resolved 文本（保留“时间紧”等需求）
@@ -542,8 +559,8 @@ async def _respond_impl(ctx: TurnContext, message: str, conversation_id: str, ll
             and intent not in ("service_reserve", "service_invoice", "activity_coupon",
                                 "after_sale_return", "service_navigate", "member_balance",
                                 "parking_reserve")):
-        reply = (f"{_skill_now.description.split('：')[0]}这项服务我这边还没开通，"
-                 f"需要到北京时尚购物中心 App 里操作，我给您留个入口。")
+        reply = (f"{_skill_now.description.split('：')[0]}这项服务我这边暂时还开不了，"
+                 f"需要到北京时尚购物中心 App 里操作，我先给您留个入口。")
         yield _flow("domains.capability_check", f"skill={_skill_now.name}",
                     "available=False → 能力缺失分支")
         yield _sse("trace", {"step": f"能力检查：{_skill_now.name} 未接入 → 说明边界 + 给入口",
@@ -574,6 +591,46 @@ async def _respond_impl(ctx: TurnContext, message: str, conversation_id: str, ll
         yield _sse("done", {"route": "X", "intent": intent, "trace": trace,
                             "total_ms": trace[-1]["ms"]})
         ctx.store.save_turn(conversation_id, original, res_mb.reply, "X", intent)
+        touch_state(intent)
+        return
+
+    # ---- 会员个性化：结合本人等级算升级进度 --------------------------------
+    # 问「帮我算一下我这边 / 我的等级怎么才能往上走」是个人账户计算诉求，不能只回通用升级门槛 FAQ。
+    if intent == "member_info" and re.search(
+            r"帮我算|我这边|我的(?:等级|卡级|积分|会员)|我的.{0,4}(?:等级|卡级)|还差|进度|怎么才能往|怎么升|升到|冲.{0,2}卡|累计消费",
+            original or ""):
+        _levels = [("积分卡", 0), ("银卡", 2000), ("金卡", 8000), ("白金卡", 30000), ("黑金卡", 100000)]
+        m = member or {}
+        if m.get("id") or m.get("member_id"):
+            lv = m.get("level") or "积分卡"
+            pts = m.get("points") or 0
+            names = [x[0] for x in _levels]
+            if lv == "黑金卡":
+                _mp_reply = (f"您现在是黑金卡（最高等级），已经到顶啦，不用再升级。当前积分 {pts} 分，"
+                             "积分可在结算时抵扣，100 时尚星抵 1 元。")
+            else:
+                idx = names.index(lv) if lv in names else 0
+                next_lv, need_spend = _levels[min(idx + 1, len(_levels) - 1)]
+                _mp_reply = (f"您现在是{lv}，当前积分 {pts} 分。升级到{next_lv}需要累计消费满 {need_spend:,} 元。"
+                             f"目前会员账户里只同步了您的卡级和积分，没有记录累计消费金额，所以我暂时算不出还差多少。"
+                             "您可以在会员中心查看累计消费金额后告诉我，我马上帮您算距下一级还差多少；"
+                             "另外提醒您，达到门槛后等级即时生效。")
+            _mp_actions = []
+        else:
+            _mp_reply = ("查您的当前等级和升级进度需要先登录会员账号（请在右上角选择会员身份登录），我才能看到您的卡级和积分。"
+                         "升级按累计消费算：满 2000 元升银卡、8000 元金卡、3 万元白金卡、10 万元黑金卡。"
+                         "登录后我帮您看当前卡级；您也可以把累计消费金额告诉我，我直接帮您算距下一级还差多少。")
+            _mp_actions = [action("login", "登录会员", intent)] if action else []
+        mark("会员等级进度（确定性）", "个人会员计算诉求")
+        yield _flow("domains.member.handle_progress", original, "prompt=member_info 个性化计算 → 确定性答复")
+        yield _sse("trace", {"step": "会员权益域：识别为个人等级进度计算（不再只回通用升级门槛）",
+                             "ms": trace[-1]["ms"]})
+        for _a in _mp_actions:
+            yield _sse("action", _a)
+        yield _sse("delta", {"text": _mp_reply})
+        yield _sse("done", {"route": "C", "intent": intent, "trace": trace,
+                            "total_ms": trace[-1]["ms"], "source": "member_progress"})
+        ctx.store.save_turn(conversation_id, original, _mp_reply, "C", intent)
         touch_state(intent)
         return
 
@@ -1032,12 +1089,12 @@ async def _respond_impl(ctx: TurnContext, message: str, conversation_id: str, ll
                     if ctx.store.stores_by_code([c]).get(c) else c
                     for c in closed_codes
                 ]
-                reply = say("store_closed", "「{stores}」目前显示为闭店状态。如需确认可拨打服务台 {phone}。", stores="、".join(names))
+                reply = say("store_closed", "「{stores}」现在显示是闭店状态。如果您想再确认一下，可以拨打服务台 {phone}。", stores="、".join(names))
                 mark("实体命中但已闭店", ",".join(closed_codes))
                 yield _sse("trace", {"step": "实体命中，但该店铺已闭店 → 告知闭店",
                                      "ms": trace[-1]["ms"]})
             else:
-                reply = say("store_empty", "这家店目前还没有详细内容，可能刚开业。您可以拨打服务台 {phone} 咨询。")
+                reply = say("store_empty", "这家店目前还没录入详细内容，可能是刚开业。您可以拨打服务台 {phone} 问问。")
                 mark("实体命中但无内容", "未录内容")
                 yield _sse("trace", {"step": "实体命中，但该店暂无内容 → 兜底",
                                      "ms": trace[-1]["ms"]})
@@ -1175,7 +1232,11 @@ async def _respond_impl(ctx: TurnContext, message: str, conversation_id: str, ll
             yield _sse("trace", {"step": f"卡片组装 {len(cards)} 张（嵌在文案流里输出）",
                                  "ms": trace[-1]["ms"]})
             _remember_cards(payload)
-            context = "\n".join(c.snippet for c in cards)
+            context = "\n".join(
+                f"【门店：{c.name}｜{c.category or '未分类'}｜{c.floor if c.floor is not None else '楼层未标'}楼｜"
+                f"{'人均' + str(c.avg_price) + '元' if c.avg_price else '人均未标'}｜"
+                f"{str(c.rating) + '分' if c.rating else '暂无评分'}】{('资料摘录：' + str(c.snippet or '')[:180]) if c.snippet else ''}"
+                for c in cards)
             seed = (
                 f"为您找到 {len(cards)} 家符合条件的门店："
                 + "、".join(c.name for c in cards)
@@ -1359,7 +1420,7 @@ async def _respond_impl(ctx: TurnContext, message: str, conversation_id: str, ll
     _buffer_primary = (route == "B" and bool(_multi_candidates))
     with capture_llm() as generation_calls:
         async for kind, gen_chunk in generation.stream(
-            llm, generation.build_prompt(_search_message, context), seed, history=recent,
+            llm, generation.build_prompt(_search_message, context, user_original=original), seed, history=recent,
             system=_gen_system,
         ):
             if kind == "delta":
@@ -1390,7 +1451,7 @@ async def _respond_impl(ctx: TurnContext, message: str, conversation_id: str, ll
 
     answer = generation.answer_of(seed, pieces)
     yield _flow("generation.stream",
-                f"prompt_chars={len(generation.build_prompt(_search_message, context))}",
+                f"prompt_chars={len(generation.build_prompt(_search_message, context, user_original=original))}",
                 f"answer_chars={len(answer)}")
     # 单意图才用“否定回答撤回卡片”的保守启发式；多意图时主卡片属于主意图已检索结果，
     # 部分否定（如“没有羽绒服专柜，但可以看看这些服饰店”）不能把相关门店卡清空。
@@ -1517,6 +1578,13 @@ async def respond(ctx: Ctx, message: str, conversation_id: str, llm):
     request_ctx = TurnContext.from_app_ctx(ctx)
     collected: list[dict] = []
     buffered_done: dict | None = None
+    # ---- badcase 归因证据采集：本轮 SSE trace / flow / 状态前后快照 ----------
+    _trace_log: list[dict] = []
+    _flow_log: list[dict] = []
+    try:
+        _state_before = dict(request_ctx.store.get_state(conversation_id) or {})
+    except Exception:
+        _state_before = {}
     async for ev in _respond_impl(request_ctx, message, conversation_id, llm):
         kind = ev.get("event")
         data = ev.get("data")
@@ -1524,21 +1592,60 @@ async def respond(ctx: Ctx, message: str, conversation_id: str, llm):
             data = dict(data or {})
             meta = data.get("llm") or empty_llm_meta()
             data["llm"] = meta
+            try:
+                _trace_log.append({"step": str(data.get("step") or "")[:200],
+                                   "note": str(data.get("note") or "")[:300],
+                                   "ms": data.get("ms"),
+                                   "llm": {"called": bool(meta.get("called")),
+                                           "model": meta.get("model")}})
+            except Exception:
+                pass
             if meta.get("called"):
                 collected.append(meta)
             yield {"event": "trace", "data": data}
         elif kind == "done":
             buffered_done = dict(data or {})
+        elif kind == "flow":
+            try:
+                _flow_log.append({"fn": str((data or {}).get("fn") or "")[:80],
+                                  "arg": str((data or {}).get("arg") or "")[:200],
+                                  "ret": str((data or {}).get("ret") or "")[:300]})
+            except Exception:
+                pass
+            yield ev
         else:
             yield ev
     if buffered_done is not None:
         buffered_done["llm"] = merge_llm_meta(collected)
         buffered_done["llm_step_calls"] = len(collected)
         # 落库已完成：把助手消息 id 带回前端，用于给“这一条回复”精确绑定 👍/👎 与 badcase
+        _mid = None
         try:
             _last_msg = request_ctx.store.latest_assistant_message(conversation_id)
             if _last_msg and _last_msg.get("id") is not None:
                 buffered_done["message_id"] = _last_msg["id"]
+                _mid = _last_msg["id"]
         except Exception:
             pass
         yield {"event": "done", "data": buffered_done}
+        # 保存本轮执行轨迹（供 badcase 细粒度归因）；任何异常都不影响回答
+        if _mid is not None:
+            try:
+                from app.data import trace_repo
+                try:
+                    _state_after = dict(request_ctx.store.get_state(conversation_id) or {})
+                except Exception:
+                    _state_after = {}
+                _done_for_log = {k: v for k, v in buffered_done.items() if k != "trace"}
+                trace_repo.save_turn_trace(
+                    conversation_id=conversation_id,
+                    assistant_message_id=_mid,
+                    question=message,
+                    route=str(buffered_done.get("route") or ""),
+                    intent_code=str(buffered_done.get("intent") or ""),
+                    trace=_trace_log, flow=_flow_log,
+                    state_before=_state_before, state_after=_state_after,
+                    done=_done_for_log,
+                )
+            except Exception:
+                pass

@@ -12,14 +12,33 @@
 
 from __future__ import annotations
 
+import re
 from typing import AsyncIterator
 
 from app.core.memory import KEEP_TURNS
 
 
-def build_prompt(question: str, context: str) -> str:
-    """资料在前、问题在后；人设与规则放在 llm 的 system 消息里。"""
-    return f"【资料】\n{context}\n\n【用户问题】\n{question}\n"
+def _tone_key(text: str) -> str:
+    """只用于判断原话与检索串是否仅标点/空白不同；不改变语义。"""
+    return re.sub(r"[\W_]+", "", str(text or ""), flags=re.UNICODE).lower()
+
+
+def build_prompt(question: str, context: str, user_original: str | None = None) -> str:
+    """资料在前、问题在后；人设与规则放在 llm 的 system 消息里。
+
+    user_original 是用户本轮真实原话，专门给模型保留情绪、称呼、客套和场景线索。
+    question 是检索/改写后的业务问题（可能已消解指代、去掉“谢谢/你好”）。两者分开后，
+    既不让“按资料回答”的事实口径被客套话污染，也不让主回答因只看检索串而冷冰冰。
+    未传 user_original 时保持原有两段格式（工具/节点直接调用兼容）。
+    """
+    q = str(question or "").strip()
+    if user_original is None:
+        return f"【资料】\n{context}\n\n【用户问题】\n{q}\n"
+    orig = str(user_original or "").strip() or q
+    parts = [f"【资料】\n{context}", f"【用户本轮原话】\n{orig}"]
+    if _tone_key(orig) != _tone_key(q):
+        parts.append("【检索用问题（只用于定位资料；回答事实以此为准，开场、称呼、情绪回应以用户原话为准）】\n" + q)
+    return "\n\n".join(parts) + "\n"
 
 
 def member_block(member: dict | None) -> str:

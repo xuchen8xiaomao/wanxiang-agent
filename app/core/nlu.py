@@ -20,32 +20,20 @@ from app.services.member_benefits import detect_level
 from app.services.store_media import enrich_cards
 
 # ---------------------------------------------------------------- 规则分流
-# 顺序即优先级：越具体的放前面。
-# 注意「停车规则」必须在「停车缴费」之前，否则「停车费怎么算」会被误判成查费。
-RULES: list[tuple[str, str]] = [
-    (r"计费|收费|怎么算|怎么收|发票|临牌|跨天|免费停车|会员停车|包月|月卡|封顶|停车规则|"
-     r"几层停车|车位满|挪车|堵住|VIP车位|残疾人|军警|新能源|充电免|限高|停车券|"
-     r"缴费后|出场|车位有多少|车位分布|免费时长|无感支付", "parking_rule"),
-    (r"停车费多少|停车多少钱|停车多少|查停车费|停车费查|停车缴费|停多久|停车订单|停车费|我的车|找车", "parking_fee"),
-    (r"支付|付款|买单|结账|扫码付|立即缴|马上缴|现在缴|现在付|帮我缴|我要缴|去缴|缴费", "payment_pay"),
-    (r"母婴室|洗手间|卫生间|厕所|寄存|充电宝|轮椅|婴儿车|失物|服务台在哪|服务台怎么走|无障碍|宠物车|尿布|网约车|打车|出租车|停车入口|停车场|车库", "find_facility"),
-    (r"逛街|购物|想买|买.{0,8}(羽绒服|外套|大衣|衣服|服装|鞋|靴|包|裙|裤|化妆品|护肤品|香水|口红|首饰|手表|手机|电脑|耳机|玩具|礼物|运动装备)|"
-     r"羽绒服|羽绒|外套|大衣|风衣|羽绒背心|毛衣|卫衣|衬衫|连衣裙|半身裙|牛仔裤|运动鞋|球鞋|皮鞋|靴子|童装|"
-     r"化妆品|护肤品|面霜|精华|口红|香水|彩妆|面膜|首饰|黄金|珠宝|腕表|手表", "find_store"),
-    (r"吃|餐厅|火锅|饭店|饭馆|好吃|美食|聚餐|小聚|带娃|亲子|孩子|儿童乐园|面馆|日料|西餐|轻食|茶饮|咖啡", "find_dining"),
-    (r"在哪|怎么走|怎么去|几楼|几层|哪层|位置|导航|哪个门|从哪|带我去", "find_store"),
-    (r"营业时间|几点关|几点开|几点下班|wifi|停车吗|会员日|有几个门|能带宠物", "mall_info"),
-    (r"会员|积分|卡级|升级|保级|降级|权益|星卡|白金|金卡|银卡|黑金|亲情卡|"
-     r"抵扣|券包|优惠券|时尚星|生日礼|注销|补办|手机号换了", "member_info"),
-]
+# 意图规则的唯一来源在 app/core/intent.py（线上 recognize 与实际路由都用它）。
+# 这里不再维护第二份规则表，只做兼容导出：旧代码 `from app.core.nlu import RULES, ROUTE_OF` 仍可用，
+# 但改规则只需改 intent.py 一处。
+from app.core.intent import RULES, ROUTE_OF  # noqa: E402
 
-ROUTE_OF = {code: route for code, route, _name, _slots in demo_data.INTENTS}
 NAME_OF = {code: name for code, _route, name, _slots in demo_data.INTENTS}
 
 COMPLAINT = r"投诉|差评|垃圾|骗子|举报|退货|维权|态度差|态度太差|服务差|不满意|吐槽|生气"
 GREETING = r"^(你好|您好|hi|hello|在吗|有人吗)[~!！。.\s]*$"
 
 CATEGORY_WORDS = {
+    # 娱乐品类放前面：混合问法“吃完饭有电影看吗”的主意图是找影院，不能被泛化词“吃”抢成餐饮品类
+    "看电影": "影院", "电影票": "影院", "电影院": "影院", "电影": "影院", "影城": "影院", "影院": "影院", "IMAX": "影院", "影厅": "影院",
+    "溜冰": "溜冰/滑雪场馆", "滑冰": "溜冰/滑雪场馆", "健身": "健身", "KTV": "休闲娱乐", "唱歌": "休闲娱乐",
     "火锅": "火锅", "川菜": "川菜", "日料": "日料", "粤菜": "粤菜", "西餐": "西餐",
     "烧烤": "烧烤", "面食": "面食", "面馆": "面食", "轻食": "轻食",
     "餐饮": "餐饮", "餐厅": "餐饮", "吃": "餐饮",
@@ -78,7 +66,8 @@ KIND_HINT = {
     "find_store": ["basic", "profile"],
     "find_facility": ["facility"],
     "parking_rule": ["faq"],
-    "mall_info": ["faq"],
+    # 商场基础信息除 FAQ 外，出入口/地铁/公交/服务台等常以 facility 形式录入（如「西门靠近地铁2号线」）
+    "mall_info": ["faq", "facility"],
     "member_info": ["faq"],
 }
 
@@ -88,7 +77,8 @@ NAME_INTENTS = {"find_store", "find_facility"}
 # 领域词表：给关键词那一路提供稳定的锚点，弥补口语与书面语的字面差异。
 INTENT_TERMS = {
     "parking_rule": ["计费", "收费", "发票", "临牌", "跨天", "封顶", "停车"],
-    "mall_info": ["营业时间", "服务台", "充电宝", "寄存", "wifi", "母婴", "失物"],
+    "mall_info": ["营业时间", "服务台", "充电宝", "寄存", "wifi", "母婴", "失物",
+                  "地铁", "公交", "入口", "出入口", "西门", "东门", "南门", "北门", "怎么去", "怎么走", "打车", "停车场"],
     "member_info": ["会员", "积分", "卡级", "银卡", "金卡", "白金", "星卡", "权益", "升级"],
     "find_facility": ["母婴室", "寄存", "充电宝", "电梯", "服务台", "停车场", "卫生间",
                       "轮椅", "无障碍", "尿布", "婴儿车", "宠物车", "失物"],
@@ -381,12 +371,16 @@ def _cards_from_chunks(ctx: Ctx, fused: list[tuple], limit: int = 5) -> list[Car
             tags.append("网红")
         if info.rating:
             tags.append(f"{info.rating}分")
+        # 卡片给生成模型的摘录要选最能代表这家店的资料：优先店铺介绍/基础信息，不能碰巧由某个菜品
+        # 或活动当第一条就把整张卡说成那道菜（后续 context 还会加明确门店标题与归属约束）。
+        _kind_rank = {"profile": 0, "basic": 1, "activity": 2, "dish": 3}
+        _best = min(enumerate(chunks), key=lambda pair: (_kind_rank.get(getattr(pair[1], "kind", ""), 9), pair[0]))[1]
         cards.append(
             Card(
                 store_code=info.code, name=info.name, floor=info.floor,
                 category=cat_label, avg_price=info.avg_price,
                 rating=info.rating, tags=tags,
-                snippet=chunks[0].text[:80],
+                snippet=" ".join(str(_best.text or "").split())[:180],
             )
         )
     # 补齐图片、店铺介绍、门店优惠（失败不影响原有卡片）

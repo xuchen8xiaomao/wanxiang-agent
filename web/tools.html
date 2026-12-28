@@ -18,7 +18,7 @@
   .refresh{flex:none;border:1px solid rgba(122,167,255,.35);background:rgba(122,167,255,.08);color:#b8ceff;border-radius:9px;padding:7px 14px;font-size:12px;cursor:pointer}
   .refresh:hover{background:rgba(122,167,255,.16)}.refresh:disabled{opacity:.55}
   main{padding:0 26px 36px;max-width:1560px;margin:0 auto}
-  .stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:12px}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
   .stat{background:linear-gradient(135deg,rgba(24,35,55,.9),rgba(18,26,41,.9));border:1px solid rgba(255,255,255,.06);border-radius:13px;padding:11px 14px}
   .stat .k{font-size:10.5px;color:var(--dim)}.stat .v{font-size:22px;font-weight:700;line-height:1.45;font-variant-numeric:tabular-nums}.stat .s{font-size:10px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .stat.blue .v{color:#a9c3ff}.stat.gold .v{color:var(--gold)}.stat.green .v{color:var(--ok)}.stat.warn .v{color:var(--warn)}
@@ -31,7 +31,13 @@
   .rail .no{flex:none;width:29px;height:29px;border-radius:9px;display:grid;place-items:center;background:rgba(240,201,135,.11);border:1px solid rgba(240,201,135,.19);color:var(--gold);font:700 11px/1 Consolas,monospace}
   .rail h3{margin:1px 0 3px;font-size:12.5px;font-weight:600;color:#edf2fb;line-height:1.45}
   .rail .short{color:var(--dim);font-size:9.5px;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
-  .rail p{margin:0;color:var(--muted);font-size:10.5px;line-height:1.7}
+  .rail p{display:none}
+  .tool .tdesc{-webkit-line-clamp:1}
+  details.libwrap{border:1px dashed rgba(122,167,255,.24);border-radius:10px;padding:8px 11px;background:rgba(122,167,255,.035);margin-top:9px}
+  details.libwrap>summary{cursor:pointer;list-style:none;font-size:11.5px;font-weight:600;color:#cfe0ff}
+  details.libwrap>summary::-webkit-details-marker{display:none}
+  details.libwrap>summary::after{content:" ▾";color:var(--dim);font-weight:400}
+  details.libwrap .lib{margin-top:8px;border:none;padding:0;background:transparent}
   .stage.hl .rail{border-color:rgba(240,201,135,.3);background:linear-gradient(145deg,rgba(240,201,135,.1),rgba(18,26,41,.92) 55%)}
   .stage.hl .rail .no{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#211606;border-color:transparent}
   .stagebody{min-width:0;padding:10px;border-radius:13px;border:1px solid rgba(255,255,255,.055);background:rgba(15,22,36,.55)}
@@ -67,6 +73,22 @@
   .runshead small{margin-left:auto;color:var(--dim);font-size:10.5px;font-weight:400}
   .runs table{width:100%;border-collapse:collapse}.runs th,.runs td{padding:7px 12px;text-align:left;border-bottom:1px solid rgba(255,255,255,.04);font-size:11px;vertical-align:top}.runs th{color:var(--dim);font-weight:500;background:rgba(24,35,55,.5)}.runs tr:last-child td{border-bottom:none}.runs .q{max-width:380px;color:#d7e0ef}.runs .ans{max-width:400px;color:var(--muted);font-size:10.5px}.runs .mono{font-family:Consolas,monospace;font-size:10.5px}.runs .empty{text-align:center;padding:22px;color:var(--dim)}
   .pill{display:inline-block;font-size:10px;border-radius:999px;padding:0 7px;line-height:1.8;border:1px solid rgba(255,255,255,.12);color:var(--muted);white-space:nowrap}.pill.finished{color:var(--ok);border-color:rgba(76,215,165,.3);background:rgba(76,215,165,.06)}.pill.fallback{color:#ffb0a6;border-color:rgba(255,123,123,.3);background:rgba(255,123,123,.06)}.pill.clarify{color:var(--warn);border-color:rgba(255,180,84,.3)}
+  /* system integration config */
+  .integ{margin-bottom:14px;border:1px solid rgba(122,167,255,.14);border-radius:13px;background:linear-gradient(135deg,rgba(122,167,255,.05),rgba(15,22,36,.55));padding:13px 15px}
+  .integhead{display:flex;align-items:center;gap:9px;margin-bottom:11px}
+  .integhead h2{margin:0;font-size:13.5px;font-weight:650;color:#dfe9f9}
+  .integhead .sub{font-size:10.5px;color:var(--dim)}
+  .integhead .badge{margin-left:auto;font-size:10px;color:#9fbcf3;border:1px solid rgba(122,167,255,.2);border-radius:999px;padding:0 8px;line-height:1.9}
+  .sysgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .syscard{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:11px;border:1px solid rgba(255,255,255,.06);background:rgba(23,33,53,.72);min-width:0}
+  .syscard .si{flex:none;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-weight:650;background:rgba(122,167,255,.12);color:#b8ccff;border:1px solid rgba(122,167,255,.16)}
+  .syscard .sbody{min-width:0;flex:1}
+  .syscard .sname{font-size:12.5px;font-weight:600;color:#edf2fb;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .syscard .sdesc{font-size:10.5px;color:var(--muted);line-height:1.65;margin-top:3px}
+  .syscard .smeta{margin-top:7px;display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+  .syscard .shealth{margin-top:6px;font-size:10px;color:var(--dim);line-height:1.6}
+  .syscard .shealth .okdot{color:var(--ok)}.syscard .shealth .baddot{color:var(--bad)}
+  @media(max-width:1150px){.sysgrid{grid-template-columns:1fr}}
   /* detail drawer */
   .mask{position:fixed;inset:0;background:rgba(3,7,14,.62);backdrop-filter:blur(3px);z-index:40;display:none}.mask.show{display:block}
   .drawer{position:fixed;top:0;right:0;bottom:0;width:min(590px,94vw);background:#101827;border-left:1px solid rgba(122,167,255,.18);box-shadow:-16px 0 60px rgba(0,0,0,.45);z-index:41;transform:translateX(102%);transition:transform .2s ease;display:flex;flex-direction:column}
@@ -95,7 +117,7 @@
 </head>
 <body>
 <header class="pagehead">
-  <div><h1>Tool 配置看板</h1><p>统一注册商城助手的工具、内置流程节点与领域技能。按真实运行顺序排列为系统流程图；点击任意节点可查看字段定义（JSON Schema）、应用场景并配置注册信息。</p></div>
+  <div><h1>Tool 配置看板</h1><p>对话工具、流程节点与领域技能；点击节点查看 Schema 并配置。</p></div>
   <div class="spacer"></div><button class="refresh" id="refresh">刷新注册表</button>
 </header>
 <main>
@@ -135,17 +157,15 @@
     return h+'</tbody></table>';
   }
   function renderStats(){
-    const s=DATA.stats||{},rs=DATA.react_stats||{};
+    const s=DATA.stats||{};
     const items=[
-      ['已注册 Tool 总数',s.total||0,'blue','流程节点 + 技能 + ReAct 只读工具'],
-      ['ReAct 可调用工具',s.react_enabled+' / '+s.react,'gold','受下方注册开关实时控制'],
-      ['领域技能声明',s.skills||0,'green','确定性领域执行阶段'],
-      ['内置流程节点',s.pipeline||0,'blue','输入 → 理解 → 输出 → 落库 → 质检'],
-      ['ReAct 最近运行',rs.finished+' 完成 / '+rs.total+' 次','gold','回退 '+(rs.fallback||0)+' 次 · 澄清 '+(rs.clarify||0)+' 次'],
-      ['ReAct 累计 Token',Number(rs.tokens||0).toLocaleString('zh-CN'),'warn','规划 LLM token；最终编排另计']
+      ['已注册 Tool 总数',s.total||0,'blue','流程节点 + 技能 + ReAct 工具'],
+      ['ReAct 可调用工具',s.react_enabled+' / '+s.react,'gold','受注册开关实时控制'],
+      ['领域技能声明',s.skills||0,'green','确定性领域执行'],
+      ['内置流程节点',s.pipeline||0,'blue','输入 → 理解 → 输出 → 质检']
     ];
     $('stats').innerHTML=items.map(([k,v,c,sub])=>'<div class="stat '+c+'"><div class="k">'+esc(k)+'</div><div class="v">'+esc(v)+'</div><div class="s">'+esc(sub)+'</div></div>').join('');
-    $('pilotbar').innerHTML='<span class="dot '+(DATA.react_enabled?'':'off')+'"></span><b>ReAct 试点'+(DATA.react_enabled?'已启用':'已关闭')+'</b><span>仅复杂多意图 / 多约束 / 模糊语义的找店、找餐厅进入；最多 '+esc(DATA.react_max_tools)+' 次工具调用，失败自动回退原流水线</span><span class="spacer"></span><span>环境开关 <code>WX_REACT_ENABLED=1</code></span>';
+    $('pilotbar').innerHTML='<span class="dot '+(DATA.react_enabled?'':'off')+'"></span><b>ReAct 试点'+(DATA.react_enabled?'已启用':'已关闭')+'</b><span>仅复杂多意图 / 多约束的找店、找餐厅进入；最多 '+esc(DATA.react_max_tools)+' 次工具调用，失败自动回退</span><span class="spacer"></span><span>环境开关 <code>WX_REACT_ENABLED=1</code></span>';
   }
   function toolCard(t){
     const kind=t.kind||'pipeline';
@@ -169,7 +189,7 @@
       const ts=tools.filter(t=>t.stage===st.key);
       h+='<div class="stage '+(st.highlight?'hl':'')+'">';
       h+='<div class="rail"><span class="no">'+String(st.order).padStart(2,'0')+'</span><div><div class="short">'+esc(st.short||'')+'</div><h3>'+esc(st.title)+'</h3><p>'+esc(st.desc)+'</p></div></div>';
-      h+='<div class="stagebody"><div class="cards">'+ts.map(toolCard).join('')+'</div>'+(st.key==='understand'?renderIntents():'')+'</div></div>';
+      h+='<div class="stagebody"><div class="cards">'+ts.map(toolCard).join('')+'</div>'+(st.key==='understand'?'<details class="libwrap"><summary>意图路由库 · 点击展开</summary>'+renderIntents()+'</details>':'')+'</div></div>';
       if(idx<stages.length-1)h+='<div class="arrow">↓</div>';
     });
     $('flow').innerHTML=h;

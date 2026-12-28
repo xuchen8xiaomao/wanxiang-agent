@@ -470,6 +470,12 @@ def docs_content(name: str):
     return FileResponse(path, media_type="text/markdown; charset=utf-8")
 
 
+@app.get("/integrations")
+def integrations_page():
+    """系统对接配置：导航 / 会员 / 停车 / 缴费 的虚拟化接入看板。"""
+    return FileResponse(WEB_DIR / "integrations.html")
+
+
 @app.get("/console")
 def console_page():
     """管理后台外壳：左侧导航 + 右侧各知识库面板。"""
@@ -566,13 +572,27 @@ async def chat(body: ChatIn):
         if done_info and done_info.get("message_id") is not None:
             try:
                 saved = store.latest_assistant_message(conversation_id) or {}
+                # 质检带上当前轮之前最近 1-2 轮对话：只看最后一句容易把“承接上文的追问”误判为切题。
+                history_text = ""
+                try:
+                    _hist = store.load_history(conversation_id, days=30, limit=8) or []
+                    if _hist and _hist[-1].get("role") == "assistant":
+                        _hist = _hist[:-1]          # 本轮助手回复
+                    if _hist and _hist[-1].get("role") == "user":
+                        _hist = _hist[:-1]          # 本轮用户提问
+                    _prev = _hist[-4:]              # 最近 2 轮（user+assistant）
+                    history_text = "\n".join(
+                        ("用户" if m.get("role") == "user" else "助手") + "：" + str(m.get("content") or "")[:260]
+                        for m in _prev if m.get("content"))
+                except Exception:
+                    history_text = ""
                 reply_review.schedule_review(
                     llm, conversation_id=conversation_id,
                     message_id=int(done_info["message_id"]),
                     question=body.message, answer=saved.get("content") or "",
                     route=str(done_info.get("route") or ""),
                     intent_code=str(done_info.get("intent") or ""),
-                    cards=card_names)
+                    cards=card_names, history=history_text)
             except Exception:
                 pass
         yield _sse("end", {})

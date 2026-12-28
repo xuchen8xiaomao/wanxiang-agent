@@ -75,8 +75,8 @@ def handle_fee(req: DomainRequest, say, action) -> DomainResult:
         return DomainResult(
             status="no_result",
             reply=say("need_plate",
-                      "查询停车费需要先绑定车牌。请点击下方按钮输入车牌号，"
-                      "或登录会员账号自动带出已绑定车牌。"),
+                      "查停车费需要先确认一下您的车牌。点下方按钮输入车牌号，"
+                      "或者登录会员账号，我就能直接帮您带出来。"),
             actions=[action("bind_plate", "绑定车牌", req.intent)],
             trace=["停车域：缺车牌 → 引导绑定/登录"],
         )
@@ -100,12 +100,12 @@ def handle_fee(req: DomainRequest, say, action) -> DomainResult:
 
     if fee["discount"]:
         reply = (f"您的车辆（{shown_plate}）已停放 {hours} 小时 {mins} 分，"
-                 f"原价 {fee['raw_fee']:.2f} 元，{level}减免 {fee['discount']:.2f} 元，"
+                 f"原价 {fee['raw_fee']:.2f} 元，{level}帮您减免了 {fee['discount']:.2f} 元，"
                  f"应付 {fee['payable']:.2f} 元。")
     else:
         reply = (f"您的车辆（{shown_plate}）已停放 {hours} 小时 {mins} 分，"
                  f"应付 {fee['payable']:.2f} 元。")
-    reply += "\n回复「缴费」或点下方按钮即可在线支付。"
+    reply += "\n需要现在缴吗？回复「缴费」或点下方按钮，我帮您在线支付。"
 
     return DomainResult(
         status="ok",
@@ -123,8 +123,8 @@ def handle_rule(req: DomainRequest, fused: list, fill) -> DomainResult:
     if not snippets:
         return DomainResult(
             status="no_result",
-            reply=fill("抱歉，停车规则这块我没查到。您可以拨打停车场专线 "
-                       "{{parking_phone}} 咨询。"),
+            reply=fill("停车规则这块我暂时没查到，不好意思。您可以拨打停车场专线 "
+                       "{{parking_phone}} 问问。"),
             trace=["停车域：规则类未检索到 FAQ"],
         )
     return DomainResult(

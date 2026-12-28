@@ -10,6 +10,8 @@
 
 from __future__ import annotations
 
+import re
+
 from app.core.nlu import (
     KIND_HINT,
     expand_terms,
@@ -58,7 +60,11 @@ def build_terms(message: str, intent: str, slots: dict) -> list[str]:
     cat = _effective_category(intent, slots)
     if cat:
         terms = list(dict.fromkeys(terms + [cat]))
-    return terms
+    # 交通/到店类问法没有固定的领域词可锚定（「怎么去商场最方面」不含地铁/入口字面），
+    # 主动补出入口/地铁/公交/停车场等锚点，召回以 facility/faq 录入的到店信息。
+    if intent == "mall_info" and re.search(r"怎么去|怎么来|怎么走|到商场|去商场|来商场|交通|怎么方便|最方便|最方面|路线", message or ""):
+        terms = list(dict.fromkeys(terms + ["地铁", "公交", "入口", "出入口", "西门", "东门", "南门", "北门", "停车场"]))
+    return terms[:24]
 
 
 def search(ctx, message, intent, route, slots, vec, limit):

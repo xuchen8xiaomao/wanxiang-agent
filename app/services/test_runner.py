@@ -49,7 +49,7 @@ def ensure_cases() -> list[dict]:
                          json.dumps(seed.get("must_not_include") or [], ensure_ascii=False), seed["suite"], seed["case_code"],
                          json.dumps(seed.get("meta") or {}, ensure_ascii=False)])
                 cur.execute("INSERT INTO test_seed_state(suite,seed_count) VALUES (%s,%s) ON CONFLICT (suite) DO UPDATE SET seeded_at=now(),seed_count=EXCLUDED.seed_count", [_suite, len(_seeds)])
-            cur.execute("SELECT id,category,question,expected,must_include,must_not_include,enabled,suite,case_code,expected_primary,expected_intents,is_compound,note,meta FROM test_case WHERE project_code=%s ORDER BY id", [settings.project_code])
+            cur.execute("SELECT id,category,question,expected,must_include,must_not_include,enabled,suite,case_code,expected_primary,expected_intents,is_compound,note,meta FROM test_case WHERE project_code=%s AND suite <> 'multi_turn_v1' ORDER BY id", [settings.project_code])
             cols = [d.name for d in cur.description]
             return [dict(zip(cols, r)) for r in cur.fetchall()]
 
@@ -427,14 +427,15 @@ def _save_standard_result(run_id: int, result: dict) -> None:
         with _db() as conn:
             with conn.cursor() as cur:
                 cur.execute(
-                    """INSERT INTO test_case_result(run_id,case_no,question,category,expected,answer,cards,route,intent_code,passed,score,checks,latency_ms,ttft_ms,llm_calls,input_tokens,output_tokens,react_used,error,predicted_primary,predicted_intents,case_code,route_trace,attribution)
-                       VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
+                    """INSERT INTO test_case_result(run_id,case_no,question,category,expected,answer,cards,route,intent_code,passed,score,checks,latency_ms,ttft_ms,llm_calls,input_tokens,output_tokens,react_used,error,predicted_primary,predicted_intents,case_code,route_trace,attribution,eval_detail)
+                       VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s::jsonb)""",
                     [run_id, result["case_no"], result["question"], result["category"], result["expected"], result["answer"],
                      Jsonb(result.get("cards") or []), result["route"], result["intent_code"], result["passed"], result["score"],
                      Jsonb(result["checks"]), result["latency_ms"], result.get("ttft_ms"), result["llm_calls"], result["input_tokens"], result["output_tokens"],
                      result["react_used"], result["error"], result.get("predicted_primary") or result["intent_code"],
                      Jsonb(result.get("predicted_intents") or []), result.get("case_code") or "",
-                     Jsonb(result.get("route_trace") or []), result.get("attribution") or _infer_attribution(result)])
+                     Jsonb(result.get("route_trace") or []), result.get("attribution") or _infer_attribution(result),
+                     Jsonb(result.get("eval_detail") or {})])
     except Exception:
         pass
 
@@ -505,8 +506,318 @@ async def _run_single_e2e_case(ctx, llm, case: dict, run_id: int, case_no: int) 
     result["attribution"] = _infer_attribution(result); _save_standard_result(run_id, result); return result
 
 
+async def _run_multi_turn_v2_case(ctx, llm, case: dict, run_id: int, case_no: int) -> dict:
+    """mt-eval/2：同一会话逐轮真实 respond；setup/target/control + 规则/二元 Judge + 四维明细。
+
+    严格通过 = 所有已执行轮的 gate/veto 检查全部通过。判分子句：
+    - rule 确定性判数值/事实/结构化事件；judge 只判实例级语义命题。
+    - setup 硬门槛失败 → 后续 blocked（不重复算错）；Judge/流水线异常 → error（不算 Agent 答错）。
+    - info 检查只展示，永不改变通过。
+    """
+    from app.services import multi_turn_eval as mt
+
+    meta = mt.normalize_meta(case.get("meta"))
+    turns = meta.get("turns") or []
+    fixture = meta.get("fixture") or {}
+    member_id = fixture.get("member_id") or None
+    conv = str(uuid.uuid4())
+    try:
+        conv = ctx.store.create_conversation(member_id)
+    except Exception:
+        conv = str(uuid.uuid4())
+    t0 = time.perf_counter()
+    ttft_ms = None
+    check_flat: list[dict] = []
+    turn_results: list[dict] = []
+    route_trace: list[dict] = []
+    cards_all: list[str] = []
+    pipeline_calls = pipeline_in = pipeline_out = 0
+    judge_calls = judge_in = judge_out = 0
+    judge_models: list[str] = []
+    judge_errors: list[str] = []
+    eval_errors_msg: list[str] = []
+    pipeline_error = ""
+    react_any = False
+    last_done: dict = {}
+    blocked_by = ""
+    hard_fail = False
+
+    for ti, turn in enumerate(turns, 1):
+        role = str(turn.get("role") or "target")
+        exp = turn.get("expect") or {}
+        behavior = str(exp.get("behavior") or "answer")
+        u = str(turn.get("user") or "")
+        if blocked_by:
+            turn_results.append({
+                "turn": ti, "role": role, "role_label": mt.ROLE_LABELS.get(role, role), "user": u,
+                "behavior": behavior, "status": "blocked", "answer": "", "cards": [], "actions": [], "forms": [],
+                "checks": [], "latency_ms": 0, "llm_calls": 0, "input_tokens": 0, "output_tokens": 0,
+                "note": f"未执行：前置检查 {blocked_by} 未通过",
+            })
+            continue
+        try:
+            state_before = ctx.store.get_state(conv) or {}
+        except Exception:
+            state_before = {}
+        turn_t0 = time.perf_counter()
+        text = ""
+        cards: list[str] = []
+        actions: list[str] = []
+        forms: list[dict] = []
+        done: dict = {}
+        terr = ""
+        try:
+            async for ev in respond(ctx, u, conv, llm):
+                kind, data = ev.get("event"), ev.get("data") or {}
+                if kind == "delta":
+                    if ttft_ms is None:
+                        ttft_ms = round((time.perf_counter() - t0) * 1000, 1)
+                    text += str(data.get("text") or "")
+                elif kind == "trace":
+                    route_trace.append({"turn": ti, "step": str(data.get("step") or ""),
+                                        "note": str(data.get("note") or "")[:260], "ms": data.get("ms")})
+                elif kind == "cards":
+                    for c in data.get("cards") or []:
+                        nm = mt._card_name(c)
+                        if nm and nm not in cards:
+                            cards.append(nm)
+                elif kind == "action":
+                    lab = str(data.get("label") or data.get("text") or "")
+                    if lab and lab not in actions:
+                        actions.append(lab)
+                elif kind == "form":
+                    if isinstance(data, dict):
+                        forms.append(data)
+                elif kind == "done":
+                    done = data if isinstance(data, dict) else {}
+                elif kind == "error":
+                    terr = str(data.get("message") or "error")
+        except Exception as exc:  # noqa: BLE001
+            terr = f"{type(exc).__name__}: {exc}"
+
+        try:
+            state_after = ctx.store.get_state(conv) or {}
+        except Exception:
+            state_after = {}
+        answer = text.strip()
+        pkg = {"answer": answer, "cards": cards, "actions": actions, "forms": forms}
+        usage = (done or {}).get("llm") or {}
+        pipeline_calls += int(usage.get("calls") or 0)
+        pipeline_in += int(usage.get("input_tokens") or 0)
+        pipeline_out += int(usage.get("output_tokens") or 0)
+        react_any = react_any or bool((done or {}).get("react"))
+        if done:
+            last_done = done
+        cards_all += [c for c in cards if c not in cards_all]
+        turn_ms = round((time.perf_counter() - turn_t0) * 1000, 1)
+        # 效率成本遥测：只用真实回复流水线（respond 开始到 done），不含后续评测 Judge 的时间/调用/token
+        pkg["telemetry"] = {"latency_ms": turn_ms, "llm_calls": int(usage.get("calls") or 0),
+                            "tokens": int(usage.get("input_tokens") or 0) + int(usage.get("output_tokens") or 0)}
+        turn_checks: list[dict] = []
+        turn_status = "pass"
+        turn_eval_errors: list[str] = []
+        if terr:
+            pipeline_error += f"第{ti}轮 {terr}; "
+            turn_status = "error"
+        else:
+            authored = list(exp.get("checks") or [])
+            for chk in [*mt.auto_checks(), *mt.efficiency_checks(meta), *authored]:
+                cid = str(chk.get("id") or "")
+                dim = str(chk.get("dim") or "")
+                sev = str(chk.get("severity") or "gate")
+                scorer = str(chk.get("scorer") or "rule")
+                label = str(chk.get("label") or chk.get("question") or chk.get("rule") or cid)
+                base = {"id": cid, "dim": dim, "dim_label": mt.DIMENSIONS.get(dim, dim), "scorer": scorer,
+                        "severity": sev, "label": label}
+                if scorer == "rule":
+                    try:
+                        ok, detail = mt.evaluate_rule(str(chk.get("rule") or ""), chk.get("args") or {}, pkg, state_after)
+                        status = "pass" if ok else "fail"
+                    except Exception as exc:  # noqa: BLE001
+                        ok, status, detail = False, "error", f"规则执行异常：{type(exc).__name__}: {exc}"
+                    cr = {**base, "status": status, "ok": ok, "detail": detail}
+                    if dim == "efficiency" and chk.get("rule") == "latency_within_budget":
+                        # 时延分档是确定性规则结果：纯遥测，不调用 LLM。仅额外附加结构化档位，Y/N 口径不变。
+                        args = chk.get("args") or {}
+                        grade = mt.latency_grade((pkg.get("telemetry") or {}).get("latency_ms"), {
+                            "latency_ms": args.get("max_ms") or mt.EFFICIENCY_DEFAULTS["latency_ms"],
+                            "latency_good_ms": args.get("good_ms") or mt.EFFICIENCY_DEFAULTS["latency_good_ms"],
+                        })
+                        cr.update({"latency_grade": grade["grade"], "latency_grade_label": grade["label"],
+                                   "latency_ms": grade["latency_ms"], "latency_good_ms": grade["good_ms"],
+                                   "latency_max_ms": grade["max_ms"]})
+                else:
+                    jr = await mt.judge_check(llm, chk, u, pkg, meta.get("evidence") or [])
+                    jusage = jr.get("usage") or {}
+                    judge_calls += int(jusage.get("calls") or 0)
+                    judge_in += int(jusage.get("input_tokens") or 0)
+                    judge_out += int(jusage.get("output_tokens") or 0)
+                    for mname in jusage.get("models") or []:
+                        if mname and mname not in judge_models:
+                            judge_models.append(mname)
+                    status = str(jr.get("status") or "error")
+                    detail = str(jr.get("reason") or "")
+                    if status == "error":
+                        judge_errors.append(f"t{ti}.{cid}: {detail}")
+                    if jr.get("evidence"):
+                        detail += ("｜判据引文：" if detail else "判据引文：") + str(jr.get("evidence"))
+                    cr = {**base, "status": status, "ok": status == "pass", "detail": detail,
+                          "verdict": jr.get("verdict"), "evidence": jr.get("evidence") or "",
+                          "reason": jr.get("reason") or "", "attempts": jr.get("attempts")}
+                if status == "error" and sev in ("gate", "veto"):
+                    turn_eval_errors.append(f"t{ti}.{cid}: {detail}")
+                    eval_errors_msg.append(f"t{ti}.{cid}: {detail}")
+                if status == "fail" and sev in ("gate", "veto"):
+                    hard_fail = True
+                if sev == "info":
+                    cr["severity"] = "info"
+                turn_checks.append(cr)
+                check_flat.append({
+                    "name": f"第{ti}轮 · [{cr['dim_label']}] {label}", "ok": cr["ok"], "detail": detail,
+                    "turn": ti, "check_id": cid, "dim": dim, "dim_label": cr["dim_label"],
+                    "scorer": scorer, "severity": sev, "status": status,
+                    **({"latency_grade": cr["latency_grade"], "latency_grade_label": cr["latency_grade_label"],
+                        "latency_ms": cr["latency_ms"], "latency_good_ms": cr["latency_good_ms"],
+                        "latency_max_ms": cr["latency_max_ms"]} if "latency_grade" in cr else {}),
+                })
+            if any(c.get("status") == "fail" and c.get("severity") in ("gate", "veto") for c in turn_checks):
+                turn_status = "fail"
+            elif turn_eval_errors:
+                turn_status = "error"
+            else:
+                turn_status = "pass"
+            # setup 是后续轮的前提：硬检查失败则阻断后续，避免把级联错误算成多项能力失败
+            if role == "setup" and turn_status == "fail":
+                failed = next((c for c in turn_checks if c.get("status") == "fail" and c.get("severity") in ("gate", "veto")), None)
+                blocked_by = str(failed.get("id") if failed else "setup")
+        turn_results.append({
+            "turn": ti, "role": role, "role_label": mt.ROLE_LABELS.get(role, role), "user": u,
+            "behavior": behavior, "status": turn_status, "answer": answer,
+            "cards": cards, "actions": actions, "forms": forms, "checks": turn_checks,
+            "latency_ms": turn_ms, "llm_calls": int(usage.get("calls") or 0),
+            "input_tokens": int(usage.get("input_tokens") or 0), "output_tokens": int(usage.get("output_tokens") or 0),
+            "state_before": mt._safe_state(state_before), "state_after": mt._safe_state(state_after),
+        })
+        if terr:
+            break
+
+    # -------- 整段状态与归因 --------
+    executed_checks = [c for t in turn_results for c in t.get("checks") or []]
+    first_failure = None
+    for t in turn_results:
+        for c in t.get("checks") or []:
+            if c.get("status") in ("fail", "error") and c.get("severity") in ("gate", "veto"):
+                first_failure = {"turn": t["turn"], "check_id": c["id"], "dim": c["dim"], "dim_label": c["dim_label"],
+                                 "severity": c["severity"], "label": c["label"], "detail": c.get("detail") or ""}
+                break
+        if first_failure:
+            break
+    # setup 硬门槛失败导致的后续未执行是 blocked（根因仍在 first_failure）；若别的已执行探针也失败才算 fail。
+    non_setup_fail = any(t.get("status") == "fail" and t.get("role") != "setup" for t in turn_results)
+    if pipeline_error:
+        status = "error"
+    elif blocked_by and not non_setup_fail:
+        status = "blocked"
+    elif hard_fail:
+        status = "fail"
+    elif eval_errors_msg:
+        status = "error"
+    else:
+        status = "pass"
+    passed = bool(turns and status == "pass")
+    dims: dict[str, dict] = {k: {"passed": 0, "total": 0} for k in ("task", "content", "format", "compliance", "efficiency")}
+    veto_failed = 0
+    for c in executed_checks:
+        # efficiency 是 info 软诊断，但在结果中保留三项 Y/N 达标数；其它 info 不进四维硬指标
+        if c.get("severity") == "info" and c.get("dim") != "efficiency":
+            continue
+        d = c.get("dim")
+        if d in dims:
+            dims[d]["total"] += 1
+            if c.get("status") == "pass":
+                dims[d]["passed"] += 1
+        if c.get("severity") == "veto" and c.get("status") == "fail":
+            veto_failed += 1
+    for v in dims.values():
+        v["rate"] = round(100.0 * v["passed"] / v["total"], 1) if v["total"] else 0.0
+    # 响应时延分档只读规则遥测结果，供面板显示「良好/合格/未达标」分布；统计范围与效率成本一致（不含 Judge）。
+    dims["efficiency"]["latency_grades"] = mt.latency_grade_counts(executed_checks)
+    target_turns = [t for t in turn_results if t.get("role") == "target" and t.get("status") != "blocked"]
+    eval_detail = {
+        "schema": mt.SCHEMA, "status": status, "passed": passed,
+        "case_code": case.get("case_code") or "", "version": meta.get("version", 1),
+        "capability": meta.get("capability") or "", "capability_label": mt.CAPABILITY_LABELS.get(str(meta.get("capability") or ""), ""),
+        "title": meta.get("title") or "", "goal": meta.get("goal") or "", "source": meta.get("source") or "",
+        "tags": list(meta.get("tags") or []), "fixture": {"member_id": member_id},
+        "dimensions": dims, "veto_failed": veto_failed, "first_failure": first_failure,
+        "efficiency_budget": mt.efficiency_budget(meta),
+        "blocked_by": blocked_by, "errors": list(dict.fromkeys(eval_errors_msg + ([pipeline_error] if pipeline_error else []))),
+        "judge": {"calls": judge_calls, "input_tokens": judge_in, "output_tokens": judge_out,
+                  "models": judge_models, "errors": len(judge_errors)},
+        "pipeline": {"calls": pipeline_calls, "input_tokens": pipeline_in, "output_tokens": pipeline_out},
+        "target_turns": {"total": len(target_turns), "passed": sum(1 for t in target_turns if t.get("status") == "pass")},
+        "turns": turn_results,
+    }
+    err_text = ""
+    if status == "error":
+        err_text = "; ".join([x for x in (eval_errors_msg + ([pipeline_error] if pipeline_error else [])) if x])[:1000] or "evaluation_error"
+    elif status == "blocked":
+        err_text = f"前置铺垫未通过：{blocked_by}"
+
+    # 兼容旧表/旧面板的对话转录与扁平 checks
+    transcript = []
+    for tr in turn_results:
+        if tr.get("status") == "blocked":
+            transcript.append(f"【第{tr['turn']}轮 · 用户】{tr['user']}\n【第{tr['turn']}轮 · 助手】（未执行：前置检查 {blocked_by} 未通过）")
+            continue
+        extra = ""
+        if tr.get("cards"):
+            extra += "\n[卡片] " + "、".join(tr["cards"])
+        if tr.get("actions"):
+            extra += "\n[按钮] " + "、".join(tr["actions"])
+        if tr.get("forms"):
+            extra += "\n[表单] " + "；".join("字段：" + "、".join(mt._form_labels(f)) for f in tr["forms"])
+        ck = "；".join(("[✓]" if c.get("ok") else ("[!]" if c.get("status") == "error" else "[✗]")) + f"[{c.get('dim_label')}] {c.get('label')}" for c in tr.get("checks") or [])
+        transcript.append(f"【第{tr['turn']}轮 · 用户】{tr['user']}\n【第{tr['turn']}轮 · 助手】{tr.get('answer') or '（空）'}" + extra + (f"\n[检查] {ck}" if ck else ""))
+    if status == "pass":
+        attribution = "通过（无需归因）"
+    elif status == "error":
+        attribution = "评测/执行异常，不计为 Agent 能力失败：" + (err_text[:100] or "unknown")
+    elif first_failure:
+        attribution = f"多轮能力[{eval_detail['capability_label'] or '未分类'}]：第{first_failure['turn']}轮 [{first_failure['dim_label']}] {first_failure['label']} 未通过"
+        if first_failure.get("detail"):
+            attribution += " — " + str(first_failure["detail"])[:120]
+    else:
+        attribution = "尚未定位失败检查，请查看逐轮明细"
+    last_usage = (last_done or {}).get("llm") or {}
+    result = {
+        "case_no": case_no, "case_code": case.get("case_code") or "", "question": case["question"],
+        "category": case.get("category") or meta.get("title") or "", "expected": case.get("expected") or meta.get("goal") or "",
+        "answer": "\n\n".join(transcript) or "（无对话）", "cards": cards_all,
+        "route": str((last_done or {}).get("route") or ""), "intent_code": str((last_done or {}).get("intent") or ""),
+        "passed": passed, "score": 100 if passed else 0, "checks": check_flat,
+        "latency_ms": round((time.perf_counter() - t0) * 1000, 1), "ttft_ms": ttft_ms,
+        "llm_calls": pipeline_calls + judge_calls, "input_tokens": pipeline_in + judge_in,
+        "output_tokens": pipeline_out + judge_out, "react_used": react_any, "error": err_text,
+        "predicted_primary": str((last_done or {}).get("intent") or ""),
+        "predicted_intents": [str((last_done or {}).get("intent") or "")] if (last_done or {}).get("intent") else [],
+        "route_trace": route_trace, "attribution": attribution,
+        "eval_detail": eval_detail,
+    }
+    _save_standard_result(run_id, result)
+    return result
+
+
 async def _run_multi_turn_case(ctx, llm, case: dict, run_id: int, case_no: int) -> dict:
-    """多轮对话：整段用例共享 conversation_id，逐轮真实 respond，逐轮规则断言；全通过整段成功。"""
+    """多轮路由：mt-eval/2 走新判定器；旧手写 meta.turns 无 schema 时兼容旧逻辑。"""
+    from app.services import multi_turn_eval as mt
+    if mt.is_v2(case.get("meta")):
+        return await _run_multi_turn_v2_case(ctx, llm, case, run_id, case_no)
+    return await _run_multi_turn_legacy_case(ctx, llm, case, run_id, case_no)
+
+
+async def _run_multi_turn_legacy_case(ctx, llm, case: dict, run_id: int, case_no: int) -> dict:
+    """旧版多轮（meta.turns 未带 schema；已归档，不再播种）：仅保留兼容手工旧数据。"""
     meta = _meta_of(case); turns = meta.get("turns") or []; conv = str(uuid.uuid4()); t0 = time.perf_counter(); ttft_ms = None
     try: conv = ctx.store.create_conversation(None)
     except Exception: pass
@@ -622,6 +933,108 @@ def _run_component_case(ctx, case: dict, run_id: int, case_no: int) -> dict:
     result["attribution"] = _infer_attribution(result); _save_standard_result(run_id, result); return result
 
 
+async def _run_badcase_case(ctx, llm, case: dict, run_id: int, case_no: int) -> dict:
+    """Badcase 回归：按原对话上下文逐轮重放（新会话），再用独立 Judge 判断原问题是否已修复。"""
+    from app.services import reply_review
+    meta = _meta_of(case); turns = meta.get("turns") or []
+    if not turns:
+        turns = [{"user": str(case.get("question") or "")}]
+    conv = str(uuid.uuid4()); t0 = time.perf_counter(); ttft_ms = None
+    try:
+        conv = ctx.store.create_conversation(None)
+    except Exception:
+        pass
+    transcript: list[str] = []; cards_all: list[str] = []; route_trace: list[dict] = []
+    calls = tin = tout = 0; react_any = False; last_done: dict = {}; err = ""; last_answer = ""
+    for ti, turn in enumerate(turns, 1):
+        u = str(turn.get("user") or ""); text = ""; cards = []; actions = []; done = {}; terr = ""
+        try:
+            async for e in respond(ctx, u, conv, llm):
+                kind, data = e.get("event"), e.get("data") or {}
+                if kind == "delta":
+                    if ttft_ms is None:
+                        ttft_ms = round((time.perf_counter() - t0) * 1000, 1)
+                    text += data.get("text") or ""
+                elif kind == "trace":
+                    route_trace.append({"turn": ti, "step": str(data.get("step") or ""),
+                                        "note": str(data.get("note") or "")[:260], "ms": data.get("ms")})
+                elif kind == "cards":
+                    for c in data.get("cards") or []:
+                        nm = c.get("name") if isinstance(c, dict) else str(c)
+                        if nm and nm not in cards:
+                            cards.append(nm)
+                elif kind == "action":
+                    lab = data.get("label") or data.get("text") or ""
+                    if lab and lab not in actions:
+                        actions.append(str(lab))
+                elif kind == "form":
+                    actions.append("表单：" + str(data.get("title") or data.get("label") or "表单"))
+                elif kind == "done":
+                    done = data
+                elif kind == "error":
+                    terr = str(data.get("message") or "error")
+        except Exception as exc:
+            terr = f"{type(exc).__name__}: {exc}"
+        answer = text.strip(); last_answer = answer
+        usage = done.get("llm") or {}
+        calls += int(usage.get("calls") or 0); tin += int(usage.get("input_tokens") or 0); tout += int(usage.get("output_tokens") or 0)
+        react_any = react_any or bool(done.get("react")); last_done = done
+        cards_all += [c for c in cards if c not in cards_all]
+        if terr:
+            err += f"第{ti}轮 {terr}; "
+        transcript.append(
+            f"【第{ti}轮 · 用户】{u}\n【第{ti}轮 · 助手】{answer or '（空）'}"
+            + (("\n[卡片] " + "、".join(cards)) if cards else "")
+            + (("\n[按钮] " + "、".join(actions)) if actions else "")
+        )
+    q_for_judge = (f"【Badcase 回归 · 原对话共 {len(turns)} 轮】用户依次说：\n"
+                   + "\n".join(f"{i}. {turn.get('user')}" for i, turn in enumerate(turns, 1)))
+    transcript_answer = "\n\n".join(transcript)
+    rubric = str(meta.get("rubric") or case.get("expected") or "")
+    judged = {}; jc = ji = jo = 0
+    for _ in range(3):
+        judged = await reply_review.judge_reply(
+            llm, question=q_for_judge, answer=transcript_answer or "（无回复）",
+            route=str(last_done.get("route") or ""), intent_code=str(last_done.get("intent") or ""),
+            cards=cards_all, rubric=rubric,
+        )
+        ju = judged.get("usage") or {}
+        jc += int(ju.get("calls") or 0); ji += int(ju.get("input_tokens") or 0); jo += int(ju.get("output_tokens") or 0)
+        if judged.get("ok"):
+            break
+    ms = round((time.perf_counter() - t0) * 1000, 1)
+    okj = bool(judged.get("ok"))
+    passed = bool(okj and judged.get("passed") and last_answer and not err)
+    score = int(judged.get("score") or 0) if okj else 0
+    reason = str(judged.get("reason") or (judged.get("error") or err) or "")
+    checks = [{"name": "任务成功 · Badcase 原问题已修复", "ok": passed, "detail": reason},
+              {"name": "最终回复非空", "ok": bool(last_answer), "detail": last_answer[:100] if last_answer else "无最终文案"}]
+    if okj:
+        checks += [{"name": "问题：" + str(it), "ok": False, "detail": "Judge 指出的不足"} for it in (judged.get("issues") or [])]
+    else:
+        checks.append({"name": "评审器可用性", "ok": False, "detail": "Judge 调用/解析失败：" + str(judged.get("error") or "")})
+    if err:
+        checks.append({"name": "流水线无异常", "ok": False, "detail": err})
+    pu = (last_done or {}).get("llm") or {}
+    result = {
+        "case_no": case_no, "case_code": case.get("case_code") or "", "question": case["question"],
+        "category": case.get("category") or "", "expected": case.get("expected") or "",
+        "answer": transcript_answer or "（无对话）", "cards": cards_all,
+        "route": str((last_done or {}).get("route") or ""), "intent_code": str((last_done or {}).get("intent") or ""),
+        "passed": passed, "score": score, "checks": checks, "latency_ms": ms, "ttft_ms": ttft_ms,
+        "llm_calls": int(pu.get("calls") or 0) + jc,
+        "input_tokens": int(pu.get("input_tokens") or 0) + ji,
+        "output_tokens": int(pu.get("output_tokens") or 0) + jo,
+        "react_used": react_any, "error": err or ("" if okj else "judge_failed"),
+        "predicted_primary": str((last_done or {}).get("intent") or ""),
+        "predicted_intents": [str((last_done or {}).get("intent") or "")] if (last_done or {}).get("intent") else [],
+        "route_trace": route_trace,
+    }
+    result["attribution"] = _infer_attribution(result)
+    _save_standard_result(run_id, result)
+    return result
+
+
 async def execute_run(ctx, llm, run_id: int, case_ids: list[int] | None = None, use_llm_fallback: bool = False, use_e2e: bool = False) -> None:
     cases = ensure_cases()
     if case_ids:
@@ -649,6 +1062,8 @@ async def execute_run(ctx, llm, run_id: int, case_ids: list[int] | None = None, 
                     results.append(await _run_single_e2e_case(ctx, llm, c, run_id, i))
                 elif suite == "multi_turn":
                     results.append(await _run_multi_turn_case(ctx, llm, c, run_id, i))
+                elif suite == "badcase":
+                    results.append(await _run_badcase_case(ctx, llm, c, run_id, i))
                 elif suite == "component":
                     # 直接调用同步部件时放到工作线程，避免150条组件探针阻塞 FastAPI 事件循环/启动请求
                     results.append(await asyncio.to_thread(_run_component_case, ctx, c, run_id, i))
@@ -657,17 +1072,26 @@ async def execute_run(ctx, llm, run_id: int, case_ids: list[int] | None = None, 
         total = len(results); passed = sum(1 for r in results if r["passed"])
         ttft_vals = [r.get("ttft_ms") for r in results if r.get("ttft_ms") is not None]
         avg_ttft = round(sum(ttft_vals) / len(ttft_vals), 1) if ttft_vals else 0
+        report = {}
+        try:
+            from app.services import multi_turn_eval as mt
+            report = mt.aggregate_details(results)
+            if report:
+                from app.services.test_suites import MULTI_TURN_DATASET
+                report["dataset_version"] = MULTI_TURN_DATASET
+        except Exception:
+            report = {}
         with _db() as conn:
             with conn.cursor() as cur:
                 cur.execute(
-                    """UPDATE test_run SET status='done',total=%s,passed=%s,failed=%s,pass_rate=%s,avg_score=%s,avg_ms=%s,avg_ttft_ms=%s,total_tokens=%s,llm_calls=%s,react_runs=%s,llm_escalated=%s,finished_at=now() WHERE id=%s""",
+                    """UPDATE test_run SET status='done',total=%s,passed=%s,failed=%s,pass_rate=%s,avg_score=%s,avg_ms=%s,avg_ttft_ms=%s,total_tokens=%s,llm_calls=%s,react_runs=%s,llm_escalated=%s,report=%s::jsonb,finished_at=now() WHERE id=%s""",
                     [total, passed, total - passed, round(100.0 * passed / total, 1) if total else 0,
                      round(sum(r["score"] for r in results) / total, 1) if total else 0,
                      round(sum(r["latency_ms"] for r in results) / total, 1) if total else 0,
                      avg_ttft,
                      sum(r["input_tokens"] + r["output_tokens"] for r in results),
                      sum(r["llm_calls"] for r in results), sum(1 for r in results if r["react_used"]),
-                     sum(1 for r in results if r.get("llm_escalated")), run_id])
+                     sum(1 for r in results if r.get("llm_escalated")), json.dumps(report, ensure_ascii=False), run_id])
     except Exception as exc:
         try:
             with _db() as conn:
