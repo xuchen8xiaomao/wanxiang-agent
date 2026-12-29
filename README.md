@@ -66,7 +66,7 @@ DEEPSEEK_MODEL=deepseek-flash
 |---|---|
 | http://127.0.0.1:8000/ | **C 端对话**（含轨迹面板、会员身份切换） |
 | http://127.0.0.1:8000/console | **管理后台**（侧栏 + 各知识库面板） |
-| http://127.0.0.1:8000/ops | **运营看板**：每日调用趋势 / 活跃时段（等高对齐）下方是合并后的增长驾驶舱（访问→提问→有效回答→首访激活→深度行动漏斗、行为转化、商户价值周报可复制/下载/打印 PDF）；旧 `/growth` 自动跳转 `/ops#growth` |
+| http://127.0.0.1:8000/ops | **运营看板**：每日调用趋势 / 活跃时段（等高对齐）下方是增长驾驶舱——新客首访激活漏斗（NVAF）、存量用户复访价值漏斗（RUVF）、首次会话来源、续聊动因、退出会话表、折叠的诊断与商户价值周报；旧 `/growth` 自动跳转 `/ops#growth` |
 | http://127.0.0.1:8000/kb | 知识库总览与内容管理 |
 | http://127.0.0.1:8000/pb | 店铺知识库 |
 | http://127.0.0.1:8000/mall | 商场知识库 |
@@ -187,9 +187,10 @@ run.ps1         一键启动
    - 修复后点「Rerun」/ 测试面板「Badcase 回归」重跑：`test_runner._run_badcase_case` 在新会话按原对话 turns 重放并 Judge 评估。
    - 每轮 trace/flow/state 前后快照存 `turn_trace_log`（按助手消息 id）；旧 Case 无 trace 时归因会明确说明。
 
-10. **增长口径（P0）**
-    - 真实聊天走 `/chat` 自动记录：`session_start / user_message / assistant_reply / card_impression / action_impression / form_impression / feedback_*` 等元数据；前端白名单事件走 `POST /api/growth/event`。不复制正文、不存车牌/表单敏感值；离线评测和测试回放不计入增长报表。
-    - **有效回答**＝实质文本≥8字、非纯问候/闲聊/投诉安抚/兜底/转人工；**首访激活**＝访客第一个会话内先获得有效回答，之后点击卡片/按钮、开始填表、表单提交成功、绑牌成功，或发出第二个有意义的追问；每位访客只记一次。入口 `/growth`，口径详见 `docs/增长驾驶舱.md`。
+10. **增长口径（NVAF / RUVF）**
+    - 真实聊天走 `/chat` 自动记录：`entry_exposure / session_start / revisit / session_end / user_message / assistant_reply / card_impression / action_impression / form_impression / feedback_*` 等元数据；前端白名单事件走 `POST /api/growth/event`。不复制正文、不存车牌/表单敏感值；离线评测和测试回放不计入增长报表。
+    - **有效回答**＝实质文本≥8字、非纯问候/闲聊/投诉安抚/兜底/转人工；**首访激活**＝访客第一个会话内先获得有效回答，之后点击卡片/按钮、开始填表、表单提交成功、绑牌成功，或发出第二个有意义的追问；每位访客只记一次。
+    - **两个嵌套漏斗**：新客首访激活漏斗（入口触达 → 首访进站 → 首问 → 首答有效 → 首访激活）与存量用户复访价值漏斗（期初存量 → 复访回流 → 复访提问 → 复访有效应答 → 复访价值）；首次来源按 `trigger_source` 唯一归类，续聊动因按 `continuation_type` 区分上轮供给/钩子，退出按 30 分钟静默或显式结束回算最后轮话题与口碑。入口在运营看板 `/ops#growth`，口径详见 `docs/增长驾驶舱.md`。
 
 11. **看板信息要克制**
    后台面板以“结论先行、细节折叠”为原则：Badcase 默认折叠摘要行、Prompt 配置默认折叠、测试集用紧凑标签、指标只保留核心项；同一行卡片数量/宽度/圆角/字号保持一致。
@@ -201,7 +202,9 @@ run.ps1         一键启动
 | 变量 | 默认 | 说明 |
 |---|---|---|
 | `WX_MODE` | demo | `prod` 用 PostgreSQL，`demo` 用内存数据 |
-| `WX_LOCAL_ADMIN` | 1 | 本机回环自动管理员；`0` 关闭（非本机一律拒绝） |
+| `WX_LOCAL_ADMIN` | 1 | 本机回环自动管理员；`0` 关闭（生产必须为 0） |
+| `WX_ACCESS_TOKEN` | 空 | 管理后台/运营看板/知识库/测试面板的访问口令（登录后 12 小时会话 Cookie） |
+| `WX_PUBLIC_EXPERIENCE` | 1 | 公网免口令体验：`1` 时未登录访客可直接打开 `/` 使用 C 端智能逛场助手（低权限白名单）；`0` 恢复全站要口令。后台 `/console` 及管理接口不受此开关影响，始终要管理员登录 |
 | `WX_PG_DSN` | — | `postgresql://postgres:dev@127.0.0.1:15432/wanxiang` |
 | `WX_EMBED` | hash | `hash` 假向量（离线）/ `tei` / `local` |
 | `WX_TEI_URL` | http://127.0.0.1:8080 | TEI 地址 |

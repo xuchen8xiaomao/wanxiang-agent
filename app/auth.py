@@ -1,10 +1,13 @@
 # -*- coding: utf-8 -*-
 """系统身份闸门（最外层）。
 
-三层信任模型：
+信任模型：
     1. demo 模式   —— 只读演示，免鉴权（无真实数据、写接口一律拒）。
     2. 本机回环    —— 自动注入「本机管理员」，用于本地开发，无需口令。
-    3. 非本机      —— 用访问口令登录（WX_ACCESS_TOKEN），登录后发会话 Cookie。
+    3. 公网免密体验（WX_PUBLIC_EXPERIENCE 默认开启，设 0 可关闭）—— 未登录访客只拿到
+       低权限「公开体验访客」，仅能访问 C 端体验页和 C 端必需接口（见 PUBLIC_*_PATHS）。
+    4. 非本机管理员 —— 用访问口令登录（WX_ACCESS_TOKEN），登录后发会话 Cookie；后台页面、
+       API 和一切未列入公开白名单的路径仍必须管理员身份，访客永远拿不到管理员权限。
 
 为什么放在最外层：
     身份只在这里判定一次，并且**默认拒绝**。所有页面、静态内容、对话 SSE、
@@ -43,6 +46,47 @@ REMOTE_ADMIN = {
     "local": False,
     "all_permissions": True,
 }
+
+# 公开免密体验访客：只用于 C 端体验，低权限、不可进入任何管理端。
+PUBLIC_GUEST = {
+    "id": "public-guest",
+    "username": "public-guest",
+    "display_name": "公开体验访客",
+    "role": "guest",
+    "local": False,
+    "all_permissions": False,
+    "public": True,
+}
+
+# 未登录访客白名单：必须与 web/index.html（C 端页面）实际调用的接口一一对应。
+# 只放 C 端体验必需接口；任何 admin/ops/kb/badcase/testing/prompt/data/docs 等都不在其中。
+PUBLIC_GET_PATHS = frozenset({
+    "/",                          # C 端对话体验页（公开入口）
+    "/health",                    # 页面右下角连接状态
+    "/api/faq/quicks",            # 首页默认问题
+    "/api/growth/bootstrap",      # 首次/回访欢迎引导
+    "/api/history",               # 恢复自己的会话历史（随机 UUID）
+})
+PUBLIC_POST_PATHS = frozenset({
+    "/chat",                      # 对话 SSE
+    "/api/login",                 # 模拟会员/游客身份切换（演示数据）
+    "/api/session/new",
+    "/api/session/end",
+    "/api/member/bind_plate",     # 对话内绑定车牌（演示实现）
+    "/api/feedback",
+    "/api/service/submit",        # 对话内预约/开票等表单（演示实现）
+    "/api/growth/event",          # 前端白名单行为埋点
+})
+
+
+def is_public_request(method: str, path: str) -> bool:
+    """未登录访客是否可访问该路径（严格方法+路径白名单，不做前缀放行）。"""
+    method = (method or "").upper()
+    if method in ("GET", "HEAD"):
+        return path in PUBLIC_GET_PATHS
+    if method == "POST":
+        return path in PUBLIC_POST_PATHS
+    return False
 
 COOKIE_NAME = "wx_admin_session"
 
@@ -106,7 +150,7 @@ def current_identity(request: Request | None) -> dict | None:
 
 
 async def auth_middleware(request: Request, call_next):
-    """全系统最外层闸门：未认证 → 401/跳登录；已认证 → 所有功能可用。"""
+    """全系统最外层闸门：管理员/本机 → 全部；公开体验访客 → 仅 C 端白名单；其余 → 401/跳登录。"""
     path = request.url.path
 
     # 登录页与登录/登出接口本身必须放行
@@ -114,6 +158,9 @@ async def auth_middleware(request: Request, call_next):
         return await call_next(request)
 
     identity = resolve_identity(request)
+    if not identity and settings.public_experience and is_public_request(request.method, path):
+        # 免密体验身份仅用于 C 端公开页面；后台页面与未在白名单内的 API 仍走下方拒绝分支
+        identity = dict(PUBLIC_GUEST)
     if not identity:
         # 页面跳登录；API/SSE/图片统一 401
         if request.method == "GET" and not path.startswith("/api/"):

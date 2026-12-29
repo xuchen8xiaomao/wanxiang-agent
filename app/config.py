@@ -64,8 +64,14 @@ class Settings:
         self.local_admin = os.getenv("WX_LOCAL_ADMIN", "1").strip().lower() not in (
             "0", "false", "no", "off",
         )
-        # 线上部署访问口令：非本机请求用它登录（空 = 非本机一律拒绝）。
+        # 线上部署访问口令：非本机管理员用它登录（空 = 无法登录后台）。
         self.access_token = os.getenv("WX_ACCESS_TOKEN", "").strip()
+        # 公网免口令体验（默认开启，临时活动/内测可设 WX_PUBLIC_EXPERIENCE=0 关闭）：
+        # 未登录访客只拿到低权限「公开体验访客」身份，仅可打开 C 端体验页和调用 C 端必需接口；
+        # 管理后台、运营看板、知识库、Badcase、测试面板、数据接口等仍必须口令登录。
+        self.public_experience = os.getenv("WX_PUBLIC_EXPERIENCE", "1").strip().lower() not in (
+            "0", "false", "no", "off",
+        )
 
         # 阈值
         # 这两个数取决于 embedding 模型的分数量纲，换模型必须重新标定。

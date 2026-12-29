@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import re
 import time
 import uuid
 from pathlib import Path
@@ -83,6 +84,7 @@ class ChatIn(BaseModel):
     conversation_id: str | None = None
     visitor_id: str = ""
     entry: str = ""
+    trigger_source: str = "free_text"   # preset_scenario / free_text / hook / game_result
 
 
 def _sse(event: str, data: dict) -> str:
@@ -270,6 +272,12 @@ async def login(body: LoginIn):
     # 只有真正切换身份才结束旧会话；同一身份刷新页面不算结束
     if switched:
         try:
+            growth_service.track("session_end", visitor_id=body.visitor_id, conversation_id=old_conv,
+                                 member_id=current, entry=body.entry or "console_embed",
+                                 metadata={"reason": "identity_switch"})
+        except Exception:
+            pass
+        try:
             finalized = await profile_kb.finalize_conversation(
                 ctx, old_conv, llm, trigger="switch_identity")
         except Exception as exc:
@@ -289,7 +297,12 @@ async def login(body: LoginIn):
         conv_id = old_conv
     # 增长埋点：新会话/切换身份只记一次 session_start；同身份恢复旧会话保持幂等
     try:
-        growth_service.ensure_session(body.visitor_id, conv_id, target, body.entry or "console_embed")
+        if reset_now:
+            growth_service.ensure_session(body.visitor_id, conv_id, target, body.entry or "console_embed")
+        else:
+            # 同身份重新打开旧会话：距上次活动≥30分钟才算一次复访进入
+            growth_service.mark_return_visit(body.visitor_id, conv_id, target, body.entry or "console_embed")
+            growth_service.ensure_session(body.visitor_id, conv_id, target, body.entry or "console_embed")
     except Exception:
         pass
 
@@ -311,6 +324,16 @@ async def new_session(body: NewSessionIn):
         return JSONResponse({"ok": False, "message": "会员不存在"}, status_code=404)
     finalized = None
     if body.conversation_id:
+        try:
+            old_mid = store.conversation_member(body.conversation_id)
+        except Exception:
+            old_mid = None
+        try:
+            growth_service.track("session_end", visitor_id=body.visitor_id, conversation_id=body.conversation_id,
+                                 member_id=old_mid, entry=body.entry or "console_embed",
+                                 metadata={"reason": "new_session"})
+        except Exception:
+            pass
         try:
             finalized = await profile_kb.finalize_conversation(
                 ctx, body.conversation_id, llm, trigger="new_session")
@@ -338,6 +361,12 @@ async def end_session(body: EndSessionIn):
         old_member_id = store.conversation_member(body.conversation_id)
     except Exception:
         old_member_id = None
+    try:
+        growth_service.track("session_end", visitor_id=body.visitor_id, conversation_id=body.conversation_id,
+                             member_id=old_member_id, entry=body.entry or "console_embed",
+                             metadata={"reason": "explicit_end"})
+    except Exception:
+        pass
     finalized = await profile_kb.finalize_conversation(
         ctx, body.conversation_id, llm, trigger="end_session")
     member = store.get_member(old_member_id) if old_member_id else None
@@ -422,8 +451,8 @@ def bind_plate(body: BindPlateIn):
 
 @app.get("/")
 def index():
-    """根路径直接进入统一管理后台，默认打开「C 端对话」测试面板。"""
-    return FileResponse(WEB_DIR / "console.html")
+    """公网免密体验入口：直接进入 C 端智能逛场助手；管理后台统一在 /console（仍需口令）。"""
+    return FileResponse(WEB_DIR / "index.html")
 
 
 @app.get("/cchat")
@@ -556,6 +585,9 @@ def feedback(body: FeedbackIn):
         elif fb == -1:
             growth_service.track("feedback_down", visitor_id=body.visitor_id, conversation_id=body.conversation_id,
                                  message_id=mid, metadata={"feedback": -1, "badcase": bool(bc)})
+        else:
+            growth_service.track("feedback_clear", visitor_id=body.visitor_id, conversation_id=body.conversation_id,
+                                 message_id=mid, metadata={"feedback": 0})
     except Exception:
         pass
     return {"ok": True, "message_id": mid, "feedback": fb, "badcase": bc}
@@ -611,6 +643,9 @@ async def chat(body: ChatIn):
         answer_chars = 0
         action_count = 0
         form_count = 0
+        assistant_text = ""
+        hook_types: list[str] = []
+        hook_texts: list[str] = []
         started = time.perf_counter()
         visitor = body.visitor_id or ""
         entry = body.entry or "console_embed"
@@ -623,9 +658,18 @@ async def chat(body: ChatIn):
         try:
             growth_service.ensure_session(visitor, conversation_id, member_id, entry)
             meaningful = growth_service.is_meaningful_message(body.message)
+            try:
+                _hist_before = store.load_history(conversation_id, days=30, limit=6) or []
+            except Exception:
+                _hist_before = []
+            _prev_hook = growth_service.last_hook_meta(visitor, conversation_id)
+            cont_type = growth_service.classify_continuation(body.message, _hist_before,
+                                                              body.trigger_source or "free_text", _prev_hook)
             growth_service.track("user_message", visitor_id=visitor, conversation_id=conversation_id,
                                  member_id=member_id, entry=entry,
-                                 metadata={"meaningful": meaningful, "length": len(body.message)})
+                                 metadata={"meaningful": meaningful, "length": len(body.message),
+                                           "trigger_source": body.trigger_source or "free_text",
+                                           "continuation_type": cont_type})
             growth_service.maybe_activate(visitor, conversation_id)
         except Exception:
             pass
@@ -639,7 +683,9 @@ async def chat(body: ChatIn):
                 if kind == "done":
                     done_info = data
                 elif kind == "delta":
-                    answer_chars += len(str((data or {}).get("text") or ""))
+                    _tx = str((data or {}).get("text") or "")
+                    answer_chars += len(_tx)
+                    assistant_text += _tx
                 elif kind == "cards":
                     for pos, c in enumerate(data.get("cards") or [], 1):
                         nm = c.get("name") if isinstance(c, dict) else ""
@@ -652,25 +698,35 @@ async def chat(body: ChatIn):
                                                            "category": c.get("category"), "position": pos})
                 elif kind == "action" and isinstance(data, dict):
                     action_count += 1
+                    hook_types.append("action")
+                    if data.get("label"):
+                        hook_texts.append(str(data.get("label")))
                     growth_service.track("action_impression", visitor_id=visitor, conversation_id=conversation_id,
                                          member_id=member_id, intent_code=str(data.get("type") or ""), entry=entry,
                                          metadata={"label": data.get("label"), "type": data.get("type")})
                 elif kind == "form" and isinstance(data, dict):
                     form_count += 1
+                    hook_types.append("form")
                     growth_service.track("form_impression", visitor_id=visitor, conversation_id=conversation_id,
                                          member_id=member_id, intent_code=str(data.get("intent") or ""), entry=entry,
                                          metadata={"intent": data.get("intent"), "store": data.get("store"),
                                                    "field_count": len(data.get("fields") or [])})
-                elif kind == "rich" and isinstance(data, dict) and data.get("type") == "timeline_node":
-                    st = data.get("store") or {}
-                    nm = st.get("name") or ""
-                    if nm and nm not in card_names:
-                        card_names.append(str(nm))
-                    if isinstance(st, dict):
-                        growth_service.track("card_impression", visitor_id=visitor, conversation_id=conversation_id,
-                                             member_id=member_id, entry=entry,
-                                             metadata={"name": nm, "store_code": st.get("store_code"), "floor": st.get("floor"),
-                                                       "category": st.get("category"), "position": data.get("index")})
+                elif kind == "rich" and isinstance(data, dict):
+                    if data.get("type") == "timeline_node":
+                        st = data.get("store") or {}
+                        nm = st.get("name") or ""
+                        if nm and nm not in card_names:
+                            card_names.append(str(nm))
+                        if isinstance(st, dict):
+                            growth_service.track("card_impression", visitor_id=visitor, conversation_id=conversation_id,
+                                                 member_id=member_id, entry=entry,
+                                                 metadata={"name": nm, "store_code": st.get("store_code"), "floor": st.get("floor"),
+                                                           "category": st.get("category"), "position": data.get("index")})
+                    elif data.get("type") == "followup_chips":
+                        hook_types.append("followup_chips")
+                        for chip in (data.get("chips") or []):
+                            if str(chip).strip():
+                                hook_texts.append(str(chip).strip())
                 yield _sse(kind, data)
         except Exception as exc:  # 兜底：任何异常都不能让前端卡住
             yield _sse("error", {"message": f"{type(exc).__name__}: {exc}"})
@@ -683,6 +739,10 @@ async def chat(body: ChatIn):
                 latency = done_info.get("total_ms")
                 if latency is None:
                     latency = round((time.perf_counter() - started) * 1000, 1)
+                if re.search(r"要不要|需要我|想不想|可以帮您|我可以帮|需要的话|随时告诉我|还可以帮|也可以帮|您看要不要|要我帮|您想|您希望|您更想|可以告诉我", assistant_text):
+                    hook_types.append("text_offer")
+                hook_types = list(dict.fromkeys(hook_types))
+                hook_texts = list(dict.fromkeys([h for h in hook_texts if h]))[:8]
                 growth_service.track(
                     "assistant_reply", visitor_id=visitor, conversation_id=conversation_id, member_id=member_id,
                     message_id=done_info.get("message_id"), intent_code=str(done_info.get("intent") or ""),
@@ -692,6 +752,7 @@ async def chat(body: ChatIn):
                               "tokens": int(usage.get("input_tokens") or 0) + int(usage.get("output_tokens") or 0),
                               "answer_chars": answer_chars, "cards": len(card_names),
                               "action_count": action_count, "form_count": form_count,
+                              "hook_offered": bool(hook_types), "hook_types": hook_types, "hook_texts": hook_texts,
                               "source": str(done_info.get("source") or "")})
                 act = growth_service.maybe_activate(visitor, conversation_id)
                 if act:

@@ -466,10 +466,13 @@
 <script>
 (function () {
   'use strict';
-  // C 端对话已收归管理后台，作为右侧「C 端对话 · 测试面板」运行。
-  // 直接访问 /cchat 时回到统一后台；只有后台内嵌的 ?embed=1 才渲染面板正文。
+  // 两种运行方式：
+  // 1) 公网根路径 / 直接打开 → 独立免密体验（直接渲染 C 端对话，不跳登录/后台）；
+  // 2) 管理后台内嵌 /cchat?embed=1 → 渲染「C 端对话 · 测试面板」。
+  // 其余直接访问 /cchat 等仍回到统一后台（后台本身需要口令）。
   const embedMode = new URLSearchParams(location.search).get('embed') === '1';
-  if (!embedMode || window.top === window.self) { location.replace('/console#/cchat'); return; }
+  const publicEntry = location.pathname === '/' && window.top === window.self;
+  if (!publicEntry && (!embedMode || window.top === window.self)) { location.replace('/console#/cchat'); return; }
   const $ = id => document.getElementById(id);
   const messagesEl = $('messages');
   const traceEl = $('trace');
@@ -507,6 +510,12 @@
   const ENTRY = (function () {
     try { return new URLSearchParams(location.search).get('entry') || 'admin_console'; } catch (e) { return 'admin_console'; }
   })();
+  let exposureLogged = false;
+  function markEntryExposure() {
+    if (exposureLogged) return;
+    exposureLogged = true;
+    trackGrowth('entry_exposure', { entry: ENTRY, is_new: !!(welcomeData && welcomeData.is_new), stage: (welcomeData && welcomeData.stage) || '' });
+  }
   function trackGrowth(eventName, metadata) {
     try {
       fetch('/api/growth/event', {
@@ -1176,6 +1185,7 @@
     const savedConv = localStorage.getItem('wx_conv');
     sendEl.disabled = true;
     await loadGrowthWelcome();
+    markEntryExposure();
     try {
       let d;
       if (savedConv) {
@@ -1300,9 +1310,10 @@
   });
 
   // ------------------------------------------------------------ 发送 / 解析 SSE
-  async function send() {
+  async function send(triggerSource) {
     const text = inputEl.value.trim();
     if (!text || sendEl.disabled) return;
+    const trigger = (typeof triggerSource === 'string' && triggerSource) ? triggerSource : 'free_text';
     inputEl.value = '';
     sendEl.disabled = true;
     const myEpoch = epoch;
@@ -1320,7 +1331,7 @@
       const resp = await fetch('/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: text, conversation_id: myConv, visitor_id: VISITOR_ID, entry: ENTRY }),
+        body: JSON.stringify({ message: text, conversation_id: myConv, visitor_id: VISITOR_ID, entry: ENTRY, trigger_source: trigger }),
         signal: activeAbort.signal
       });
       if (!resp.ok || !resp.body) throw new Error('HTTP ' + resp.status);
@@ -1406,7 +1417,7 @@
     if (source === 'followup_chip') trackGrowth('followup_click', { prompt: String(prompt).slice(0, 80), source: 'followup_chip' });
     else trackGrowth('quick_prompt_click', { prompt: String(prompt).slice(0, 80), source: source || 'quick', stage: (welcomeData && welcomeData.stage) || '' });
     inputEl.value = prompt;
-    send();
+    send(source === 'followup_chip' ? 'hook' : 'preset_scenario');
   }
   // 首页默认问题 = 固定结构化快捷任务 + 「通用问答」知识库里标记“首页默认问题”的 FAQ。
   // FAQ 快捷项直接走规则模板直答（不调用 LLM）；运营在后台通用问答里改 quick/标题后刷新即生效。
@@ -1459,8 +1470,8 @@
     });
   })();
 
-  sendEl.onclick = send;
-  inputEl.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) send(); });
+  sendEl.onclick = () => send('free_text');
+  inputEl.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) send('free_text'); });
 
   fetch('/health').then(r => r.json()).then(d => {
     modeEl.textContent = '服务已连接 · 知识块 ' + d.stats.chunks;
