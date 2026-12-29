@@ -34,7 +34,7 @@ from app.data import misslog, profile_repo
 from app.agent import runtime as react_runtime
 from app.services import faq as faq_service
 from app.services import llm_intent as llm_intent_service
-from app.services import output_planner, visit_guide
+from app.services import output_planner, visit_guide, starter as starter_service
 from app.router import chitchat as router_chitchat
 from app.router import guard as router_guard
 from app.domains.base import find_skill
@@ -144,7 +144,7 @@ def _multi_done_info(plan: dict | None) -> dict | None:
 
 
 
-async def _respond_impl(ctx: TurnContext, message: str, conversation_id: str, llm):
+async def _respond_impl(ctx: TurnContext, message: str, conversation_id: str, llm, starter_id: str | None = None):
     """主流程实现：产出 SSE 事件流（由下方 respond 包装器统一补 LLM 用量标注）。"""
     t0 = time.perf_counter()
     trace: list[dict] = []
@@ -293,6 +293,54 @@ async def _respond_impl(ctx: TurnContext, message: str, conversation_id: str, ll
             ctx.store.save_state(conversation_id, st)
         except Exception:
             pass
+
+    # ---- 首屏 Starter：显式入口 id 才进入；看招牌菜/重排路线只认上轮 Starter 留的上下文标记 ----
+    _starter_sid = starter_id if starter_id in starter_service.STARTER_IDS else starter_service.followup_starter(original, state)
+    if _starter_sid:
+        mark("首屏 Starter", f"id={_starter_sid}")
+        yield _sse("trace", {"step": f"小尚场景应答：{_starter_sid}", "ms": trace[-1]["ms"]})
+        try:
+            _st = await starter_service.build_reply(ctx, _starter_sid, original, member, llm, state=state)
+        except Exception as exc:  # 异常回退旧链路，不能卡住用户
+            _st = None
+            yield _sse("trace", {"step": f"Starter 异常，回退普通问答（{type(exc).__name__}）",
+                                 "ms": round((time.perf_counter() - t0) * 1000, 1)})
+        if _st:
+            _sm = _st.get("llm") or {}
+            if _sm.get("called") or _sm.get("error"):
+                yield _sse("trace", {"step": ("小尚文案：模型润色完成" if _sm.get("called") and _st.get("copy_source") == "llm"
+                                                else "小尚文案：使用确定性模板"),
+                                     "note": (f"template={_st.get('template_version')} · "
+                                              + ("已通过事实/篇幅校验" if _st.get("copy_source") == "llm" else "模型空返回或未通过校验，使用同一事实包兜底")),
+                                     "ms": round((time.perf_counter() - t0) * 1000, 1), "llm": _sm})
+            else:
+                yield _sse("trace", {"step": "小尚文案：确定性模板（未调用大模型）",
+                                     "note": f"template={_st.get('template_version')} · 取数/选店/图片由代码决定",
+                                     "ms": round((time.perf_counter() - t0) * 1000, 1)})
+            _cp = _st["copy"]
+            yield _sse("delta", {"text": _cp["opening"] + "\n" + _cp["pitch"]})
+            for _kind, _data in _st.get("media") or []:
+                yield _sse(_kind, _data)
+            yield _sse("delta", {"text": "\n" + _cp["question"]})
+            _chips = _st.get("chips") or []
+            if _chips:
+                yield _sse("rich", {"type": "followup_chips", "chips": _chips})
+            _done = {"route": _st.get("route") or "B", "intent": _st.get("intent") or f"starter_{_starter_sid}",
+                     "trace": trace, "total_ms": round((time.perf_counter() - t0) * 1000, 1),
+                     "starter": {"id": _starter_sid, "template_version": _st.get("template_version"),
+                                 "copy_source": _st.get("copy_source"), "chosen_offer": _st.get("chosen_offer") or "",
+                                 "context_summary": _st.get("context_summary") or {}}}
+            yield _sse("done", _done)
+            ctx.store.save_turn(conversation_id, original, _st.get("history_text") or _st.get("answer") or "", _done["route"], _done["intent"])
+            touch_state(_st.get("state_intent") or _done["intent"], _st.get("store_names") or [])
+            try:
+                _st_state = ctx.store.get_state(conversation_id) or {}
+                if _starter_sid in starter_service.STARTER_IDS:
+                    _st_state["starter_last"] = _starter_sid
+                ctx.store.save_state(conversation_id, _st_state)
+            except Exception:
+                pass
+            return
 
     # ---- 前置闸门 -------------------------------------------------------
     if re.search(COMPLAINT, message):
@@ -1565,7 +1613,7 @@ async def _respond_impl(ctx: TurnContext, message: str, conversation_id: str, ll
                              "ms": round((time.perf_counter() - t0) * 1000, 1)})
 
 
-async def respond(ctx: Ctx, message: str, conversation_id: str, llm):
+async def respond(ctx: Ctx, message: str, conversation_id: str, llm, starter_id: str | None = None):
     """对外主流程包装器：给每条执行轨迹补 llm 元数据，并汇总到 done。
 
     每个 trace 事件都有 llm:
@@ -1585,7 +1633,7 @@ async def respond(ctx: Ctx, message: str, conversation_id: str, llm):
         _state_before = dict(request_ctx.store.get_state(conversation_id) or {})
     except Exception:
         _state_before = {}
-    async for ev in _respond_impl(request_ctx, message, conversation_id, llm):
+    async for ev in _respond_impl(request_ctx, message, conversation_id, llm, starter_id=starter_id):
         kind = ev.get("event")
         data = ev.get("data")
         if kind == "trace":

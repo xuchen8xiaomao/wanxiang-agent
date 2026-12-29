@@ -182,6 +182,13 @@
   .reply-bubble { width: 100%; min-width: 0; display: flex; flex-direction: column; gap: 12px; background: #172033; border: 1px solid rgba(255,255,255,.045); padding: 13px 17px; border-radius: 4px 15px 15px 15px; box-shadow: 0 6px 24px rgba(0,0,0,.12); }
   .reply-bubble > .txt-block { background: transparent; border: none; padding: 0; border-radius: 0; box-shadow: none; }
   .reply-bubble > .inline-cards { width: 100%; min-width: 0; }
+  .reply-bubble > .actions:empty { display: none; }
+  .reply-bubble > .actions, .reply-bubble > .feedback { width: 100%; }
+  /* 反馈/操作虽先创建占位，但视觉顺序统一排在正文、卡片与追问之后。 */
+  .reply-bubble > .actions { order: 20; }
+  .reply-bubble > .feedback { order: 30; }
+  .reply-bubble > .timeline-wrap, .reply-bubble > .info-block { width: 100%; min-width: 0; box-sizing: border-box; }
+  .reply-bubble > .inline-cards + .txt-block, .reply-bubble > .timeline-wrap + .txt-block, .reply-bubble > .info-block + .txt-block { margin-top: 0; }
   .txt-block { white-space: pre-wrap; word-break: break-word; background: #172033; border: 1px solid rgba(255,255,255,.045); padding: 13px 17px; border-radius: 4px 15px 15px 15px; line-height: 1.9; color: #e9eef8; max-width: 100%; box-shadow: 0 6px 24px rgba(0,0,0,.12); }
   .txt-block.typing::after { content: "▍"; animation: blink 1s steps(1) infinite; color: var(--gold); margin-left: 2px; }
   @keyframes blink { 50% { opacity: 0; } }
@@ -225,6 +232,9 @@
   .store-offer { display: flex; align-items: flex-start; gap: 7px; margin-top: 1px; padding: 6px 9px; border-radius: 8px; background: rgba(240,201,135,.075); border: 1px solid rgba(240,201,135,.14); }
   .offer-label { flex: none; font-size: 10px; font-weight: 650; color: var(--gold); padding-top: 1px; white-space: nowrap; }
   .offer-text { font-size: 12px; color: #f1dcb4; line-height: 1.6; word-break: break-word; }
+  .store-queue { display: flex; align-items: flex-start; gap: 6px; margin-top: 1px; padding: 6px 9px; border-radius: 8px; background: rgba(255,180,84,.08); border: 1px solid rgba(255,180,84,.2); color: #ffd7a1; font-size: 11.5px; line-height: 1.6; }
+  .store-queue .qicon { flex: none; line-height: 1.5; }
+  .store-queue b { font-weight: 650; color: #ffdba8; }
   .store-foot { margin-top: auto; padding-top: 5px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .stay { font-size: 10.5px; color: var(--dim); }
   .navbtn { background: transparent; border: 1px solid rgba(122,167,255,.38); color: #a9c3ff; font-size: 11.5px; border-radius: 999px; padding: 3px 11px; cursor: pointer; white-space: nowrap; transition: background .15s; }
@@ -380,7 +390,20 @@
   .wquick .wqi { flex: none; width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; font-weight: 700; color: #2a1b08; background: linear-gradient(135deg,#f4d397,#dfa555); }
   .wquick b { display: block; font-size: 12.5px; font-weight: 650; }
   .wquick small { display: block; font-size: 10px; color: #91a1bc; margin-top: 1px; }
-  @media (max-width: 760px) { .wquick { grid-template-columns: 1fr; } }
+  /* Starter 首屏停车/到达信息卡：图标化、三行事实、轻量但有画面感 */
+  .starter-info-card { background: linear-gradient(135deg, rgba(76,215,165,.105), rgba(24,33,51,.9) 44%, rgba(23,32,50,.86)); border-color: rgba(76,215,165,.2); }
+  .starter-info-top { display: flex; align-items: center; gap: 11px; margin-bottom: 10px; }
+  .starter-emblem { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 21px; font-weight: 800; color: #10251f; background: linear-gradient(145deg,#a5efd2,#51c5a1); box-shadow: 0 6px 18px rgba(40,160,130,.20); letter-spacing: -.5px; }
+  .starter-info-top .starter-copy { min-width: 0; }
+  .starter-eyebrow { font-size: 10px; color: #8edfc4; letter-spacing: .6px; margin-bottom: 1px; }
+  .starter-info-top h3 { margin: 0; font-size: 14px; font-weight: 680; color: #eff8f3; line-height: 1.5; }
+  .starter-info-top p { margin: 1px 0 0; font-size: 10.5px; color: #8fa8aa; }
+  .starter-info-items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .starter-info-item { display: flex; align-items: flex-start; gap: 8px; padding: 9px 10px; border-radius: 10px; background: rgba(10,18,26,.3); border: 1px solid rgba(255,255,255,.04); }
+  .starter-info-item .sib { flex: none; width: 24px; height: 24px; border-radius: 7px; display: grid; place-items: center; color: #91e5c8; background: rgba(76,215,165,.11); font-size: 11px; font-weight: 700; margin-top: 1px; }
+  .starter-info-item b { display: block; font-size: 11.5px; font-weight: 600; color: #dcefe8; line-height: 1.5; }
+  .starter-info-item span { display: block; font-size: 11px; color: #a8bdbd; line-height: 1.65; margin-top: 1px; }
+  @media (max-width: 760px) { .wquick { grid-template-columns: 1fr; } .starter-info-items { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body class="embedded">
@@ -622,7 +645,7 @@
         box.appendChild(el('b', '', it.label || it.query || '开始'));
         box.appendChild(el('small', '', it.desc || ''));
         b.appendChild(box);
-        b.onclick = () => ask(it.query || it.label, 'welcome_primary');
+        b.onclick = () => ask(it.query || it.label, 'welcome_primary', it.starter_id || '');
         quick.appendChild(b);
       });
       w.appendChild(quick);
@@ -771,6 +794,8 @@
     wrap.appendChild(el('div', 'avatar botav', '时'));
     const body = el('div', 'msgbody');
     const content = el('div', 'rich-content');
+    const bubble = el('div', 'reply-bubble');
+    content.appendChild(bubble);
     const actions = el('div', 'actions');
     const feedback = el('div', 'feedback');
     feedback.style.display = 'none';
@@ -780,16 +805,17 @@
     fbUp.type = 'button'; fbDown.type = 'button';
     fbUp.title = '这条回复有帮助'; fbDown.title = '这条回复没有解决我的问题（自动进入 Badcase）';
     feedback.appendChild(fbUp); feedback.appendChild(fbDown); feedback.appendChild(fbNote);
+    // 一条助手回复只有一个外层气泡：正文、门店卡、时间线、信息卡、操作/表单、追问 chips、反馈都属于同一个消息。
+    bubble.appendChild(actions);
+    bubble.appendChild(feedback);
     body.appendChild(content);
-    body.appendChild(actions);
-    body.appendChild(feedback);
     wrap.appendChild(body);
     messagesEl.appendChild(wrap);
     scrollBottom();
     const bot = { wrap: wrap, body: body, content: content, actions: actions,
                   feedback: feedback, fbUp: fbUp, fbDown: fbDown, fbNote: fbNote,
                   messageId: null, feedbackValue: 0, fbBusy: false, conversationId: conversationId,
-                  textEl: null, textBuf: '', timeline: null, bubbleEl: null };
+                  textEl: null, textBuf: '', timeline: null, bubbleEl: bubble };
     fbUp.addEventListener('click', () => submitFeedback(bot, 1));
     fbDown.addEventListener('click', () => submitFeedback(bot, -1));
     return bot;
@@ -801,9 +827,8 @@
     bot.textBuf = '';
   }
 
-  // 一条普通助手回复共用一个外层气泡：delta 文本和 cards 事件交错到来时，
-  // 只在首次创建 reply-bubble，之后所有段落/卡片组都 append 到同一个气泡里。
-  // 只有富组件（时间线/权益/服务/追问）需要打断气泡、单独成块时才 finalize。
+  // 每条助手回复从头到尾只有一个 reply-bubble。delta、cards、时间线、信息卡、
+  // 追问 chips、操作与表单都挂到这个气泡里；finish 只结束当前文字片段，绝不新建气泡。
   function ensureReplyBubble(bot) {
     if (!bot.bubbleEl) {
       bot.bubbleEl = el('div', 'reply-bubble');
@@ -812,9 +837,8 @@
     return bot.bubbleEl;
   }
 
-  function finishReplyBubble(bot, finalize) {
+  function finishReplyBubble(bot) {
     closeText(bot);
-    if (finalize) bot.bubbleEl = null;
   }
 
   function appendBotText(bot, text) {
@@ -875,6 +899,16 @@
       offer.appendChild(el('span', 'offer-text', s.offer));
       info.appendChild(offer);
     }
+    if (s.queue_tip) {
+      // 卡片内联的高峰提醒：只由后端在“热门正餐 + 到店时间属于用餐高峰”时下发，不制造焦虑或虚构等位数据。
+      const q = el('div', 'store-queue');
+      q.appendChild(el('span', 'qicon', '⏳'));
+      const qt = el('span');
+      qt.appendChild(el('b', '', '用餐提醒：'));
+      qt.appendChild(document.createTextNode(s.queue_tip));
+      q.appendChild(qt);
+      info.appendChild(q);
+    }
     const foot = el('div', 'store-foot');
     foot.appendChild(el('span', 'stay', opts.stay || (s.reason ? s.reason : '')));
     const nav = el('button', 'navbtn', '前往门店 →');
@@ -910,12 +944,12 @@
   function handleRich(bot, obj) {
     if (!obj || !obj.type) return;
     if (obj.type === 'timeline_start') {
-      finishReplyBubble(bot, true);
+      closeText(bot);
       const wrap = el('section', 'timeline-wrap');
       wrap.appendChild(richHead(obj.title || '逛场时间线', obj.subtitle || ''));
       bot.timeline = el('div', 'timeline');
       wrap.appendChild(bot.timeline);
-      bot.content.appendChild(wrap);
+      ensureReplyBubble(bot).appendChild(wrap);
     }
     else if (obj.type === 'timeline_node') {
       if (!bot.timeline) return;
@@ -935,7 +969,7 @@
       scrollBottom();
     }
     else if (obj.type === 'benefits') {
-      finishReplyBubble(bot, true);
+      closeText(bot);
       const sec = el('section', 'info-block benefits-block');
       sec.appendChild(richHead(obj.title || '会员权益', obj.subtitle || ''));
       const list = el('div', 'benefit-list');
@@ -962,11 +996,11 @@
         sec.appendChild(ab);
       }
       if (obj.tip) sec.appendChild(el('div', 'benefit-tip', '温馨提示：' + obj.tip));
-      bot.content.appendChild(sec);
+      ensureReplyBubble(bot).appendChild(sec);
       scrollBottom();
     }
     else if (obj.type === 'services') {
-      finishReplyBubble(bot, true);
+      closeText(bot);
       const sec = el('section', 'info-block services-block');
       sec.appendChild(richHead(obj.title || '你可能需要的服务', ''));
       const list = el('div', 'service-list');
@@ -980,18 +1014,44 @@
         list.appendChild(row);
       });
       sec.appendChild(list);
-      bot.content.appendChild(sec);
+      ensureReplyBubble(bot).appendChild(sec);
+      scrollBottom();
+    }
+    else if (obj.type === 'info_card' || obj.type === 'starter_info') {
+      closeText(bot);
+      const sec = el('section', 'info-block starter-info-card');
+      const top = el('div', 'starter-info-top');
+      top.appendChild(el('div', 'starter-emblem', obj.icon || 'P'));
+      const copy = el('div', 'starter-copy');
+      copy.appendChild(el('div', 'starter-eyebrow', obj.eyebrow || '到达小抄'));
+      copy.appendChild(el('h3', '', obj.title || '停车与到达'));
+      if (obj.subtitle) copy.appendChild(el('p', '', obj.subtitle));
+      top.appendChild(copy); sec.appendChild(top);
+      const list = el('div', 'starter-info-items');
+      (obj.items || []).forEach(it => {
+        const row = el('div', 'starter-info-item');
+        row.appendChild(el('span', 'sib', it.badge || '·'));
+        const box = el('div');
+        box.appendChild(el('b', '', it.title || ''));
+        box.appendChild(el('span', '', it.text || ''));
+        row.appendChild(box); list.appendChild(row);
+      });
+      sec.appendChild(list);
+      ensureReplyBubble(bot).appendChild(sec);
       scrollBottom();
     }
     else if (obj.type === 'followup_chips') {
-      finishReplyBubble(bot, true);
+      closeText(bot);
       const wrap = el('div', 'followup-chips');
       (obj.chips || []).forEach(c => {
-        const chip = el('button', 'fchip', c);
-        chip.onclick = function () { if (!sendEl.disabled) { ask(c, 'followup_chip'); } };
+        const label = (c && typeof c === 'object') ? (c.label || c.message || '') : c;
+        const message = (c && typeof c === 'object') ? (c.message || c.label || '') : c;
+        const chip = el('button', 'fchip', label);
+        if (message && message !== label) chip.title = message;
+        chip.onclick = function () { if (!sendEl.disabled) { ask(message, 'followup_chip', '', label); } };
         wrap.appendChild(chip);
       });
-      bot.content.appendChild(wrap);
+      ensureReplyBubble(bot).appendChild(wrap);
       scrollBottom();
     }
   }
@@ -1309,16 +1369,18 @@
   });
 
   // ------------------------------------------------------------ 发送 / 解析 SSE
-  async function send(triggerSource) {
+  async function send(triggerSource, starterId, displayText) {
     const text = inputEl.value.trim();
     if (!text || sendEl.disabled) return;
     const trigger = (typeof triggerSource === 'string' && triggerSource) ? triggerSource : 'free_text';
+    const sid = (typeof starterId === 'string' && starterId) ? starterId : '';
+    const shown = (typeof displayText === 'string' && displayText.trim()) ? displayText.trim() : text;
     inputEl.value = '';
     sendEl.disabled = true;
     const myEpoch = epoch;
     const myConv = conversationId;
     removeWelcome();
-    addUser(text);
+    addUser(shown);
     clearTrace();
     clearFlow();
     routeEl.textContent = '正在思考…';
@@ -1330,7 +1392,7 @@
       const resp = await fetch('/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: text, conversation_id: myConv, visitor_id: VISITOR_ID, entry: ENTRY, trigger_source: trigger }),
+        body: JSON.stringify(sid ? { message: text, conversation_id: myConv, visitor_id: VISITOR_ID, entry: ENTRY, trigger_source: trigger, starter_id: sid } : { message: text, conversation_id: myConv, visitor_id: VISITOR_ID, entry: ENTRY, trigger_source: trigger }),
         signal: activeAbort.signal
       });
       if (!resp.ok || !resp.body) throw new Error('HTTP ' + resp.status);
@@ -1361,7 +1423,7 @@
           else if (ev === 'flow') addFlow(obj.fn, obj.arg, obj.ret);
           else if (ev === 'rich') handleRich(bot, obj);
           else if (ev === 'cards') renderInlineCards(bot, obj.cards);
-          else if (ev === 'form') renderForm(bot.body, obj);
+          else if (ev === 'form') renderForm(ensureReplyBubble(bot), obj);
           else if (ev === 'action') handleAction(bot, obj);
           else if (ev === 'delta') { answer += obj.text; appendBotText(bot, obj.text); }
           else if (ev === 'growth') {
@@ -1411,12 +1473,12 @@
   }
 
   // ------------------------------------------------------------ 快捷问题 & 拖动分隔条
-  function ask(prompt, source) {
+  function ask(prompt, source, starterId, displayText) {
     if (sendEl.disabled || !prompt) return;
     if (source === 'followup_chip') trackGrowth('followup_click', { prompt: String(prompt).slice(0, 80), source: 'followup_chip' });
     else trackGrowth('quick_prompt_click', { prompt: String(prompt).slice(0, 80), source: source || 'quick', stage: (welcomeData && welcomeData.stage) || '' });
     inputEl.value = prompt;
-    send(source === 'followup_chip' ? 'hook' : 'preset_scenario');
+    send(source === 'followup_chip' ? 'hook' : 'preset_scenario', starterId || '', displayText || '');
   }
   // 首页默认问题 = 固定结构化快捷任务 + 「通用问答」知识库里标记“首页默认问题”的 FAQ。
   // FAQ 快捷项直接走规则模板直答（不调用 LLM）；运营在后台通用问答里改 quick/标题后刷新即生效。
@@ -1426,10 +1488,14 @@
   function renderQuickQuestions(faqItems) {
     const bar = document.getElementById('quickBar');
     if (!bar) return;
-    const before = ['规划逛场路线', '3楼有什么适合带娃的餐厅', '我的停车费多少'];
+    const before = [
+      { label: '规划逛场路线', message: '规划逛场路线', starter: 'route' },
+      { label: '找家好吃的店', message: '找家好吃的店', starter: 'dining' },
+      { label: '停车与到达', message: '停车与到达', starter: 'parking' }
+    ];
     const after = ['我要投诉'];
     bar.innerHTML = '';
-    before.forEach(t => { const s = el('span', '', t); s.onclick = () => ask(t, 'quickbar'); bar.appendChild(s); });
+    before.forEach(t => { const s = el('span', '', t.label); s.onclick = () => ask(t.message, 'quickbar', t.starter, t.label); bar.appendChild(s); });
     (faqItems || []).forEach(item => {
       const q = (item && item.question) || '';
       if (!q) return;

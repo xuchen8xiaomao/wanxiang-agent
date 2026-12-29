@@ -365,9 +365,9 @@ def maybe_activate(visitor_id: str, conversation_id: str) -> dict | None:
 
 # ---------------------------------------------------------------- 新手/回访欢迎与入口场景
 _WELCOME_BASE = [
-    {"icon": "路", "label": "规划逛场路线", "query": "规划逛场路线", "desc": "时间线 · 店铺卡片 · 权益"},
-    {"icon": "店", "label": "找家好吃的店", "query": "3楼有什么适合带娃的餐厅", "desc": "按楼层、品类、场景推荐"},
-    {"icon": "停", "label": "停车与到达", "query": "我的停车费多少", "desc": "查停车费、计费规则"},
+    {"icon": "路", "starter_id": "route", "label": "规划逛场路线", "query": "规划逛场路线", "desc": "看天气与偏好，先排一条轻松路线"},
+    {"icon": "店", "starter_id": "dining", "label": "找家好吃的店", "query": "找家好吃的店", "desc": "说说您的口味，小尚帮您挑一家"},
+    {"icon": "停", "starter_id": "parking", "label": "停车与到达", "query": "停车与到达", "desc": "入口、收费与您的停车礼遇"},
     {"icon": "卡", "label": "会员权益", "query": "金卡有什么权益", "desc": "卡级礼遇、积分与优惠"},
 ]
 _ENTRY_ORDER = {

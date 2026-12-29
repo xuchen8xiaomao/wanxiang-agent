@@ -33,6 +33,7 @@ from app.web.growth import router as growth_router
 from app.data import badcase_repo, profile_repo
 from app.services import faq as faq_service
 from app.services import growth as growth_service
+from app.services import starter as starter_service
 from app.services import parking as parking_service
 from app.services import profile_kb, reply_review
 from .config import settings
@@ -85,6 +86,7 @@ class ChatIn(BaseModel):
     visitor_id: str = ""
     entry: str = ""
     trigger_source: str = "free_text"   # preset_scenario / free_text / hook / game_result
+    starter_id: str | None = None       # 首屏 Starter：dining / route / parking（显式入口才走独立编排）
 
 
 def _sse(event: str, data: dict) -> str:
@@ -672,7 +674,8 @@ async def chat(body: ChatIn):
                                  member_id=member_id, entry=entry,
                                  metadata={"meaningful": meaningful, "length": len(body.message),
                                            "trigger_source": body.trigger_source or "free_text",
-                                           "continuation_type": cont_type})
+                                           "continuation_type": cont_type,
+                                           "starter_id": body.starter_id if body.starter_id in starter_service.STARTER_IDS else ""})
             growth_service.maybe_activate(visitor, conversation_id)
         except Exception:
             pass
@@ -681,7 +684,7 @@ async def chat(body: ChatIn):
         except Exception:
             pver = ""
         try:
-            async for ev in respond(ctx, body.message, conversation_id, llm):
+            async for ev in respond(ctx, body.message, conversation_id, llm, starter_id=body.starter_id):
                 kind, data = ev["event"], ev["data"]
                 if kind == "done":
                     done_info = data
@@ -728,7 +731,11 @@ async def chat(body: ChatIn):
                     elif data.get("type") == "followup_chips":
                         hook_types.append("followup_chips")
                         for chip in (data.get("chips") or []):
-                            if str(chip).strip():
+                            if isinstance(chip, dict):
+                                for _hk in (chip.get("label"), chip.get("message")):
+                                    if str(_hk or "").strip():
+                                        hook_texts.append(str(_hk).strip())
+                            elif str(chip).strip():
                                 hook_texts.append(str(chip).strip())
                 yield _sse(kind, data)
         except Exception as exc:  # 兜底：任何异常都不能让前端卡住
@@ -756,6 +763,10 @@ async def chat(body: ChatIn):
                               "answer_chars": answer_chars, "cards": len(card_names),
                               "action_count": action_count, "form_count": form_count,
                               "hook_offered": bool(hook_types), "hook_types": hook_types, "hook_texts": hook_texts,
+                              "starter_id": str((done_info.get("starter") or {}).get("id") or ""),
+                              "starter_template": str((done_info.get("starter") or {}).get("template_version") or ""),
+                              "starter_copy_source": str((done_info.get("starter") or {}).get("copy_source") or ""),
+                              "chosen_offer": str((done_info.get("starter") or {}).get("chosen_offer") or ""),
                               "source": str(done_info.get("source") or "")})
                 act = growth_service.maybe_activate(visitor, conversation_id)
                 if act:

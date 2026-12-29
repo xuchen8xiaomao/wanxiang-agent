@@ -284,6 +284,8 @@ def collect(ctx, message: str, member: dict | None, slots: dict | None = None) -
         s.end_at = _fmt_time(cursor)
         if i < len(plan) - 1:
             cursor += route_plan.WALK_MINUTES
+        # 只在计划到店时间恰逢午餐/晚餐高峰、且确为高分/热门正餐时提醒取号；不编造实时等位人数。
+        s.queue_tip = route_plan.meal_queue_tip(s, s.start_at)
     end_at = plan[-1].end_at if plan else _fmt_time(start_min)
 
     # ---- 商场活动 ----------------------------------------------------------
@@ -372,7 +374,8 @@ def build_intro(facts: dict) -> str:
         salute = "晚上好"
     actual = facts.get("level_source") == "member"
     nickname = (facts.get("member") or {}).get("nickname") or ""
-    greeting = f"{nickname}，{salute}呀～" if actual and nickname else f"{salute}呀～欢迎来到{facts.get('mall_name') or '北京时尚购物中心'}！"
+    emoji = "🌤️" if hour < 11 else "🍽️" if hour < 14 else "☕" if hour < 18 else "🌙"
+    greeting = f"{nickname}，{salute}呀{emoji}～" if actual and nickname else f"{salute}呀{emoji}～欢迎来到{facts.get('mall_name') or '北京时尚购物中心'}！"
 
     period = now["period"]
     if facts.get("day_offset"):
@@ -418,7 +421,8 @@ def _timeline_node(facts: dict, idx: int, stop) -> dict:
         "badge": f"第 {idx + 1} 站",
         "start": stop.start_at,
         "end": stop.end_at,
-        "duration": f"约 {stop.minutes} 分钟",
+        "duration": ("约 1 小时" if int(stop.minutes or 0) == 60 else f"约 {stop.minutes} 分钟"),
+        "queue_tip": getattr(stop, "queue_tip", ""),
         "transfer": (f"步行约 {route_plan.WALK_MINUTES} 分钟到下一站"
                      if idx < len(facts.get("plan") or []) - 1 else "到这里就圆满收尾啦"),
         "store": {
@@ -433,6 +437,7 @@ def _timeline_node(facts: dict, idx: int, stop) -> dict:
             "intro": stop.intro,
             "offer": stop.offer,
             "reason": stop.reason,
+            "queue_tip": getattr(stop, "queue_tip", ""),
         },
     }
 
@@ -511,7 +516,9 @@ def render(facts: dict) -> str:
             lines.append(f"  店铺介绍：{s.intro}")
         if s.offer:
             lines.append(f"  到店优惠：{s.offer}")
-        lines.append(f"  建议停留：约 {s.minutes} 分钟")
+        lines.append(f"  建议停留：{'约 1 小时' if int(s.minutes or 0) == 60 else f'约 {s.minutes} 分钟'}")
+        if getattr(s, "queue_tip", ""):
+            lines.append(f"  用餐提醒：{s.queue_tip}")
     lines.append("")
 
     b = _benefits_payload(facts)
