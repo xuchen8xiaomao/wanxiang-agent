@@ -83,8 +83,6 @@
   body.embedded header { height: 44px; padding: 0 16px; }
   body.embedded .hbrand { display: none; }
   body.embedded .adminlink { display: none; }
-  /* 公网整站演示：独立打开的 C 端页展示后台/看板入口（演示期间后台同样免密） */
-  body.embedded.public-standalone .adminlink { display: inline-block; color: var(--gold); border: 1px solid rgba(240,201,135,.38); background: rgba(240,201,135,.08); border-radius: 999px; padding: 3px 11px; }
 
   /* ---------------- overall layout ---------------- */
   main { flex: 1; display: flex; min-height: 0; min-width: 0; }
@@ -405,7 +403,7 @@
     <span class="badge" id="whoinfo">加载中…</span>
     <button id="endSession" class="endbtn" title="结束本次会话：后台会基于整段对话总结并更新用户画像，下一次进入自动生效">结束本次会话</button>
   </div>
-  <a class="adminlink" href="/console" title="进入管理后台、运营看板与增长驾驶舱">管理后台 / 看板 →</a>
+  <a class="adminlink" href="/console">管理后台 →</a>
 </header>
 
 <main>
@@ -468,13 +466,11 @@
 <script>
 (function () {
   'use strict';
-  // 两种运行方式：
-  // 1) 公网根路径 / 直接打开 → 独立免密体验（直接渲染 C 端对话，不跳登录/后台）；
-  // 2) 管理后台内嵌 /cchat?embed=1 → 渲染「C 端对话 · 测试面板」。
-  // 其余直接访问 /cchat 等仍回到统一后台（后台本身需要口令）。
+  // 默认 / 是统一管理后台，C 端对话作为右侧「C 端对话 · 测试面板」内嵌运行；
+  // 只有后台内嵌的 /cchat?embed=1 或「仅 C 端公开模式」下的根路径 / 才渲染本页正文。
+  // 直接访问 /cchat 等其它路径仍回到统一后台。
   const embedMode = new URLSearchParams(location.search).get('embed') === '1';
   const publicEntry = location.pathname === '/' && window.top === window.self;
-  if (publicEntry) document.body.classList.add('public-standalone');
   if (!publicEntry && (!embedMode || window.top === window.self)) { location.replace('/console#/cchat'); return; }
   const $ = id => document.getElementById(id);
   const messagesEl = $('messages');

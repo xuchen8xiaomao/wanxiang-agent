@@ -53,16 +53,23 @@ class PublicAccessGateTest(unittest.TestCase):
                              ("POST", "/api/kb/reindex"), ("GET", "/api/testing/overview")):
             self.assertFalse(auth.is_public_request(method, path), (method, path))
 
-    def test_full_demo_root_is_public_chat_with_visible_admin_link(self):
+    def test_full_demo_root_is_admin_console_with_full_left_nav(self):
         with TestClient(self.app) as c:
             r = c.get("/", follow_redirects=False)
             self.assertEqual(r.status_code, 200)
+            # 与本地一致：根路径直接是统一后台外壳（左栏完整功能导航 + 默认内嵌 C 端对话）
+            self.assertIn("管理后台", r.text)
+            self.assertIn('<nav id="nav">', r.text)
+            for marker in ('data-src="/cchat?embed=1"', 'data-title="运营看板 · 用量与增长驾驶舱"',
+                           'data-src="/profiles"', 'data-group="kb"', 'data-group="testing"',
+                           'data-group="docs"', 'data-src="/testpanel"', 'data-src="/badcases"'):
+                self.assertIn(marker, r.text)
+            r = c.get("/cchat?embed=1")
+            self.assertEqual(r.status_code, 200)
             self.assertIn("智能逛场助手", r.text)
-            self.assertIn("/api/growth/bootstrap", r.text)
-            self.assertIn("const publicEntry = location.pathname === '/'", r.text)
-            self.assertIn("public-standalone", r.text)
-            self.assertIn("管理后台 / 看板 →", r.text)
-            self.assertIn("body.embedded.public-standalone .adminlink", r.text)
+            # 不再需要右上角「管理后台 / 看板」按钮，也不再有公开独立页的可见链接样式
+            self.assertNotIn("管理后台 / 看板 →", r.text)
+            self.assertNotIn("public-standalone", r.text)
 
     def test_full_demo_anonymous_visitor_is_public_demo_admin(self):
         with TestClient(self.app) as c:

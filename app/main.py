@@ -451,8 +451,11 @@ def bind_plate(body: BindPlateIn):
 
 @app.get("/")
 def index():
-    """公网免密体验入口：直接进入 C 端智能逛场助手；管理后台统一在 /console（仍需口令）。"""
-    return FileResponse(WEB_DIR / "index.html")
+    """根路径直接进入统一管理后台（左侧完整功能导航，默认右侧打开「C 端对话」）；
+    整站免密演示模式（默认 full）下无需口令；仅 C 端公开模式（c_end）下根路径改为公网 C 端体验页。"""
+    if settings.public_experience and settings.public_experience_scope == "c_end":
+        return FileResponse(WEB_DIR / "index.html")
+    return FileResponse(WEB_DIR / "console.html")
 
 
 @app.get("/cchat")

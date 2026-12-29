@@ -204,7 +204,7 @@ run.ps1         一键启动
 | `WX_MODE` | demo | `prod` 用 PostgreSQL，`demo` 用内存数据 |
 | `WX_LOCAL_ADMIN` | 1 | 本机回环自动管理员；`0` 关闭（生产必须为 0） |
 | `WX_ACCESS_TOKEN` | 空 | 管理后台/运营看板/知识库/测试面板的访问口令（登录后 12 小时会话 Cookie） |
-| `WX_PUBLIC_EXPERIENCE` | full | 公网访问模式（整站为 demo 时）：`full`（默认，也认 `1/demo`）=整站免密演示，未登录访客获得「公开演示管理员」身份，可访问 C 端 `/`、管理后台 `/console`、看板 `/ops`、知识库、测试面板及全部演示 API；`c_end`=仅 C 端免密（低权限白名单，后台仍要口令）；`0`/`closed`=恢复全站口令门禁。**正式环境务必设 `0`** |
+| `WX_PUBLIC_EXPERIENCE` | full | 公网访问模式（整站为 demo 时）：`full`（默认，也认 `1/demo`）=整站免密演示，未登录访客获得「公开演示管理员」身份；根路径 `/` 直接是统一管理后台（左侧完整功能导航，默认内嵌 C 端对话，与本地一致），`/console`、看板 `/ops`、知识库、测试面板及全部演示 API 均可直接访问；`c_end`=仅 C 端免密（根路径 `/` 为公开 C 端页，低权限白名单，后台仍要口令）；`0`/`closed`=恢复全站口令门禁。**正式环境务必设 `0`** |
 | `WX_PG_DSN` | — | `postgresql://postgres:dev@127.0.0.1:15432/wanxiang` |
 | `WX_EMBED` | hash | `hash` 假向量（离线）/ `tei` / `local` |
 | `WX_TEI_URL` | http://127.0.0.1:8080 | TEI 地址 |
