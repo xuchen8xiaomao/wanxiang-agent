@@ -373,6 +373,14 @@
     .benefit-list { grid-template-columns: 1fr; }
     .adminlink { display: none; }
   }
+  /* 首次会话：场景化快捷第一步 */
+  .wquick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-width: 520px; margin-top: 12px; }
+  .wquick button { display: flex; align-items: center; gap: 9px; text-align: left; padding: 9px 11px; border-radius: 11px; border: 1px solid rgba(240,201,135,.2); background: rgba(240,201,135,.055); color: #e8eefb; cursor: pointer; transition: background .15s, border-color .15s, transform .15s; }
+  .wquick button:hover { background: rgba(240,201,135,.12); border-color: rgba(240,201,135,.45); transform: translateY(-1px); }
+  .wquick .wqi { flex: none; width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; font-weight: 700; color: #2a1b08; background: linear-gradient(135deg,#f4d397,#dfa555); }
+  .wquick b { display: block; font-size: 12.5px; font-weight: 650; }
+  .wquick small { display: block; font-size: 10px; color: #91a1bc; margin-top: 1px; }
+  @media (max-width: 760px) { .wquick { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body class="embedded">
@@ -482,9 +490,31 @@
   document.body.classList.add('embedded');
 
   let conversationId = null;
-  let currentMember = null;      // {id,nickname,level,points,tags,has_plate} 或 null
+  let currentMember = null;      // {id,nickname,level,points,tags,has_plate,profile} 或 null
   let epoch = 0;                 // 切换身份/新建对话时递增，放弃旧请求的回调
   let activeAbort = null;
+  let welcomeData = null;        // /api/growth/bootstrap 返回的首访/回访欢迎内容
+  const VISITOR_ID = (function () {
+    try {
+      let v = localStorage.getItem('wx_visitor');
+      if (!v) {
+        v = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ('v-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10));
+        localStorage.setItem('wx_visitor', v);
+      }
+      return v;
+    } catch (e) { return 'v-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10); }
+  })();
+  const ENTRY = (function () {
+    try { return new URLSearchParams(location.search).get('entry') || 'admin_console'; } catch (e) { return 'admin_console'; }
+  })();
+  function trackGrowth(eventName, metadata) {
+    try {
+      fetch('/api/growth/event', {
+        method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ event_name: eventName, visitor_id: VISITOR_ID, conversation_id: conversationId || '', metadata: metadata || {} })
+      }).catch(function () {});
+    } catch (e) { /* 埋点失败不影响体验 */ }
+  }
 
   function el(tag, cls, text) {
     const n = document.createElement(tag);
@@ -566,18 +596,43 @@
   }
 
   // ------------------------------------------------------------ 欢迎页
-  function showWelcome() {
+  function showWelcome(info) {
     messagesEl.innerHTML = '';
+    const data = info || welcomeData || {};
     const w = el('div', 'welcome');
     w.appendChild(el('div', 'wmark', '时'));
-    w.appendChild(el('h2', '', '你好呀，今天想怎么逛？'));
+    w.appendChild(el('h2', '', data.headline || '你好呀，今天想怎么逛？'));
     const p = el('p');
-    p.textContent = '我是小尚，北京时尚购物中心的逛场助手。可以帮你规划有时间线的逛场路线、找店找美食，也能查停车、会员权益和商场服务。';
+    p.textContent = data.subtitle || '我是小尚，北京时尚购物中心的逛场助手。可以帮你规划有时间线的逛场路线、找店找美食，也能查停车、会员权益和商场服务。';
     w.appendChild(p);
-    const tags = el('div', 'wtags');
-    ['规划逛场路线', '找餐厅', '查停车', '会员权益'].forEach(t => tags.appendChild(el('span', '', t)));
-    w.appendChild(tags);
+    if (Array.isArray(data.prompts) && data.prompts.length) {
+      const quick = el('div', 'wquick');
+      data.prompts.forEach(it => {
+        const b = el('button'); b.type = 'button';
+        b.appendChild(el('span', 'wqi', it.icon || '逛'));
+        const box = el('span');
+        box.appendChild(el('b', '', it.label || it.query || '开始'));
+        box.appendChild(el('small', '', it.desc || ''));
+        b.appendChild(box);
+        b.onclick = () => ask(it.query || it.label, 'welcome_primary');
+        quick.appendChild(b);
+      });
+      w.appendChild(quick);
+    } else {
+      const tags = el('div', 'wtags');
+      ['规划逛场路线', '找餐厅', '查停车', '会员权益'].forEach(t => tags.appendChild(el('span', '', t)));
+      w.appendChild(tags);
+    }
     messagesEl.appendChild(w);
+    scrollBottom();
+  }
+  async function loadGrowthWelcome() {
+    try {
+      const r = await fetch('/api/growth/bootstrap?visitor_id=' + encodeURIComponent(VISITOR_ID) + '&entry=' + encodeURIComponent(ENTRY), { cache: 'no-store' });
+      const d = await r.json();
+      if (d && d.ok) welcomeData = d;
+    } catch (e) { /* 首次欢迎增强失败时退回静态欢迎 */ }
+    return welcomeData;
   }
   function removeWelcome() { const w = messagesEl.querySelector('.welcome'); if (w) w.remove(); }
 
@@ -687,7 +742,7 @@
     bot.fbBusy = true; bot.fbUp.disabled = true; bot.fbDown.disabled = true;
     try {
       const d = await apiJson('/api/feedback', { method: 'POST', body: {
-        conversation_id: bot.conversationId || conversationId, message_id: bot.messageId, feedback: target } });
+        conversation_id: bot.conversationId || conversationId, message_id: bot.messageId, feedback: target, visitor_id: VISITOR_ID } });
       attachFeedback(bot, bot.messageId, d.feedback);
       if (target === -1) {
         bot.fbNote.textContent = '已踩 · 已自动进入 Badcase 复盘';
@@ -815,7 +870,10 @@
     const foot = el('div', 'store-foot');
     foot.appendChild(el('span', 'stay', opts.stay || (s.reason ? s.reason : '')));
     const nav = el('button', 'navbtn', '前往门店 →');
-    nav.onclick = function () { nav.textContent = '已唤起导航（演示）'; nav.classList.add('done'); };
+    nav.onclick = function () {
+      nav.textContent = '已唤起导航（演示）'; nav.classList.add('done');
+      trackGrowth('card_click', { name: s.name || '', store_code: s.store_code || '', floor: s.floor, category: s.category || '', action: 'navigate_demo' });
+    };
     foot.appendChild(nav);
     info.appendChild(foot);
     card.appendChild(info);
@@ -922,7 +980,7 @@
       const wrap = el('div', 'followup-chips');
       (obj.chips || []).forEach(c => {
         const chip = el('button', 'fchip', c);
-        chip.onclick = function () { if (!sendEl.disabled) { inputEl.value = c; send(); } };
+        chip.onclick = function () { if (!sendEl.disabled) { ask(c, 'followup_chip'); } };
         wrap.appendChild(chip);
       });
       bot.content.appendChild(wrap);
@@ -932,6 +990,7 @@
 
   // ------------------------------------------------------------ 对话内动作：绑定车牌输入框
   function openBindPlate(bot, button, actionObj) {
+    trackGrowth('form_start', { intent: 'bind_plate', action: 'bind_plate', category: '对话内绑定车牌' });
     // 已经展开就聚焦，不重复插入
     const old = bot.actions.querySelector('.bindbox');
     if (old) { const inp = old.querySelector('.bindinput'); if (inp && !inp.disabled) inp.focus(); return; }
@@ -980,7 +1039,7 @@
       tip.className = 'bindtip'; tip.textContent = '正在校验并绑定车牌…';
       const myEpoch = epoch;
       try {
-        const d = await apiJson('/api/member/bind_plate', { method: 'POST', body: { conversation_id: conversationId, plate: raw } });
+        const d = await apiJson('/api/member/bind_plate', { method: 'POST', body: { conversation_id: conversationId, plate: raw, visitor_id: VISITOR_ID } });
         if (myEpoch !== epoch) return;
         button.disabled = true; button.classList.add('done');
         button.textContent = '已绑定 ' + d.plate;
@@ -1013,6 +1072,7 @@
     const b = el('button', 'action', obj.label || '操作');
     b.type = 'button';
     b.dataset.action = obj.type || '';
+    b.addEventListener('click', function () { trackGrowth('action_click', { label: obj.label || '', type: obj.type || '', message_id: bot.messageId || null }); });
     if (obj.type === 'bind_plate') b.addEventListener('click', function () { openBindPlate(bot, b, obj); });
     else if (obj.type === 'login') b.addEventListener('click', function () { whoEl.focus(); showToast('请在右上角「模拟会员」中选择身份后再继续'); });
     else b.addEventListener('click', function () { showToast((obj.label || '该操作') + '：当前为演示环境'); });
@@ -1028,6 +1088,12 @@
       : '预约';
     box.appendChild(el('div', 'formtitle', '在线办理：' + (spec.store || '') + '（' + typeLabel + '）'));
     const inputs = {};
+    let formStarted = false;
+    function markFormStart() {
+      if (formStarted) return;
+      formStarted = true;
+      trackGrowth('form_start', { intent: spec.intent || '', store: spec.store || '', field_count: (spec.fields || []).length });
+    }
     (spec.fields || []).forEach(f => {
       const row = el('label', 'formrow');
       row.appendChild(el('span', 'flabel', f.label + (f.required ? ' *' : '')));
@@ -1046,6 +1112,8 @@
         inp.placeholder = f.placeholder || '';
       }
       row.appendChild(inp);
+      inp.addEventListener('focus', markFormStart);
+      inp.addEventListener('input', markFormStart);
       box.appendChild(row);
       inputs[f.name] = inp;
     });
@@ -1058,7 +1126,7 @@
       if (missing.length) { tip.textContent = '请填写：' + missing.map(f => f.label).join('、'); tip.style.color = '#ffb454'; return; }
       btn.disabled = true; btn.textContent = '提交中…';
       try {
-        const d = await apiJson('/api/service/submit', { method: 'POST', body: { conversation_id: conversationId, intent: spec.intent, store: spec.store, values: values } });
+        const d = await apiJson('/api/service/submit', { method: 'POST', body: { conversation_id: conversationId, intent: spec.intent, store: spec.store, values: values, visitor_id: VISITOR_ID } });
         tip.textContent = d.message || '已提交';
         tip.style.color = '#4cd7a5';
         btn.textContent = '已提交';
@@ -1107,23 +1175,24 @@
     whoEl.value = savedMem;
     const savedConv = localStorage.getItem('wx_conv');
     sendEl.disabled = true;
+    await loadGrowthWelcome();
     try {
       let d;
       if (savedConv) {
-        d = await apiJson('/api/login', { method: 'POST', body: { conversation_id: savedConv, member_id: savedMem || null } });
+        d = await apiJson('/api/login', { method: 'POST', body: { conversation_id: savedConv, member_id: savedMem || null, visitor_id: VISITOR_ID, entry: ENTRY } });
       } else {
-        d = await apiJson('/api/session/new', { method: 'POST', body: { member_id: savedMem || null } });
+        d = await apiJson('/api/session/new', { method: 'POST', body: { member_id: savedMem || null, visitor_id: VISITOR_ID, entry: ENTRY } });
       }
       conversationId = d.conversation_id;
       localStorage.setItem('wx_conv', conversationId);
       updateIdentityUI(d.member);
-      if (savedConv && !d.reset) await restoreHistory(); else showWelcome();
+      if (savedConv && !d.reset) await restoreHistory(); else { await loadGrowthWelcome(); showWelcome(welcomeData); }
     } catch (e) {
       // 后端暂不可用时仍允许打开页面，发送时会给出明确报错
       conversationId = savedConv || ('g-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8));
       localStorage.setItem('wx_conv', conversationId);
       updateIdentityUI(null);
-      showWelcome();
+      showWelcome(welcomeData);
     } finally {
       sendEl.disabled = false;
       inputEl.focus();
@@ -1143,13 +1212,14 @@
     whoInfoEl.textContent = '正在总结上一次会话画像…';
     whoInfoEl.style.color = '#f0c987';
     try {
-      const d = await apiJson('/api/login', { method: 'POST', body: { conversation_id: conversationId, member_id: target || null } });
+      const d = await apiJson('/api/login', { method: 'POST', body: { conversation_id: conversationId, member_id: target || null, visitor_id: VISITOR_ID, entry: ENTRY } });
       localStorage.setItem('wx_member', target);
       conversationId = d.conversation_id;
       localStorage.setItem('wx_conv', conversationId);
       updateIdentityUI(d.member);
       resetConversationUI();
-      showWelcome();
+      await loadGrowthWelcome();
+      showWelcome(welcomeData);
       const note = finalizedNote(d.finalized);
       const extra = (note && d.finalized && d.finalized.updated) ? ' · 已沉淀「' + prevLabel + '」画像 v' + d.finalized.version : '';
       addTrace('已切换身份：' + label, 0, '已开启全新会话 · 上下文记忆按身份隔离，轮次从第 1 轮重新开始' + extra);
@@ -1177,14 +1247,15 @@
     if (activeAbort) { try { activeAbort.abort(); } catch (e) {} activeAbort = null; }
     activeAbort = null;
     try {
-      const d = await apiJson('/api/session/end', { method: 'POST', body: { conversation_id: conversationId, start_new: true } });
+      const d = await apiJson('/api/session/end', { method: 'POST', body: { conversation_id: conversationId, start_new: true, visitor_id: VISITOR_ID, entry: ENTRY } });
       if (d.next_conversation_id || d.conversation_id) {
         conversationId = d.next_conversation_id || d.conversation_id;
         localStorage.setItem('wx_conv', conversationId);
       }
       updateIdentityUI(d.member || null);
       resetConversationUI();
-      showWelcome();
+      await loadGrowthWelcome();
+      showWelcome(welcomeData);
       const note = finalizedNote(d.finalized);
       addTrace('已结束本次会话', 0, (note || '已开启新的独立会话'));
       showToast(note || '已结束本次会话，下一次提问将使用最新画像');
@@ -1209,12 +1280,13 @@
     if (activeAbort) { try { activeAbort.abort(); } catch (e) {} activeAbort = null; }
     sendEl.disabled = false;
     try {
-      const d = await apiJson('/api/session/new', { method: 'POST', body: { member_id: whoEl.value || null, conversation_id: conversationId } });
+      const d = await apiJson('/api/session/new', { method: 'POST', body: { member_id: whoEl.value || null, conversation_id: conversationId, visitor_id: VISITOR_ID, entry: ENTRY } });
       conversationId = d.conversation_id;
       localStorage.setItem('wx_conv', conversationId);
       updateIdentityUI(d.member);
       resetConversationUI();
-      showWelcome();
+      await loadGrowthWelcome();
+      showWelcome(welcomeData);
       const note = finalizedNote(d.finalized);
       addTrace('已结束上一条会话并开启新对话', 0, note || '本次从第 1 轮开始');
       if (d.finalized && d.finalized.updated) showToast(note);
@@ -1248,7 +1320,7 @@
       const resp = await fetch('/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: text, conversation_id: myConv }),
+        body: JSON.stringify({ message: text, conversation_id: myConv, visitor_id: VISITOR_ID, entry: ENTRY }),
         signal: activeAbort.signal
       });
       if (!resp.ok || !resp.body) throw new Error('HTTP ' + resp.status);
@@ -1282,6 +1354,9 @@
           else if (ev === 'form') renderForm(bot.body, obj);
           else if (ev === 'action') handleAction(bot, obj);
           else if (ev === 'delta') { answer += obj.text; appendBotText(bot, obj.text); }
+          else if (ev === 'growth') {
+            if (obj.activated && welcomeData) { welcomeData.activated = true; welcomeData.is_new = false; welcomeData.stage = 'activated'; }
+          }
           else if (ev === 'done') {
             if (pendingFlows.length && lastTraceRow) attachFlows(lastTraceRow);
             const faqInfo = obj.faq || null;
@@ -1326,15 +1401,17 @@
   }
 
   // ------------------------------------------------------------ 快捷问题 & 拖动分隔条
-  function ask(prompt) {
-    if (sendEl.disabled) return;
+  function ask(prompt, source) {
+    if (sendEl.disabled || !prompt) return;
+    if (source === 'followup_chip') trackGrowth('followup_click', { prompt: String(prompt).slice(0, 80), source: 'followup_chip' });
+    else trackGrowth('quick_prompt_click', { prompt: String(prompt).slice(0, 80), source: source || 'quick', stage: (welcomeData && welcomeData.stage) || '' });
     inputEl.value = prompt;
     send();
   }
   // 首页默认问题 = 固定结构化快捷任务 + 「通用问答」知识库里标记“首页默认问题”的 FAQ。
   // FAQ 快捷项直接走规则模板直答（不调用 LLM）；运营在后台通用问答里改 quick/标题后刷新即生效。
   function bindQuickChips() {
-    document.querySelectorAll('.quick span').forEach(elq => { elq.onclick = () => ask(elq.textContent); });
+    document.querySelectorAll('.quick span').forEach(elq => { elq.onclick = () => ask(elq.textContent, 'quickbar'); });
   }
   function renderQuickQuestions(faqItems) {
     const bar = document.getElementById('quickBar');
@@ -1342,16 +1419,16 @@
     const before = ['规划逛场路线', '3楼有什么适合带娃的餐厅', '我的停车费多少'];
     const after = ['我要投诉'];
     bar.innerHTML = '';
-    before.forEach(t => { const s = el('span', '', t); s.onclick = () => ask(t); bar.appendChild(s); });
+    before.forEach(t => { const s = el('span', '', t); s.onclick = () => ask(t, 'quickbar'); bar.appendChild(s); });
     (faqItems || []).forEach(item => {
       const q = (item && item.question) || '';
       if (!q) return;
       const s = el('span', 'faq-quick', q);
       s.title = 'FAQ 规则模板直答 · 来自通用问答知识库' + (item.category ? ' · ' + item.category : '');
-      s.onclick = () => ask(q);
+      s.onclick = () => ask(q, 'quickbar');
       bar.appendChild(s);
     });
-    after.forEach(t => { const s = el('span', '', t); s.onclick = () => ask(t); bar.appendChild(s); });
+    after.forEach(t => { const s = el('span', '', t); s.onclick = () => ask(t, 'quickbar'); bar.appendChild(s); });
   }
   async function loadQuickQuestions() {
     try {
@@ -1362,7 +1439,7 @@
     bindQuickChips();
   }
   loadQuickQuestions();
-  document.querySelectorAll('.side-link').forEach(elq => { elq.onclick = () => ask(elq.dataset.prompt || ''); });
+  document.querySelectorAll('.side-link').forEach(elq => { elq.onclick = () => ask(elq.dataset.prompt || '', 'side_guide'); });
 
   (function () {
     const sp = $('splitter');

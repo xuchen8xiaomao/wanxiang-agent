@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import time
 import uuid
 from pathlib import Path
 
@@ -27,8 +28,10 @@ from app.web.datamodel import router as datamodel_router
 from app.web.capabilities import router as capabilities_router
 from app.web.experience_tags import router as experience_tags_router
 from app.web.external import router as external_router
+from app.web.growth import router as growth_router
 from app.data import badcase_repo, profile_repo
 from app.services import faq as faq_service
+from app.services import growth as growth_service
 from app.services import parking as parking_service
 from app.services import profile_kb, reply_review
 from .config import settings
@@ -57,6 +60,7 @@ app.include_router(datamodel_router)
 app.include_router(capabilities_router)
 app.include_router(experience_tags_router)
 app.include_router(external_router)
+app.include_router(growth_router)
 
 # 系统身份闸门：注册在应用最外层，所有页面/接口/图片/对话 SSE 都先经过它。
 # 本机请求自动为「本机管理员」，非本机或未来未登录请求一律拒绝。
@@ -77,6 +81,8 @@ ctx = Ctx(cfg=cfg, store=store, embedder=embedder, mall=store.mall_info())
 class ChatIn(BaseModel):
     message: str
     conversation_id: str | None = None
+    visitor_id: str = ""
+    entry: str = ""
 
 
 def _sse(event: str, data: dict) -> str:
@@ -173,21 +179,28 @@ def claim(body: ClaimIn):
 class LoginIn(BaseModel):
     conversation_id: str | None = None
     member_id: str | None = None      # 传 None 表示切换为游客
+    visitor_id: str = ""
+    entry: str = ""
 
 
 class NewSessionIn(BaseModel):
     member_id: str | None = None
     conversation_id: str | None = None
+    visitor_id: str = ""
+    entry: str = ""
 
 
 class EndSessionIn(BaseModel):
     conversation_id: str
     start_new: bool = True
+    visitor_id: str = ""
+    entry: str = ""
 
 
 class BindPlateIn(BaseModel):
     conversation_id: str
     plate: str = ""
+    visitor_id: str = ""
 
 
 def _brief_finalized(result: dict | None) -> dict | None:
@@ -269,15 +282,21 @@ async def login(body: LoginIn):
         except Exception:
             already_finalized = False
 
-    if (not old_conv) or switched or already_finalized:
+    reset_now = bool((not old_conv) or switched or already_finalized)
+    if reset_now:
         conv_id = store.create_conversation(target)
     else:
         conv_id = old_conv
+    # 增长埋点：新会话/切换身份只记一次 session_start；同身份恢复旧会话保持幂等
+    try:
+        growth_service.ensure_session(body.visitor_id, conv_id, target, body.entry or "console_embed")
+    except Exception:
+        pass
 
     return {
         "ok": True,
         "conversation_id": conv_id,
-        "reset": bool((not old_conv) or switched or already_finalized),
+        "reset": reset_now,
         "member": _member_payload(member),
         "finalized": _brief_finalized(finalized),
     }
@@ -298,6 +317,10 @@ async def new_session(body: NewSessionIn):
         except Exception as exc:
             finalized = {"updated": False, "reason": f"finalize_error:{type(exc).__name__}"}
     conv_id = store.create_conversation(target)
+    try:
+        growth_service.ensure_session(body.visitor_id, conv_id, target, body.entry or "console_embed")
+    except Exception:
+        pass
     return {"ok": True, "conversation_id": conv_id, "reset": True,
             "member": _member_payload(member),
             "finalized": _brief_finalized(finalized)}
@@ -319,6 +342,11 @@ async def end_session(body: EndSessionIn):
         ctx, body.conversation_id, llm, trigger="end_session")
     member = store.get_member(old_member_id) if old_member_id else None
     next_id = store.create_conversation(old_member_id) if body.start_new else None
+    if next_id:
+        try:
+            growth_service.ensure_session(body.visitor_id, next_id, old_member_id, body.entry or "console_embed")
+        except Exception:
+            pass
     return {
         "ok": True,
         "conversation_id": next_id or body.conversation_id,
@@ -360,6 +388,12 @@ def bind_plate(body: BindPlateIn):
             return JSONResponse({"ok": False, "message": "绑定失败，请稍后再试"}, status_code=500)
         member = store.get_member(member_id)
         name = (member or {}).get("nickname") or "你"
+        try:
+            growth_service.track("bind_plate_success", visitor_id=body.visitor_id, conversation_id=body.conversation_id,
+                                 member_id=member_id, intent_code="bind_plate", metadata={"scope": "member"})
+            growth_service.maybe_activate(body.visitor_id, body.conversation_id)
+        except Exception:
+            pass
         return {
             "ok": True, "scope": "member", "plate": plate,
             "message": f"已为{name}绑定车牌 {plate}，之后查询停车费会自动使用。",
@@ -373,6 +407,12 @@ def bind_plate(body: BindPlateIn):
         store.save_state(body.conversation_id, st)
     except Exception:
         return JSONResponse({"ok": False, "message": "绑定失败，请稍后再试"}, status_code=500)
+    try:
+        growth_service.track("bind_plate_success", visitor_id=body.visitor_id, conversation_id=body.conversation_id,
+                             intent_code="bind_plate", metadata={"scope": "session"})
+        growth_service.maybe_activate(body.visitor_id, body.conversation_id)
+    except Exception:
+        pass
     return {
         "ok": True, "scope": "session", "plate": plate,
         "message": f"已为本次会话绑定车牌 {plate}；切换登录会员后可长期保存。",
@@ -487,12 +527,14 @@ class ServiceSubmitIn(BaseModel):
     intent: str
     store: str = ""
     values: dict = {}
+    visitor_id: str = ""
 
 
 class FeedbackIn(BaseModel):
     conversation_id: str
     message_id: int | None = None   # 指定助手消息；不传则兼容旧逻辑取最近一条
     feedback: int = 0               # 1 好评 / -1 差评 / 0 清除
+    visitor_id: str = ""
 
 
 @app.post("/api/feedback")
@@ -507,6 +549,15 @@ def feedback(body: FeedbackIn):
         bc = badcase_repo.on_user_feedback(body.conversation_id, mid, fb)
     except Exception:
         bc = None
+    try:
+        if fb == 1:
+            growth_service.track("feedback_up", visitor_id=body.visitor_id, conversation_id=body.conversation_id,
+                                 message_id=mid, metadata={"feedback": 1})
+        elif fb == -1:
+            growth_service.track("feedback_down", visitor_id=body.visitor_id, conversation_id=body.conversation_id,
+                                 message_id=mid, metadata={"feedback": -1, "badcase": bool(bc)})
+    except Exception:
+        pass
     return {"ok": True, "message_id": mid, "feedback": fb, "badcase": bc}
 
 
@@ -539,6 +590,13 @@ def service_submit(body: ServiceSubmitIn):
     if not rid:
         return {"ok": False, "message": "提交失败，请稍后再试"}
     msg = f"已提交，工单号 #{rid}。{slot_message}" if slot_message else f"已提交，工单号 #{rid}，商家会尽快确认"
+    try:
+        growth_service.track("form_submit_success", visitor_id=body.visitor_id, conversation_id=body.conversation_id,
+                             intent_code=body.intent, metadata={"intent": body.intent, "store": body.store,
+                                                                "request_id": rid, "has_slot": bool(values.get("assigned_slot"))})
+        growth_service.maybe_activate(body.visitor_id, body.conversation_id)
+    except Exception:
+        pass
     return {"ok": True, "id": rid, "message": msg, "slot": values.get("assigned_slot")}
 
 
@@ -550,24 +608,96 @@ async def chat(body: ChatIn):
         yield _sse("meta", {"conversation_id": conversation_id})
         done_info = None
         card_names: list[str] = []
+        answer_chars = 0
+        action_count = 0
+        form_count = 0
+        started = time.perf_counter()
+        visitor = body.visitor_id or ""
+        entry = body.entry or "console_embed"
+        member_id = None
+        try:
+            member_id = store.conversation_member(conversation_id)
+        except Exception:
+            member_id = None
+        # 增长埋点：会话入口、用户提问（只存元数据）；即使在旧会话/直接调用 /chat 也补齐 session_start
+        try:
+            growth_service.ensure_session(visitor, conversation_id, member_id, entry)
+            meaningful = growth_service.is_meaningful_message(body.message)
+            growth_service.track("user_message", visitor_id=visitor, conversation_id=conversation_id,
+                                 member_id=member_id, entry=entry,
+                                 metadata={"meaningful": meaningful, "length": len(body.message)})
+            growth_service.maybe_activate(visitor, conversation_id)
+        except Exception:
+            pass
+        try:
+            pver = growth_service.prompt_version()
+        except Exception:
+            pver = ""
         try:
             async for ev in respond(ctx, body.message, conversation_id, llm):
                 kind, data = ev["event"], ev["data"]
                 if kind == "done":
                     done_info = data
+                elif kind == "delta":
+                    answer_chars += len(str((data or {}).get("text") or ""))
                 elif kind == "cards":
-                    for c in (data.get("cards") or []):
+                    for pos, c in enumerate(data.get("cards") or [], 1):
                         nm = c.get("name") if isinstance(c, dict) else ""
                         if nm and nm not in card_names:
                             card_names.append(str(nm))
+                        if isinstance(c, dict):
+                            growth_service.track("card_impression", visitor_id=visitor, conversation_id=conversation_id,
+                                                 member_id=member_id, entry=entry,
+                                                 metadata={"name": nm, "store_code": c.get("store_code"), "floor": c.get("floor"),
+                                                           "category": c.get("category"), "position": pos})
+                elif kind == "action" and isinstance(data, dict):
+                    action_count += 1
+                    growth_service.track("action_impression", visitor_id=visitor, conversation_id=conversation_id,
+                                         member_id=member_id, intent_code=str(data.get("type") or ""), entry=entry,
+                                         metadata={"label": data.get("label"), "type": data.get("type")})
+                elif kind == "form" and isinstance(data, dict):
+                    form_count += 1
+                    growth_service.track("form_impression", visitor_id=visitor, conversation_id=conversation_id,
+                                         member_id=member_id, intent_code=str(data.get("intent") or ""), entry=entry,
+                                         metadata={"intent": data.get("intent"), "store": data.get("store"),
+                                                   "field_count": len(data.get("fields") or [])})
                 elif kind == "rich" and isinstance(data, dict) and data.get("type") == "timeline_node":
                     st = data.get("store") or {}
                     nm = st.get("name") or ""
                     if nm and nm not in card_names:
                         card_names.append(str(nm))
+                    if isinstance(st, dict):
+                        growth_service.track("card_impression", visitor_id=visitor, conversation_id=conversation_id,
+                                             member_id=member_id, entry=entry,
+                                             metadata={"name": nm, "store_code": st.get("store_code"), "floor": st.get("floor"),
+                                                       "category": st.get("category"), "position": data.get("index")})
                 yield _sse(kind, data)
         except Exception as exc:  # 兜底：任何异常都不能让前端卡住
             yield _sse("error", {"message": f"{type(exc).__name__}: {exc}"})
+        # 增长埋点：本轮助手回复结果 + 首访激活判定（仅元数据，不影响主流程）
+        if done_info is not None:
+            try:
+                usage = done_info.get("llm") or {}
+                answer_text_len = answer_chars
+                effective = growth_service.is_effective_reply(done_info, answer_text_len)
+                latency = done_info.get("total_ms")
+                if latency is None:
+                    latency = round((time.perf_counter() - started) * 1000, 1)
+                growth_service.track(
+                    "assistant_reply", visitor_id=visitor, conversation_id=conversation_id, member_id=member_id,
+                    message_id=done_info.get("message_id"), intent_code=str(done_info.get("intent") or ""),
+                    route=str(done_info.get("route") or ""), entry=entry, prompt_version=pver,
+                    metadata={"effective": bool(effective), "latency_ms": float(latency or 0),
+                              "llm_calls": int(usage.get("calls") or 0),
+                              "tokens": int(usage.get("input_tokens") or 0) + int(usage.get("output_tokens") or 0),
+                              "answer_chars": answer_chars, "cards": len(card_names),
+                              "action_count": action_count, "form_count": form_count,
+                              "source": str(done_info.get("source") or "")})
+                act = growth_service.maybe_activate(visitor, conversation_id)
+                if act:
+                    yield _sse("growth", {"activated": True, "activated_by": act.get("activated_by")})
+            except Exception:
+                pass
         # 每条回复完成后：后台异步 LLM 质检，不阻塞用户；不通过自动写入 badcase
         if done_info and done_info.get("message_id") is not None:
             try:

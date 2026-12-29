@@ -68,7 +68,7 @@
     <div><b>北京时尚购物中心</b><span>管理后台 · POC 演示环境</span></div>
   </div>
   <nav id="nav">
-    <!-- 仅 6 个一级入口；带子目录的分组在每次刷新时全部默认折叠 -->
+    <!-- 一级入口；带子目录的分组在每次刷新时全部默认折叠 -->
     <a class="item top" data-src="/cchat?embed=1" data-title="C 端对话 · 测试面板" href="#/cchat"><span class="nic">聊</span><span class="tt">C 端对话</span></a>
 
     <div class="nav-row" data-group="kb">
@@ -79,7 +79,7 @@
 
     <a class="item top" data-src="/profiles" data-title="用户画像" href="#/profiles"><span class="nic">像</span><span class="tt">用户画像</span></a>
 
-    <a class="item top" data-src="/ops" data-title="运营看板" href="#/ops"><span class="nic">运</span><span class="tt">运营看板</span></a>
+    <a class="item top" data-src="/ops" data-title="运营看板 · 用量与增长驾驶舱" href="#/ops"><span class="nic">运</span><span class="tt">运营看板</span></a>
 
     <div class="nav-row" data-group="testing">
       <a class="item top" data-src="/tools" data-title="测试调试 · Tool 配置" href="#/tools"><span class="nic">试</span><span class="tt">测试调试</span></a>
@@ -114,7 +114,7 @@
   'use strict';
   const frame=document.getElementById('frame'),crumb=document.getElementById('crumb');
   const isRoot=location.pathname==='/';
-  const BUILD='20261227-3';
+  const BUILD='20261228-growth2';
   function items(){return [...document.querySelectorAll('.item[data-src]')];}
   function versioned(src){if(src.startsWith('/cchat'))return src+'&_v='+BUILD;return src+(src.includes('?')?'&':'?')+'_v='+BUILD;}
   function paintActive(src){
