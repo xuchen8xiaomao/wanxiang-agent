@@ -4,10 +4,14 @@
 信任模型：
     1. demo 模式   —— 只读演示，免鉴权（无真实数据、写接口一律拒）。
     2. 本机回环    —— 自动注入「本机管理员」，用于本地开发，无需口令。
-    3. 公网免密体验（WX_PUBLIC_EXPERIENCE 默认开启，设 0 可关闭）—— 未登录访客只拿到
-       低权限「公开体验访客」，仅能访问 C 端体验页和 C 端必需接口（见 PUBLIC_*_PATHS）。
-    4. 非本机管理员 —— 用访问口令登录（WX_ACCESS_TOKEN），登录后发会话 Cookie；后台页面、
-       API 和一切未列入公开白名单的路径仍必须管理员身份，访客永远拿不到管理员权限。
+    3. 公网演示（WX_PUBLIC_EXPERIENCE 默认 full，整站是 demo 时免密）：
+       · full —— 未登录访客获得「公开演示管理员」（role=admin、all_permissions=true），
+         可直接访问 C 端、管理后台、运营看板、知识库、测试面板及全部演示接口；
+       · c_end —— 收紧为仅 C 端免密：未登录只拿到低权限「公开体验访客」，
+         仅能访问 C 端体验页和 C 端必需接口（见 PUBLIC_*_PATHS），后台仍要口令；
+       · 0/closed —— 关闭公网免密，恢复全站口令门禁。
+    4. 非本机管理员 —— 用访问口令登录（WX_ACCESS_TOKEN），登录后发会话 Cookie（可选，
+       免密演示期间仍保留口令登录入口）。以后恢复正式环境时应设 WX_PUBLIC_EXPERIENCE=0。
 
 为什么放在最外层：
     身份只在这里判定一次，并且**默认拒绝**。所有页面、静态内容、对话 SSE、
@@ -47,7 +51,19 @@ REMOTE_ADMIN = {
     "all_permissions": True,
 }
 
-# 公开免密体验访客：只用于 C 端体验，低权限、不可进入任何管理端。
+# 整站公开演示（WX_PUBLIC_EXPERIENCE=full，默认）：未登录访客直接以演示管理员身份使用整个 demo。
+# 仅用于演示环境，所有数据/密钥/后台均视为可公开；正式环境务必设 WX_PUBLIC_EXPERIENCE=0。
+PUBLIC_DEMO_ADMIN = {
+    "id": "public-demo-admin",
+    "username": "public-demo-admin",
+    "display_name": "公开演示访客",
+    "role": "admin",
+    "local": False,
+    "all_permissions": True,
+    "public": True,
+}
+
+# 仅 C 端免密模式（WX_PUBLIC_EXPERIENCE=c_end）的访客：低权限、不可进入任何管理端。
 PUBLIC_GUEST = {
     "id": "public-guest",
     "username": "public-guest",
@@ -150,7 +166,8 @@ def current_identity(request: Request | None) -> dict | None:
 
 
 async def auth_middleware(request: Request, call_next):
-    """全系统最外层闸门：管理员/本机 → 全部；公开体验访客 → 仅 C 端白名单；其余 → 401/跳登录。"""
+    """全系统最外层闸门：管理员/本机 → 全部；full 公开演示 → 整站演示管理员；
+    c_end 仅 C 端模式 → 仅白名单页/接口；closed → 全部需口令登录。"""
     path = request.url.path
 
     # 登录页与登录/登出接口本身必须放行
@@ -158,9 +175,14 @@ async def auth_middleware(request: Request, call_next):
         return await call_next(request)
 
     identity = resolve_identity(request)
-    if not identity and settings.public_experience and is_public_request(request.method, path):
-        # 免密体验身份仅用于 C 端公开页面；后台页面与未在白名单内的 API 仍走下方拒绝分支
-        identity = dict(PUBLIC_GUEST)
+    if not identity and settings.public_experience:
+        scope = getattr(settings, "public_experience_scope", "full")
+        if scope == "full":
+            # 演示环境整站免密：匿名访客直接获得管理员权限（含所有演示写接口/后台数据）
+            identity = dict(PUBLIC_DEMO_ADMIN)
+        elif is_public_request(request.method, path):
+            # 仅 C 端模式：低权限访客；后台页面与未在白名单内的 API 仍走下方拒绝分支
+            identity = dict(PUBLIC_GUEST)
     if not identity:
         # 页面跳登录；API/SSE/图片统一 401
         if request.method == "GET" and not path.startswith("/api/"):

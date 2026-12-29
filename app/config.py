@@ -66,12 +66,19 @@ class Settings:
         )
         # 线上部署访问口令：非本机管理员用它登录（空 = 无法登录后台）。
         self.access_token = os.getenv("WX_ACCESS_TOKEN", "").strip()
-        # 公网免口令体验（默认开启，临时活动/内测可设 WX_PUBLIC_EXPERIENCE=0 关闭）：
-        # 未登录访客只拿到低权限「公开体验访客」身份，仅可打开 C 端体验页和调用 C 端必需接口；
-        # 管理后台、运营看板、知识库、Badcase、测试面板、数据接口等仍必须口令登录。
-        self.public_experience = os.getenv("WX_PUBLIC_EXPERIENCE", "1").strip().lower() not in (
-            "0", "false", "no", "off",
-        )
+        # 公网访问模式（整站当前为演示环境，默认 full）：
+        #   full（默认，也可写 1/true/demo）—— 整站免密演示：未登录访客获得「公开演示管理员」身份，
+        #        C 端、管理后台、运营看板、知识库/测试面板与全部演示 API 均可直接访问；
+        #   c_end（或 c-end/guest/limited）—— 仅 C 端免密：未登录只能访问 C 端白名单，后台仍要口令；
+        #   0/false/no/off/closed —— 全站口令门禁，未登录访问任何页面/API 都跳登录或 401。
+        raw_public = os.getenv("WX_PUBLIC_EXPERIENCE", "full").strip().lower()
+        if raw_public in ("0", "false", "no", "off", "closed"):
+            self.public_experience_scope = "closed"
+        elif raw_public in ("c_end", "c-end", "guest", "limited"):
+            self.public_experience_scope = "c_end"
+        else:
+            self.public_experience_scope = "full"
+        self.public_experience = self.public_experience_scope != "closed"
 
         # 阈值
         # 这两个数取决于 embedding 模型的分数量纲，换模型必须重新标定。
