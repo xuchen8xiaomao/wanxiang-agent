@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import datetime as dt
 import re
+from zoneinfo import ZoneInfo
 
 from ..services import route_plan
 from . import member_benefits
@@ -37,9 +38,14 @@ def is_guide_query(text: str) -> bool:
     return any(k in text for k in GUIDE_HINT)
 
 
-def now_context() -> dict:
-    """当前时间、星期、时段。"""
-    now = dt.datetime.now()
+# 商场位于北京，营业时段/星期/路线出发时间必须固定按北京时间计算。
+# 云端容器（Railway 等）系统时区是 UTC，不能用服务器本地时间，否则晚上会被当成下午、排出已经过去的行程。
+SHOP_TZ = ZoneInfo("Asia/Shanghai")
+
+
+def now_context(now: dt.datetime | None = None) -> dict:
+    """当前北京时间、星期、时段（容器为 UTC 时也按 Asia/Shanghai 换算）。"""
+    now = now.astimezone(SHOP_TZ) if now is not None else dt.datetime.now(SHOP_TZ)
     weekday = "一二三四五六日"[now.weekday()]
     hour = now.hour
     if hour < 11:
