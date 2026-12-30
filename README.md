@@ -138,6 +138,7 @@ run.ps1         一键启动
 |---|---|
 | **`python -m tools.reindex`** | **重建向量索引**（改内容后必跑） |
 | `python -m tools.reindex --all` | 全量重建（换 embedding 模型时用） |
+| `python -m tools.upload_shop_images` | 把本机 `店铺图片/` 上传到目标库 `shop_image` 表（线上卡片图片用；图片不进公开仓库，`--dry` 仅校验） |
 | `python -m tools.gen_doc` | 生成 `docs/ER.md` 与数据字典，并写入数据库注释 |
 
 ### 测试与诊断

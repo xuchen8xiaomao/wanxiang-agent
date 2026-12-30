@@ -10,8 +10,7 @@ import uuid
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, StreamingResponse
-from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response, StreamingResponse
 from pydantic import BaseModel
 
 from app import auth
@@ -30,7 +29,7 @@ from app.web.capabilities import router as capabilities_router
 from app.web.experience_tags import router as experience_tags_router
 from app.web.external import router as external_router
 from app.web.growth import router as growth_router
-from app.data import badcase_repo, profile_repo
+from app.data import badcase_repo, profile_repo, shop_image_repo
 from app.services import faq as faq_service
 from app.services import growth as growth_service
 from app.services import starter as starter_service
@@ -68,9 +67,32 @@ app.include_router(growth_router)
 # 本机请求自动为「本机管理员」，非本机或未来未登录请求一律拒绝。
 app.middleware("http")(auth.auth_middleware)
 
-# 店铺图（文件名含中文，前端需 encodeURIComponent）
-if SHOP_IMG_DIR.exists():
-    app.mount("/shopimg", StaticFiles(directory=SHOP_IMG_DIR), name="shopimg")
+def _local_shop_image(filename: str) -> Path | None:
+    """本地 店铺图片/ 中存在的安全文件路径（禁止 .. / 绝对路径穿越）；不存在返回 None。"""
+    if not filename or "\x00" in filename:
+        return None
+    try:
+        base = SHOP_IMG_DIR.resolve()
+        p = (SHOP_IMG_DIR / filename).resolve()
+        if p.is_relative_to(base) and p.is_file():
+            return p
+    except (OSError, ValueError):
+        pass
+    return None
+
+
+@app.get("/shopimg/{filename:path}")
+def shop_image(filename: str):
+    """店铺卡片图：本地有 店铺图片/ 时直接读磁盘；线上镜像不含版权图片目录，回退 Railway Postgres。"""
+    local = _local_shop_image(filename)
+    if local is not None:
+        return FileResponse(local, headers={"Cache-Control": "public, max-age=86400"})
+    img = shop_image_repo.get_image(filename)
+    if not img:
+        return JSONResponse({"detail": "Not Found"}, status_code=404)
+    data, content_type = img
+    return Response(content=data, media_type=content_type or "image/jpeg",
+                    headers={"Cache-Control": "public, max-age=86400"})
 
 cfg = settings
 # 向量缓存：意图例句 280 条每次启动都要编码，缓存后冷启动从 ~15s 降到 ~1s
